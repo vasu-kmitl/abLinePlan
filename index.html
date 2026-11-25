@@ -967,7 +967,7 @@ textarea.in{min-height:112px;resize:vertical;line-height:1.45}
       <p class="hint" data-i18n="rows_note">ไว้ดูบนแผนที่ — AllyNav ไม่ใช้</p>
     </section>
 
-    <!-- SPRAY STRIPS — a separate output: one comb polygon -->
+    <!-- SPRAY STRIPS — exported as an AllyNav Rx Map: spray band = rate, skip band = 0 -->
     <section class="card hidden" id="card-spray">
       <h2 data-i18n="spray_h">แถบพ่น (Demo)</h2>
       <label class="chk"><input type="checkbox" id="sprayOn"><span data-i18n="spray_on">แสดงแถบพ่นบนแผนที่</span></label>
@@ -982,14 +982,9 @@ textarea.in{min-height:112px;resize:vertical;line-height:1.45}
         </div>
       </div>
       <p class="hint" id="spPitch" style="margin-top:4px"></p>
-      <label class="fld" style="margin-top:4px" data-i18n="spray_spine">สันเชื่อม (ม.)</label>
-      <input class="in mono" id="spSpine" type="number" value="0.1" min="0.1" step="0.1" inputmode="decimal">
-      <p class="hint" id="spNeck"></p>
-      <label class="fld" style="margin-top:7px" data-i18n="spray_side">ด้านที่วางสันเชื่อม</label>
-      <div class="row">
-        <button class="btn ghost" id="spSideL" data-i18n="spray_left">← ซ้าย</button>
-        <button class="btn ghost" id="spSideR" data-i18n="spray_right">ขวา →</button>
-      </div>
+      <label class="fld" style="margin-top:4px" data-i18n="spray_rate">อัตราพ่น (L/ha)</label>
+      <input class="in mono" id="spRate" type="number" value="375" min="1" step="1" inputmode="decimal">
+      <p class="hint" id="spRateRai"></p>
       <label class="chk" style="margin-top:7px"><input type="checkbox" id="spCross"><span data-i18n="spray_cross">หมุนแนวแถบ 90°</span></label>
       <div class="instr">
         <div class="cell"><div class="lab" data-i18n="spray_n">จำนวนแถบพ่น</div><div class="num mono"><span id="spN">–</span></div></div>
@@ -997,7 +992,7 @@ textarea.in{min-height:112px;resize:vertical;line-height:1.45}
       </div>
       <p class="hint" id="spDir"></p>
       <p class="hint hidden" id="spWarn"></p>
-      <p class="hint" data-i18n="spray_note">ได้ polygon เดียว — สันเชื่อมทุกแถบไว้ด้านเดียว เครื่องพ่นที่เปิด/ปิดตามขอบเขตจึงพ่นตามรูปนี้ได้</p>
+      <p class="hint" data-i18n="spray_note">Rx Map ของ AllyNav: แถบพ่น = อัตราที่ตั้ง, แถบหยุด = 0 (VS100 หยุดพ่น) · บนจอ: Rx Spray → Import Rx → โฟลเดอร์ …_Rx</p>
     </section>
 
     <!-- EXPORT -->
@@ -1109,9 +1104,16 @@ textarea.in{min-height:112px;resize:vertical;line-height:1.45}
 <script>
 //MAIN-SCRIPT-BEGIN
 /* ===== APP META (APP_VER = single source) ===== */
-var APP_VER="1.22";
+var APP_VER="1.23";
 var DEV_EMAIL="vasu.ud@kmitl.ac.th";
 var CHANGELOG=[
+  {v:"1.23",d:"2026-11-19",
+   th:["แถบพ่นส่งออกเป็น Rx Map สำหรับ AllyNav (ตัวควบคุมพ่น VS100) ในโฟลเดอร์ “ชื่อ_Rx” — แถบพ่น = อัตราที่ตั้ง, แถบหยุด = 0 ซึ่ง VS100 จะหยุดพ่น · ตารางข้อมูลแบบเดียวกับไฟล์ตัวอย่างของ AllyNav (คอลัมน์ตัวเลข Tgt_Rate_k)",
+       "เลิกใช้แถบพ่นรูปหวี (polygon เดียว + สันเชื่อม) — แต่ละแถบเป็น polygon ของตัวเอง ไม่ต้องตั้งสันเชื่อมหรือด้านที่วางสันอีก",
+       "ช่องอัตราพ่นเป็น L/ha พร้อมค่าเทียบ L/ไร่ — ไฟล์ Rx เก็บเป็น L/ha เสมอ ไม่ขึ้นกับหน่วยที่ตั้งบนจอ (1 ha = 6.25 ไร่)"],
+   en:["Spray strips export as an AllyNav Rx Map (VS100 spray controller) in a “name_Rx” folder — spray band = the set rate, skip band = 0, where the VS100 stops spraying · same table layout as AllyNav's sample file (numeric column Tgt_Rate_k)",
+       "The comb (one polygon + spine) is gone — every band is its own polygon, no spine width or spine side to set",
+       "Rate box in L/ha with the L/rai equivalent — an Rx file always holds L/ha, whatever unit the display shows (1 ha = 6.25 rai)"]},
   {v:"1.22",d:"2026-10-29",
    th:["การ์ด John Deere ย้ายไปอยู่ใต้ “ส่งออก” และพับเก็บทั้งการ์ด — แตะหัวการ์ดเพื่อเปิด",
        "แถบพ่นติดป้าย (Demo) — ไว้สาธิต ยังไม่ใช่ฟีเจอร์สำหรับงานจริงในแปลง",
@@ -1323,20 +1325,16 @@ var I18N={
   rx_need:"ต้องมีขอบเขตหรือเส้น AB อย่างน้อยหนึ่งอย่าง",
   lg_spray:"แถบพ่น",
   spray_h:"แถบพ่น (Demo)", spray_on:"แสดงแถบพ่นบนแผนที่",
-  spray_w:"แถบพ่น (ม.)", spray_k:"แถบหยุด (ม.)",
-  spray_spine:"สันเชื่อม (ม.)",
+  spray_w:"แถบพ่น (ม.)", spray_k:"แถบหยุด (ม.)", spray_rate:"อัตราพ่น (L/ha)", spray_rate_rai:"≈ {0} L/ไร่ · ไฟล์ Rx เก็บเป็น L/ha เสมอ ไม่ขึ้นกับหน่วยบนจอ",
   spray_pitch:"ลายซ้ำทุก {0} ม. (พ่น {1} + หยุด {2})",
-  spray_neck:"สันแคบสุด {0} ม. · ถ้าจอไม่รับรูป ให้เพิ่มค่านี้",
-  spray_side:"ด้านที่วางสันเชื่อม", spray_left:"← ซ้าย", spray_right:"ขวา →",
   spray_cross:"หมุนแนวแถบ 90°",
   spray_n:"จำนวนแถบพ่น", spray_area:"พื้นที่พ่น",
-  spray_note:"ได้ polygon เดียว — สันเชื่อมทุกแถบไว้ด้านเดียว เครื่องพ่นที่เปิด/ปิดตามขอบเขตจึงพ่นตามรูปนี้ได้",
+  spray_note:"Rx Map ของ AllyNav: แถบพ่น = อัตราที่ตั้ง, แถบหยุด = 0 (VS100 หยุดพ่น) · บนจอ: Rx Spray → Import Rx → โฟลเดอร์ …_Rx",
   spray_dir_ab:"แถบตั้งฉากกับเส้น AB — ขับตาม AB แล้วหัวพ่นสลับเปิด/ปิด",
   spray_dir_edge:"ยังไม่มีเส้น AB — แถบอิงขอบที่ยาวที่สุด",
   spray_e_concave:"แปลงมีมุมเว้า — ยังสร้างแถบพ่นไม่ได้ (ต้องเป็นแปลงนูน)",
-  spray_e_spine:"สันเชื่อมกว้างเกินความกว้างแปลง — ลดค่าลง",
   spray_e_many:"แถบย่อยเกิน 500 แถบ — เพิ่มความกว้างแถบ",
-  spray_e_width:"ความกว้างต้องมากกว่า 0 ทุกช่อง",
+  spray_e_width:"ความกว้างต้องมากกว่า 0 ทุกช่อง", spray_e_rate:"อัตราพ่นต้องมากกว่า 0",
   spray_e_empty:"ไม่มีแถบพ่นตกในแปลงเลย — ตรวจค่าที่กรอก",
   about_h:"ผู้พัฒนา",
   dev_name:"วสุ อุดมเพทายกุล",
@@ -1409,20 +1407,16 @@ var I18N={
   rx_need:"Load a boundary or an AB line first",
   lg_spray:"Spray strips",
   spray_h:"Spray strips (Demo)", spray_on:"Show spray strips on the map",
-  spray_w:"Spray band (m)", spray_k:"Skip band (m)",
-  spray_spine:"Spine (m)",
+  spray_w:"Spray band (m)", spray_k:"Skip band (m)", spray_rate:"Rate (L/ha)", spray_rate_rai:"≈ {0} L/rai · an Rx file always holds L/ha, whatever the display unit",
   spray_pitch:"Pattern repeats every {0} m (spray {1} + skip {2})",
-  spray_neck:"Narrowest spine {0} m · widen it if the display rejects the shape",
-  spray_side:"Edge carrying the spine", spray_left:"← Left", spray_right:"Right →",
   spray_cross:"Rotate bands 90°",
   spray_n:"Spray bands", spray_area:"Sprayed area",
-  spray_note:"One polygon — a spine on one side joins every band, so a sprayer that toggles on boundaries follows it",
+  spray_note:"Exported as an AllyNav Rx Map (VS100): spray band = the set rate, skip band = 0 (stop) · on the display: Rx Spray → Import Rx → the …_Rx folder",
   spray_dir_ab:"Bands run across the AB line — drive the AB line and the booms toggle",
   spray_dir_edge:"No AB line yet — bands follow the longest edge",
   spray_e_concave:"This field has a concave corner — strips need a convex field for now",
-  spray_e_spine:"The spine is wider than the field — reduce it",
   spray_e_many:"Over 500 bands — widen the bands",
-  spray_e_width:"Every width must be greater than 0",
+  spray_e_width:"Every width must be greater than 0", spray_e_rate:"The rate must be greater than 0",
   spray_e_empty:"No spray band falls inside the field — check the widths",
   about_h:"Developer",
   dev_name:"Vasu Udompetaikul",
@@ -2014,44 +2008,6 @@ function cleanRing(ring, tol){                     // drop repeats + collinear S
   return out.length>=3 ? out : [];
 }
 function ringAreaUV(r){ let s=0; for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length]; s+=a[0]*b[1]-b[0]*a[1];} return Math.abs(s/2); }
-/* The upper (or lower) chain of a CONVEX ring, as a piecewise-linear v(u).
-   The spine must hug the FIELD EDGE, not a single highest point: on a field
-   whose two long edges are not parallel, measuring the spine down from vMax
-   eats the whole connector at the far end and the comb pinches into separate
-   pieces. Offsetting the chain itself keeps the connector SP wide all along. */
-function convexChain(F, upper){
-  /* Walk the ring between its extreme-u vertices instead of testing each edge's
-     direction: a side that is vertical in u carries micron-level noise from the
-     lat/lon round trip, so sign tests put it on the wrong chain and corrupt it. */
-  const n=F.length; if(n<3) return [];
-  const TOL=1e-6;
-  const better=(a,b)=>upper ? a[1]>b[1] : a[1]<b[1];
-  let iMax=0, iMin=0;
-  for(let i=1;i<n;i++){
-    const a=F[i], b=F[iMax];
-    if(a[0]>b[0]+TOL || (Math.abs(a[0]-b[0])<=TOL && better(a,b))) iMax=i;
-  }
-  for(let i=1;i<n;i++){
-    const a=F[i], b=F[iMin];
-    if(a[0]<b[0]-TOL || (Math.abs(a[0]-b[0])<=TOL && better(a,b))) iMin=i;
-  }
-  const out=[];                                      // CCW: upper runs iMax->iMin, lower iMin->iMax
-  let i = upper ? iMax : iMin; const stop = upper ? iMin : iMax;
-  out.push(F[i]);
-  for(let guard=0; i!==stop && guard<=n; guard++){ i=(i+1)%n; out.push(F[i]); }
-  if(upper) out.reverse();                           // ascending u, uMin .. uMax
-  return out;
-}
-function chainVAt(chain, u){
-  const n=chain.length; if(!n) return null;
-  if(u<=chain[0][0]) return chain[0][1];
-  if(u>=chain[n-1][0]) return chain[n-1][1];
-  for(let i=0;i<n-1;i++){
-    const a=chain[i], b=chain[i+1];
-    if(u>=a[0] && u<=b[0]){ const tt=(b[0]-a[0])?(u-a[0])/(b[0]-a[0]):0; return a[1]+(b[1]-a[1])*tt; }
-  }
-  return chain[n-1][1];
-}
 function longestEdge(poly){                        // fallback band direction when no AB line
   if(!poly || poly.length<2) return null;
   let best=-1, bi=0;
@@ -2062,13 +2018,19 @@ function longestEdge(poly){                        // fallback band direction wh
   }
   return [poly[bi], poly[(bi+1)%poly.length]];
 }
-/* opt = {sprayW, skipW, spineW, side:'left'|'right', cross:bool, cap} — metres */
-function sprayStrips(poly, A, B, opt){
-  const o=opt||{}, S=+o.sprayW, K=+o.skipW, SP=+o.spineW;
-  const bad=r=>({ring:[], teeth:0, areaM2:0, fieldM2:0, pct:0, ok:false, reason:r});
+/* --- Spray strips as an Rx Map (v1.23, replaces the v1.12-1.22 comb).
+       The field is cut into bands across the band axis, starting at its first edge with a
+       spray band: spray bands carry `rate`, skip bands 0 (AllyNav VS100: rate 0 = stop spraying).
+       Together the bands cover the whole field, so nothing depends on how a display treats
+       ground outside the map. Convex fields only for now: a band could otherwise fall apart
+       into pieces. opt = {sprayW, skipW, rate (L/ha), cross:bool, cap} — metres --- */
+function sprayZones(poly, A, B, opt){
+  const o=opt||{}, S=+o.sprayW, K=+o.skipW, R=+o.rate;
+  const bad=r=>({zones:[], teeth:0, areaM2:0, fieldM2:0, pct:0, rate:R, ok:false, reason:r});
   if(!poly || poly.length<3) return bad('no_boundary');
   if(!A || !B) return bad('no_ab');
-  if(!(S>0) || !(K>0) || !(SP>0)) return bad('bad_width');
+  if(!(S>0) || !(K>0)) return bad('bad_width');
+  if(!(R>0)) return bad('bad_rate');
 
   const ua=LL2UTM(A.lat,A.lon), ub=LL2UTM(B.lat,B.lon), zone=ua.Zone;
   let dE=ub.E-ua.E, dN=ub.N-ua.N; const LEN=Math.hypot(dE,dN);
@@ -2084,94 +2046,77 @@ function sprayStrips(poly, A, B, opt){
   let uMin=Infinity,uMax=-Infinity,vMin=Infinity,vMax=-Infinity;
   for(const q of F){ if(q[0]<uMin)uMin=q[0]; if(q[0]>uMax)uMax=q[0];
                      if(q[1]<vMin)vMin=q[1]; if(q[1]>vMax)vMax=q[1]; }
-  if(SP >= (vMax-vMin)) return bad('spine_too_wide');
   const span=uMax-uMin, nT=Math.floor(span/(S+K))+1, cap=o.cap||500;
   if(nT>cap) return Object.assign(bad('too_many'),{teeth:nT});
-  const M=Math.max(10, 0.25*Math.max(span, vMax-vMin));
+  const vL=vMin-1, vH=vMax+1;
 
-  const left=(o.side!=='right');
-  const spineChain=convexChain(F, left), farChain=convexChain(F, !left);
-  if(spineChain.length<2) return bad('empty');
-  const sv=u=>chainVAt(spineChain,u) + (left ? -SP : SP);   // spine inner edge, SP inside the edge
-  const vOut = left ? vMax+M  : vMin-M;            // spine outer edge (outside the field)
-  const vFar = left ? vMin-M  : vMax+M;            // far tip of every tooth
-  const uL=uMin-M, uR=uMax+M;
-
-  const bands=[];
-  for(let k=0;k<nT;k++){ const a=uMin+k*(S+K); bands.push([a,a+S]); }
-
-  /* chain corners that fall in a gap become real vertices of the spine underside */
-  const breaks=spineChain.map(q=>q[0]).filter(x=>x>uL && x<uR);
-  const under=(fromU,toU,arr)=>{                   // walk the underside right-to-left
-    breaks.filter(x=>x<fromU-1e-9 && x>toU+1e-9).sort((a,b)=>b-a)
-          .forEach(x=>arr.push([x, sv(x)]));
-  };
-  const comb=[[uL,vOut],[uR,vOut],[uR,sv(uR)]];
-  let prev=uR;
-  for(let k=bands.length-1;k>=0;k--){
-    under(prev, bands[k][1], comb);
-    comb.push([bands[k][1],sv(bands[k][1])],[bands[k][1],vFar],
-              [bands[k][0],vFar],[bands[k][0],sv(bands[k][0])]);
-    prev=bands[k][0];
+  const zones=[]; let u=uMin, k=0, teeth=0, sprayed=0;
+  while(u < uMax-1e-9){
+    const spray=(k%2===0), w=spray?S:K, u2=Math.min(u+w, uMax);
+    const piece=cleanRing(clipConvexSH(F, ringCCW([[u,vL],[u2,vL],[u2,vH],[u,vH]])));
+    const a=piece.length>=3 ? ringAreaUV(piece) : 0;
+    if(a>0.01){
+      zones.push({ ring: piece.map(q=>{ const g=toLL(q); return {lat:g.lat, lon:g.lon}; }),
+                   rate: spray?R:0, spray:spray, areaM2:a });
+      if(spray){ teeth++; sprayed+=a; }
+    }
+    u+=w; k++;
   }
-  under(prev, uL, comb);
-  comb.push([uL,sv(uL)]);
-
-  const clipped=cleanRing(clipConvexSH(comb, F));
-  if(clipped.length<3) return bad('empty');
-
-  let teeth=0;                                     // bands that actually reach the field
-  for(const b of bands){
-    const piece=clipConvexSH(F, ringCCW([[b[0],vFar],[b[1],vFar],[b[1],vOut],[b[0],vOut]]));
-    if(piece.length>=3 && ringAreaUV(piece)>0.05) teeth++;
-  }
-  /* narrowest connector across the gaps — what actually holds the comb together */
-  let neck=Infinity;
-  for(let k=0;k+1<bands.length;k++){
-    const mid=(bands[k][1]+bands[k+1][0])/2;
-    if(mid<=uMin || mid>=uMax) continue;
-    const edge=chainVAt(spineChain,mid), far=chainVAt(farChain,mid), cut=sv(mid);
-    const w = left ? (edge - Math.max(far,cut)) : (Math.min(far,cut) - edge);
-    if(w<neck) neck=w;
-  }
-  if(!isFinite(neck)) neck=SP;
-  const areaM2=ringAreaUV(clipped), fieldM2=ringAreaUV(F);
-  return { ring: clipped.map(q=>{ const g=toLL(q); return {lat:g.lat, lon:g.lon}; }),
-           teeth:teeth, areaM2:areaM2, fieldM2:fieldM2, neckM:neck,
-           pct: fieldM2 ? 100*areaM2/fieldM2 : 0, ok:true, reason:'' };
+  if(!teeth) return bad('empty');
+  const fieldM2=ringAreaUV(F);
+  return { zones:zones, teeth:teeth, areaM2:sprayed, fieldM2:fieldM2, rate:R,
+           pct: fieldM2 ? 100*sprayed/fieldM2 : 0, ok:true, reason:'' };
 }
+
+/* AllyNav "PreTarget" file for the VS100. Byte layout copied from AllyNav's own sample
+   (KeeromDA1Prescription_poly): one numeric column, N(15,4), DBF version 0x03, LDID 0x00,
+   plus a .cpg. AllyNav: any Int/Double column works; the sample's name is kept to stay
+   byte-for-byte on known ground. Values are L/ha — always, whatever the display shows. */
+const RX_FIELD='Tgt_Rate_k', HA_PER_RAI=0.16;      // 1 rai = 1600 m2 = 0.16 ha
+function lhaToLrai(v){ return v*HA_PER_RAI; }
+function buildRxShapefile(zones){
+  const f=writeShapefile(zones.map(z=>({ type:'polygon', parts:[buildBoundaryRing(z.ring)],
+                                         attrs:{[RX_FIELD]:(+z.rate).toFixed(4)} })),
+                         [{name:RX_FIELD, length:15}]);
+  dbfToNumeric(f.dbf, RX_FIELD, 4);
+  f.dbf[29]=0x00;
+  f.cpg=new TextEncoder().encode('UTF-8');
+  return f;
+}
+function rxZoneLabel(z,i){ return 'Rx'+String(i+1).padStart(2,'0')+' '+(+z.rate)+' L/ha'; }
 function buildBoundaryRing(poly){
   let ring=poly.map(p=>[p.lon,p.lat]);
   if(ring.length){const a=ring[0],b=ring[ring.length-1]; if(a[0]!==b[0]||a[1]!==b[1])ring.push([a[0],a[1]]);}
   return ensureCW(ring);
 }
 function exportNames(filename){ const base=fnSafe(filename)||'field';
-  return {base:base, boundName:base+'_bound', abName:base+'_AB', sprayName:base+'_spray', rowsName:base+'_rows'}; }
+  return {base:base, boundName:base+'_bound', abName:base+'_AB', rxName:base+'_Rx', rowsName:base+'_rows'}; }
 
 /* --- Export layers, one shapefile folder each, every layer optional.
-       spray = the comb ring; rows = {rows:[[ll,ll],…], idx:[row no.,…]}.
+       rx = sprayZones() result (its .zones); rows = {rows:[[ll,ll],…], idx:[row no.,…]}.
        Both are passed only while they are shown on the map (what you see is what you export).
        The same file list feeds the .zip AND the save-straight-to-USB writer. --- */
 function rowsOk(rows){ return !!(rows && rows.rows && rows.rows.length); }
 function rowLabel(rows,i){ return 'R'+((rows.idx && rows.idx[i]) || (i+1)); }
-function buildExportFiles(poly, abA, abB, filename, spray, rows){
+function rxOk(rx){ return !!(rx && rx.zones && rx.zones.length); }
+function buildExportFiles(poly, abA, abB, filename, rx, rows){
   const n=exportNames(filename);
-  const hasB=!!(poly&&poly.length>=3), hasAB=!!(abA&&abB), hasS=!!(spray&&spray.length>=3), hasR=rowsOk(rows);
-  if(!hasB && !hasAB && !hasS && !hasR) return null;
+  const hasB=!!(poly&&poly.length>=3), hasAB=!!(abA&&abB), hasX=rxOk(rx), hasR=rowsOk(rows);
+  if(!hasB && !hasAB && !hasX && !hasR) return null;
   const files=[], NAME=[{name:'Name',length:50}];
   const add=function(name,f){
-    [['shp',f.shp],['shx',f.shx],['dbf',f.dbf],['prj',f.prj]].forEach(function(e){
-      files.push({name:name+'/'+name+'.'+e[0], data:e[1]}); }); };
+    [['shp',f.shp],['shx',f.shx],['dbf',f.dbf],['prj',f.prj],['cpg',f.cpg]].forEach(function(e){
+      if(e[1]) files.push({name:name+'/'+name+'.'+e[0], data:e[1]}); }); };
   if(hasB)  add(n.boundName, writeShapefile([{type:'polygon',parts:[buildBoundaryRing(poly)],attrs:{Name:n.boundName}}],NAME));
   if(hasAB) add(n.abName,    writeShapefile([{type:'polyline',parts:[[[abA.lon,abA.lat],[abB.lon,abB.lat]]],attrs:{Name:n.abName}}],NAME));
-  if(hasS)  add(n.sprayName, writeShapefile([{type:'polygon',parts:[buildBoundaryRing(spray)],attrs:{Name:n.sprayName}}],NAME));
+  if(hasX)  add(n.rxName,    buildRxShapefile(rx.zones));
   if(hasR)  add(n.rowsName,  writeShapefile(rows.rows.map(function(sg,i){
               return {type:'polyline', parts:[[[sg[0].lon,sg[0].lat],[sg[1].lon,sg[1].lat]]], attrs:{Name:rowLabel(rows,i)}}; }),NAME));
-  return {files:files, base:n.base, boundName:n.boundName, abName:n.abName, sprayName:n.sprayName, rowsName:n.rowsName,
-          hasBound:hasB, hasAB:hasAB, hasSpray:hasS, hasRows:hasR};
+  return {files:files, base:n.base, boundName:n.boundName, abName:n.abName, rxName:n.rxName, rowsName:n.rowsName,
+          hasBound:hasB, hasAB:hasAB, hasRx:hasX, hasRows:hasR};
 }
-function buildExportZip(poly, abA, abB, filename, spray, rows){
-  const b=buildExportFiles(poly, abA, abB, filename, spray, rows);
+function buildExportZip(poly, abA, abB, filename, rx, rows){
+  const b=buildExportFiles(poly, abA, abB, filename, rx, rows);
   if(!b) return null;
   b.zip=makeZip(b.files); b.name=b.base+'.zip';
   return b;
@@ -2196,10 +2141,10 @@ function abMarkKML(name, style, p){
 
 /* --- KML: one Folder per exported layer (folders omitted when unused).
        A single plain file — KMZ (a zip) was dropped in v1.17 so nothing needs unpacking --- */
-function buildKML(poly, abA, abB, filename, spray, rows){
+function buildKML(poly, abA, abB, filename, rx, rows){
   const n=exportNames(filename);
-  const hasB=!!(poly&&poly.length>=3), hasAB=!!(abA&&abB), hasS=!!(spray&&spray.length>=3), hasR=rowsOk(rows);
-  if(!hasB && !hasAB && !hasS && !hasR) return null;
+  const hasB=!!(poly&&poly.length>=3), hasAB=!!(abA&&abB), hasX=rxOk(rx), hasR=rowsOk(rows);
+  if(!hasB && !hasAB && !hasX && !hasR) return null;
   const ICON='http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png';
   let s='<?xml version="1.0" encoding="UTF-8"?>\n'+
   '<kml xmlns="http://www.opengis.net/kml/2.2"><Document>\n'+
@@ -2216,8 +2161,11 @@ function buildKML(poly, abA, abB, filename, spray, rows){
   /* ...and the position itself is a disc draped on the ground, like the boundary */
   '<Style id="sAm"><LineStyle><color>ffffffff</color><width>2</width></LineStyle><PolyStyle><color>ff5f9e2f</color></PolyStyle></Style>\n'+
   '<Style id="sBm"><LineStyle><color>ffffffff</color><width>2</width></LineStyle><PolyStyle><color>ff4545e0</color></PolyStyle></Style>\n'+
-  '<Style id="sSpray"><LineStyle><color>ffd4b800</color><width>2</width></LineStyle>'+
-  '<PolyStyle><color>55d4b800</color></PolyStyle></Style>\n'+
+  /* Rx bands: spray = cyan fill, skip (0 = stop) = outline only */
+  '<Style id="sRxOn"><LineStyle><color>ffd4b800</color><width>1</width></LineStyle>'+
+  '<PolyStyle><color>66d4b800</color></PolyStyle></Style>\n'+
+  '<Style id="sRxOff"><LineStyle><color>99ffffff</color><width>1</width></LineStyle>'+
+  '<PolyStyle><color>00ffffff</color></PolyStyle></Style>\n'+
   '<Style id="sRows"><LineStyle><color>e6ffffff</color><width>1</width></LineStyle></Style>\n';
   if(hasB){
     const cB=buildBoundaryRing(poly).map(p=>p[0]+','+p[1]+',0').join(' ');
@@ -2237,12 +2185,16 @@ function buildKML(poly, abA, abB, filename, spray, rows){
     '<Placemark><name>B</name><styleUrl>#sB</styleUrl><Point><coordinates>'+abB.lon+','+abB.lat+',0</coordinates></Point></Placemark>\n'+
     '</Folder>\n';
   }
-  if(hasS){
-    const cS=buildBoundaryRing(spray).map(p=>p[0]+','+p[1]+',0').join(' ');
-    s+='<Folder><name>'+xmlEsc(n.sprayName)+'</name><visibility>1</visibility>\n'+
-    '<Placemark><name>'+xmlEsc(n.sprayName)+'</name><styleUrl>#sSpray</styleUrl>'+
-    '<Polygon><altitudeMode>clampToGround</altitudeMode><outerBoundaryIs><LinearRing>'+
-    '<coordinates>'+cS+'</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>\n</Folder>\n';
+  if(hasX){
+    s+='<Folder><name>'+xmlEsc(n.rxName)+'</name><visibility>1</visibility>\n';
+    rx.zones.forEach(function(z,i){
+      s+='<Placemark><name>'+rxZoneLabel(z,i)+'</name><styleUrl>#'+(z.rate>0?'sRxOn':'sRxOff')+'</styleUrl>'+
+         '<ExtendedData><Data name="'+RX_FIELD+'"><value>'+(+z.rate)+'</value></Data></ExtendedData>'+
+         '<Polygon><altitudeMode>clampToGround</altitudeMode><outerBoundaryIs><LinearRing>'+
+         '<coordinates>'+buildBoundaryRing(z.ring).map(p=>p[0]+','+p[1]+',0').join(' ')+'</coordinates>'+
+         '</LinearRing></outerBoundaryIs></Polygon></Placemark>\n';
+    });
+    s+='</Folder>\n';
   }
   if(hasR){
     s+='<Folder><name>'+xmlEsc(n.rowsName)+'</name><visibility>1</visibility>\n';
@@ -2429,7 +2381,10 @@ function shpFeatures(bytes, names, fallback){
 /* a zip may hold SEVERAL shapefiles (our own export = _bound/ + _AB/) — read them all */
 function shpEntriesToFeatures(entries){
   const polygons=[], lines=[];
-  entries.filter(e=>/\.shp$/i.test(e.name)).forEach(function(s){
+  let shps=entries.filter(e=>/\.shp$/i.test(e.name));
+  /* our own export zip: the _Rx bands sit beside the real layers — not a field to pick */
+  if(shps.some(e=>!/_Rx\.shp$/i.test(e.name))) shps=shps.filter(e=>!/_Rx\.shp$/i.test(e.name));
+  shps.forEach(function(s){
     const base=s.name.replace(/\.shp$/i,'');
     const dbf=entries.find(e=>e.name.toLowerCase()===(base+'.dbf').toLowerCase());
     const r=shpFeatures(s.bytes, dbf?dbfNames(dbf.bytes):null, baseNameOf(base));
@@ -2461,6 +2416,8 @@ function parseSWMapsAll(bytes){
 }
 /* a KML exported by v1.21+ carries the A/B discs (≈0.8 m²) — never offer them as fields */
 function dropABMarks(polys){ return polys.filter(p=>!(/^[AB]$/.test(p.label) && polyAreaM2(p.points)<2)); }
+/* …and v1.23+ KMLs carry the Rx bands, named "Rx01 375 L/ha" etc. */
+function dropOwnMarks(polys){ return dropABMarks(polys).filter(p=>!/^Rx\d+ [\d.]+ L\/ha$/.test(p.label)); }
 async function parseAnyToFeatures(buf, name){
   const u8=new Uint8Array(buf);
   if(isSQLite(u8)) return parseSWMapsAll(u8);
@@ -2469,7 +2426,7 @@ async function parseAnyToFeatures(buf, name){
     const entries=await readZipEntries(buf);
     const kml=entries.find(e=>/\.kml$/i.test(e.name));
     if(kml){ const txt=new TextDecoder().decode(kml.bytes);
-      return {polygons:dropABMarks(parseKMLPolygons(txt)), lines:parseKMLLines(txt)}; }
+      return {polygons:dropOwnMarks(parseKMLPolygons(txt)), lines:parseKMLLines(txt)}; }
     if(entries.some(e=>/\.shp$/i.test(e.name))) return shpEntriesToFeatures(entries);
     const db=entries.find(e=>/\.(swm2|sqlite|db)$/i.test(e.name)||isSQLite(e.bytes));
     if(db) return parseSWMapsAll(db.bytes);
@@ -2480,7 +2437,7 @@ async function parseAnyToFeatures(buf, name){
   const txt=new TextDecoder().decode(u8);
   const head=txt.replace(/^\uFEFF/,'').trimStart()[0];
   if(head==='{'||head==='[') return parseGeoJSON(txt, baseNameOf(name));   // .gjson / .geojson
-  return {polygons:dropABMarks(parseKMLPolygons(txt)), lines:parseKMLLines(txt)};
+  return {polygons:dropOwnMarks(parseKMLPolygons(txt)), lines:parseKMLLines(txt)};
 }
 
 /* node-test exports (pure) */
@@ -2492,8 +2449,7 @@ if (typeof module !== 'undefined' && module.exports) {
     parseGeoJSON, uuid4, buildJDBoundary, jdBoundaryFileName, jdTrackFields,
     dbfToNumeric, abCorridor, buildRxZip,
     ringIsConvex, ringCCW, clipConvexSH, cleanRing, ringAreaUV, longestEdge,
-    sprayStrips,
-    convexChain, chainVAt,
+    sprayZones, buildRxShapefile, RX_FIELD, lhaToLrai, rxZoneLabel, rxOk, dropOwnMarks,
     nearestVertexIdx, lineEndpoints, buildBoundaryRing, exportNames,
     buildExportFiles, buildExportZip, buildKML, rowsOk, rowLabel,
     parseKMLLines, dropABMarks, abMarkRing, AB_MARK_R, dbfNames, shpFeatures, shpEntriesToFeatures, parseSWMapsAll,
@@ -2507,8 +2463,7 @@ var map=null, layers={}, baseOSM=null, baseSat=null;
 var state={ poly:null, polyName:"", line:null, A:null, B:null, aKey:null, bKey:null, pickMode:null, abOff:0 };
 var pend={ polygons:[], lines:[], b:null, l:null };     // pending import choice
 var rowsInfo={ rows:[], idx:[], count:0, totalM:0, tooMany:false };
-var sprayInfo={ ring:[], teeth:0, areaM2:0, fieldM2:0, pct:0, ok:false, reason:'' };
-var spraySide='left';
+var sprayInfo={ zones:[], teeth:0, areaM2:0, fieldM2:0, pct:0, rate:0, ok:false, reason:'' };
 function sprayNum(id,d){ var v=parseFloat(el(id).value); return (isFinite(v)&&v>0)?v:d; }
 /* band direction: the AB line when one is set, otherwise the field's longest edge */
 function sprayDir(){
@@ -2516,13 +2471,11 @@ function sprayDir(){
   if(state.poly && state.poly.length>=2){ var e=longestEdge(state.poly); if(e) return {A:e[0], B:e[1], src:'edge'}; }
   return null;
 }
+/* rate: blank/garbage -> 0 so the card says so, instead of silently exporting a default */
+function sprayRate(){ var v=parseFloat(el("spRate").value); return (isFinite(v)&&v>0)?v:0; }
 function sprayOpts(){
-  return { sprayW:sprayNum("spW",4), skipW:sprayNum("spK",4), spineW:sprayNum("spSpine",0.1),
-           side:spraySide, cross:el("spCross").checked, cap:500 };
-}
-function syncSpraySide(){
-  el("spSideL").classList.toggle("active", spraySide==='left');
-  el("spSideR").classList.toggle("active", spraySide==='right');
+  return { sprayW:sprayNum("spW",4), skipW:sprayNum("spK",4), rate:sprayRate(),
+           cross:el("spCross").checked, cap:500 };
 }
 function rowSpacingM(){ var cm=parseFloat(el("rowsSp").value); if(!isFinite(cm)||cm<=0)cm=185; return cmToM(cm); }
 
@@ -2581,16 +2534,20 @@ function redraw(){
         rowLineStyle()).addTo(layers.rows);
     });
   }
-  /* spray strips: one comb polygon clipped to the field. Computed whenever a
-     boundary exists so the readouts are honest before it is switched on. */
+  /* spray strips = Rx bands: spray bands filled, skip bands (rate 0) outlined. Computed
+     whenever a boundary exists so the readouts are honest before it is switched on. */
   var sdir=sprayDir();
   sprayInfo = (state.poly && sdir)
-    ? sprayStrips(state.poly, sdir.A, sdir.B, sprayOpts())
-    : { ring:[], teeth:0, areaM2:0, fieldM2:0, pct:0, ok:false, reason:'' };
+    ? sprayZones(state.poly, sdir.A, sdir.B, sprayOpts())
+    : { zones:[], teeth:0, areaM2:0, fieldM2:0, pct:0, rate:0, ok:false, reason:'' };
   if(sprayInfo.ok && el("sprayOn").checked){
-    L.polygon(sprayInfo.ring.map(function(q){return [q.lat,q.lon];}),
-      {color:cssvar("--c-spray"), weight:2, opacity:.95,
-       fillColor:cssvar("--c-spray"), fillOpacity:.28, interactive:false}).addTo(layers.spray);
+    sprayInfo.zones.forEach(function(z){
+      L.polygon(z.ring.map(function(q){return [q.lat,q.lon];}),
+        z.spray ? {color:cssvar("--c-spray"), weight:1.5, opacity:.95,
+                   fillColor:cssvar("--c-spray"), fillOpacity:.32, interactive:false}
+                : {color:cssvar("--c-spray"), weight:1, opacity:.55, dashArray:"3,3",
+                   fill:false, interactive:false}).addTo(layers.spray);
+    });
   }
   /* boundary — non-interactive so every tap reaches the map (snap logic) */
   if(state.poly){
@@ -2702,7 +2659,8 @@ function updateInfo(){
     var so=sprayOpts();
     el("spPitch").textContent = t("spray_pitch", (so.sprayW+so.skipW).toFixed(1),
                                   so.sprayW.toFixed(1), so.skipW.toFixed(1));
-    el("spNeck").textContent = sprayInfo.ok ? t("spray_neck", sprayInfo.neckM.toFixed(2)) : "";
+    var rt=sprayRate();
+    el("spRateRai").textContent = rt>0 ? t("spray_rate_rai", (+lhaToLrai(rt).toFixed(1))) : "";
     if(sprayInfo.ok){
       el("spN").textContent = sprayInfo.teeth;
       el("spA").textContent = (sprayInfo.areaM2/1600).toFixed(2)+" "+t("unit_rai")
@@ -2710,7 +2668,7 @@ function updateInfo(){
       el("spWarn").classList.add("hidden");
     }else{
       el("spN").textContent="–"; el("spA").textContent="–";
-      var ek={concave:"spray_e_concave", spine_too_wide:"spray_e_spine", too_many:"spray_e_many",
+      var ek={concave:"spray_e_concave", bad_rate:"spray_e_rate", too_many:"spray_e_many",
               bad_width:"spray_e_width", empty:"spray_e_empty"}[sprayInfo.reason];
       if(ek){ el("spWarn").textContent=t(ek); el("spWarn").classList.remove("hidden"); }
       else el("spWarn").classList.add("hidden");
@@ -2739,7 +2697,7 @@ function updateExPreview(){
   var canRows=!!(state.poly && ab), rw=!!rowsForExport();
   box.innerHTML='<code class="'+(b?"on":"off")+'">'+n.boundName+'/</code>'+
                 '<code class="'+(ab?"on":"off")+'">'+n.abName+'/</code>'+
-                (canSpray ? '<code class="'+(sp?"on":"off")+'">'+n.sprayName+'/</code>' : '')+
+                (canSpray ? '<code class="'+(sp?"on":"off")+'">'+n.rxName+'/</code>' : '')+
                 (canRows  ? '<code class="'+(rw?"on":"off")+'">'+n.rowsName+'/</code>'  : '');
   var msg = (canSpray && el("sprayOn").checked && !sprayInfo.ok) ? t("ex_spray_bad")
           : (canRows && el("rowsOn").checked && rowsInfo.tooMany) ? t("ex_rows_bad")
@@ -2912,7 +2870,7 @@ async function download(filename,bytes,mime){
 }
 function abForExport(){ return hasAB() ? abPts() : null; }   // exactly the points the markers show
 /* spray goes out only when it is switched on AND valid — what you see is what you get */
-function sprayForExport(){ return (el("sprayOn").checked && sprayInfo.ok) ? sprayInfo.ring : null; }
+function sprayForExport(){ return (el("sprayOn").checked && sprayInfo.ok) ? sprayInfo : null; }
 function rowsForExport(){ return (el("rowsOn").checked && state.poly && hasAB() && !rowsInfo.tooMany && rowsInfo.rows.length) ? rowsInfo : null; }
 /* File System Access: write the folders straight onto the drive. Chrome/Edge desktop and
    Chrome Android have it; Safari (iPad/iPhone) and Firefox do not, and no browser allows it
@@ -2951,7 +2909,7 @@ async function saveToUSB(){
     var layers={};
     b.files.forEach(function(f){ layers[f.name.split("/")[0]]=1; });
     /* our own layer folders that this export does not include -> stale, remove them */
-    var mine=[b.boundName, b.abName, b.sprayName, b.rowsName];
+    var mine=[b.boundName, b.abName, b.rxName, b.rowsName, b.base+"_spray"];   // _spray = the pre-1.23 comb
     for(var m=0;m<mine.length;m++){
       if(layers[mine[m]]) continue;
       try{ await root.removeEntry(mine[m],{recursive:true}); }catch(err){ /* not there = fine */ }
@@ -3094,10 +3052,7 @@ function bindUI(){
   el("btnRx").onclick=exportRx;
 
   ["sprayOn","spCross"].forEach(function(id){ el(id).addEventListener("change",redraw); });
-  ["spW","spK","spSpine"].forEach(function(id){ el(id).addEventListener("input",redraw); });
-  el("spSideL").onclick=function(){ spraySide='left';  syncSpraySide(); redraw(); };
-  el("spSideR").onclick=function(){ spraySide='right'; syncSpraySide(); redraw(); };
-  syncSpraySide();
+  ["spW","spK","spRate"].forEach(function(id){ el(id).addEventListener("input",redraw); });
 
   el("rowsOn").addEventListener("change",redraw);
   el("rowsSp").addEventListener("input",redraw);
