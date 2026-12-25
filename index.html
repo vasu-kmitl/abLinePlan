@@ -812,11 +812,70 @@ label.fnlab{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--i
 .foot{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--muted);padding:2px 2px 14px}
 .linkbtn{background:none;border:none;color:var(--accent);cursor:pointer;font:inherit;font-weight:600;padding:0}
 .linkbtn:hover{text-decoration:underline}
+/* one output = one tick, the same tick in its own card and in the Export list */
+.outk{display:flex;align-items:center;gap:11px;cursor:pointer;min-height:54px;padding:8px 11px;margin-bottom:8px;
+  border:2px solid var(--line);border-radius:11px;background:var(--panel2)}
+.outk input,.outr input{width:24px;height:24px;accent-color:var(--accent);flex:0 0 auto;cursor:pointer;margin:0}
+.outk .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.outk b{font-size:14px}
+.outk small{font-size:11.5px;color:var(--muted)}
+.outk code,.outr code{font:700 11.5px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--muted);
+  border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--panel)}
+.outk.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,var(--panel))}
+.outk.on small,.outk.on code,.outr.on code{color:var(--accent)}
+.outk.on code,.outr.on code{border-color:var(--accent)}
+.outk.na,.outr.na{cursor:default}
+.outk.na b,.outr.na b{color:var(--muted)}
+.outk.na input,.outr.na input{opacity:.45;cursor:default}
+.sub{margin:4px 0 0 13px;padding-left:12px;border-left:2px solid var(--line)}
+.outs{border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.outr{display:flex;align-items:center;gap:10px;min-height:46px;padding:5px 10px;cursor:pointer;background:var(--panel2)}
+.outr+.outr{border-top:1px solid var(--line)}
+.outr.on{background:color-mix(in srgb,var(--accent) 9%,var(--panel))}
+.outr .tx{flex:1;min-width:0;line-height:1.25}
+.outr b{font-size:13.5px;display:block}
+.outr small{font-size:11.5px;color:var(--muted);display:block}
+.seg{display:flex;gap:4px;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--panel2)}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:600 13px/1.15 inherit;font-family:inherit;
+  min-height:38px;padding:4px 6px;border-radius:7px;cursor:pointer}
+.seg button.active{background:var(--accent);color:var(--accent-ink)}
+.seg.four{display:grid;grid-template-columns:1fr 1fr}
+.how{margin-top:9px}
+.rng{align-items:center}
+.rng span{flex:0 0 auto;color:var(--muted)}
+/* tapped spot / tap-to-place bar, floating over the map */
+#map{touch-action:none}
+#spotBar{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:1000;width:min(350px,calc(100% - 20px));
+  background:var(--panel);border:2px solid var(--c-pick);border-radius:12px;padding:8px 10px;box-shadow:var(--shadow);transition:opacity .12s}
+#spotBar.away{opacity:.12;pointer-events:none}
+#spotBar .ttl{font-weight:700;font-size:13px;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+#spotBar .ttl small{font-weight:600;color:var(--muted);font-size:12px}
+#spotBar .row{gap:6px}
+#spotBar .btn{flex:0 0 44px;padding:0;font-size:17px}
+#spotBar .btn.wide{flex:1 0 58px;font-size:13.5px}
+#spotBar .in{flex:1 1 60px;min-width:0;text-align:center;font-weight:700;font-size:16px;padding:8px 2px}
+.legend i.ramp{width:26px;background:linear-gradient(90deg,#ffec82,#26c68c,#1565c0)}
+/* version picker */
+button.badge{cursor:pointer;min-height:36px;padding:4px 9px;white-space:nowrap;flex:0 0 auto}
+#exNote{color:var(--accent2);font-weight:650}
+.sub .instr .num{font-size:18px}
+.ver{border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin-bottom:8px}
+.ver.now{border-color:var(--accent)}
+.ver .vh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ver .vh b{font-size:15px;color:var(--accent)}
+.ver .vh small{color:var(--muted);font-size:12px}
+.ver .vh .btn{margin-left:auto;text-decoration:none}
+.ver .vh .off{margin-left:auto}
+.ver .tag{font-size:10.5px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px}
+.ver summary{cursor:pointer;font-size:12.5px;color:var(--muted);padding:5px 0 1px;line-height:1.4}
+.ver ul{margin:5px 0 2px;padding-left:19px;font-size:13px}
+.ver li{margin:3px 0}
 .hidden{display:none!important}
 
 .abtip{border:0;box-shadow:0 1px 4px rgba(0,0,0,.35);font-weight:800;font-size:12px;padding:2px 8px;border-radius:6px}
 .abtip.a{background:var(--c-a);color:#fff}
 .abtip.b{background:var(--c-b);color:#fff}
+.abtip.c{background:#00838f;color:#fff}
 .abtip::before{display:none}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600;font-size:13.5px}
 .chk input{width:22px;height:22px;accent-color:var(--accent);cursor:pointer;flex:0 0 auto}
@@ -870,7 +929,7 @@ textarea.in{min-height:112px;resize:vertical;line-height:1.45}
     <span class="t2" data-i18n="app_sub">Boundary + AB Line</span>
   </div>
   <div class="spacer"></div>
-  <span class="badge" id="verBadge">v1.15</span>
+  <button class="badge" id="verBadge" type="button" data-i18n-title="ver_h">v1.28</button>
   <button class="tbtn" id="langBtn" title="Language">EN</button>
   <button class="tbtn" id="themeBtn" title="Theme">☾</button>
 </div>
@@ -883,7 +942,7 @@ textarea.in{min-height:112px;resize:vertical;line-height:1.45}
       <input type="file" id="file" hidden>
       <div class="drop" id="drop">
         <div class="big" data-i18n="import_drop">แตะเพื่อเลือกไฟล์ หรือวางไฟล์ที่นี่</div>
-        <div class="sm" data-i18n="import_hint">KML · KMZ · Shapefile (.shp / .zip) · SW Maps · GeoJSON</div>
+        <div class="sm" data-i18n="import_hint">KML · KMZ · Shapefile (.shp / .zip) · SW Maps · GeoJSON · CSV จุด</div>
       </div>
     </section>
 
@@ -898,7 +957,11 @@ textarea.in{min-height:112px;resize:vertical;line-height:1.45}
         <label class="fld" data-i18n="choose_ab">เส้น AB — line</label>
         <div id="chLineList" style="display:flex;flex-direction:column;gap:6px"></div>
       </div>
-      <p class="hint" data-i18n="choose_hint">แตะเพื่อเลือก (ไฮไลต์บนแผนที่) · แตะซ้ำ = ยกเลิก · เลือกอย่างเดียวหรือทั้งคู่ก็ได้</p>
+      <div id="chSpotWrap" style="margin-top:12px">
+        <label class="fld" data-i18n="choose_spot">จุดพ่น — point</label>
+        <div id="chSpotList" style="display:flex;flex-direction:column;gap:6px"></div>
+      </div>
+      <p class="hint" data-i18n="choose_hint">แตะเพื่อเลือก (ไฮไลต์บนแผนที่) · แตะซ้ำ = ยกเลิก · เลือกเท่าที่ต้องการ</p>
       <button class="btn block" id="btnLoad" style="margin-top:11px" data-i18n="choose_load">โหลดที่เลือก</button>
     </section>
 
@@ -915,6 +978,7 @@ textarea.in{min-height:112px;resize:vertical;line-height:1.45}
         <span><i class="dash"></i><span data-i18n="lg_abOrig">AB เดิม</span></span>
         <span id="lgRows" class="hidden"><i class="rowsw" id="lgRowsSw"></i><span data-i18n="lg_rows">เส้นแนวแถว</span></span>
         <span id="lgSpray" class="hidden"><i style="background:var(--c-spray)"></i><span data-i18n="lg_spray">แถบพ่น</span></span>
+        <span id="lgSpot" class="hidden"><i style="background:#d81b60;border-radius:50%"></i><span data-i18n="lg_spot">จุดพ่น</span><i class="ramp"></i><span data-i18n="lg_rx">อัตราน้อย → มาก</span></span>
         <span><i style="background:var(--c-a)"></i>A</span>
         <span><i style="background:var(--c-b)"></i>B</span>
       </div>
@@ -928,7 +992,7 @@ textarea.in{min-height:112px;resize:vertical;line-height:1.45}
         <button class="btn ghost" id="btnB" data-i18n="ab_setB">กำหนดจุด B</button>
         <button class="btn danger" id="btnClearAB" style="flex:0 0 52px" data-i18n-title="ab_clear">✕</button>
       </div>
-      <button class="btn ghost sm block hidden" id="btnUseLine" style="margin-top:7px" data-i18n="ab_useLine">ใช้ปลายเส้นที่โหลด</button>
+      <button class="btn ghost sm block hidden" id="btnUseLine" style="margin-top:7px" data-i18n="ab_useLine">↺ กลับไปใช้เส้น AB จากไฟล์</button>
       <p class="hint" id="abHint" data-i18n="ab_none">กด “กำหนดจุด A” แล้วแตะจุดบนขอบเขตหรือบนเส้น</p>
 
       <div class="instr hidden" id="abReadout">
@@ -946,7 +1010,7 @@ textarea.in{min-height:112px;resize:vertical;line-height:1.45}
         <button class="btn ghost" id="offR" data-i18n="off_right">ขวา →</button>
       </div>
       <div class="row" style="margin-top:8px;align-items:flex-end">
-        <div style="flex:1"><label class="fld" data-i18n="off_step">สเต็ปละ (ซม.)</label><input class="in mono" id="offStep" type="number" value="10" min="0.1" step="1" inputmode="decimal"></div>
+        <div style="flex:1"><label class="fld" data-i18n="off_step">สเต็ปละ (ซม.)</label><input class="in mono" id="offStep" type="number" value="10" min="0" step="1" inputmode="decimal"></div>
         <div style="flex:1"><button class="btn danger sm block" id="offReset" data-i18n="off_reset">รีเซ็ตเป็น 0</button></div>
       </div>
       <div class="sideNow" id="offNow"></div>
@@ -956,22 +1020,36 @@ textarea.in{min-height:112px;resize:vertical;line-height:1.45}
     <!-- ROW LINES (exported with the rest when shown on the map) -->
     <section class="card hidden" id="card-rows">
       <h2 data-i18n="rows_h">เส้นแนวแถว</h2>
-      <label class="chk"><input type="checkbox" id="rowsOn"><span data-i18n="rows_show">แสดงเส้นแนวแถวบนแผนที่</span></label>
-      <label class="fld" style="margin-top:4px" data-i18n="rows_sp">ระยะระหว่างแถว (ซม.)</label>
-      <input class="in mono" id="rowsSp" type="number" value="185" min="1" step="5" inputmode="decimal">
+      <label class="outk"><input type="checkbox" data-out="rows"><span class="tx"><b data-i18n="ok_rows">แสดงบนแผนที่ + ส่งออก</b><small data-outs="rows"></small></span><code>_rows</code></label>
+      <div class="sub">
+      <div class="row" style="align-items:flex-end">
+        <div><label class="fld" data-i18n="rows_sp">ระยะระหว่างแถว (ซม.)</label>
+          <input class="in mono" id="rowsSp" type="number" value="200" min="5" step="5" inputmode="decimal"></div>
+        <div><label class="fld" data-i18n="rows_in">แถวแรกห่างขอบ (ซม.)</label>
+          <input class="in mono" id="rowsIn" type="number" value="100" min="0" step="10" inputmode="decimal"></div>
+      </div>
+      <p class="hint" id="rowsInNote"></p>
       <div class="instr">
         <div class="cell"><div class="lab" data-i18n="rows_count">จำนวนแถว</div><div class="num mono"><span id="rowsN">–</span></div></div>
         <div class="cell"><div class="lab" data-i18n="rows_len">ความยาวรวม</div><div class="num mono"><span id="rowsL">–</span><small>m</small></div></div>
       </div>
       <p class="hint hidden" id="rowsWarn" data-i18n="rows_toomany">ระยะห่างน้อยเกินไป (เกิน 2000 แถว) — ลองเพิ่มระยะ</p>
       <p class="hint" data-i18n="rows_note">ไว้ดูบนแผนที่ — AllyNav ไม่ใช้</p>
+      </div>
     </section>
 
-    <!-- SPRAY STRIPS — exported as an AllyNav Rx Map: spray band = rate, skip band = 0 -->
+    <!-- SPRAY STRIPS — a separate output: one comb polygon -->
     <section class="card hidden" id="card-spray">
       <h2 data-i18n="spray_h">แถบพ่น (Demo)</h2>
-      <label class="chk"><input type="checkbox" id="sprayOn"><span data-i18n="spray_on">แสดงแถบพ่นบนแผนที่</span></label>
-      <div class="row" style="margin-top:6px">
+      <label class="outk"><input type="checkbox" data-out="strip"><span class="tx"><b data-i18n="ok_strip">แสดงบนแผนที่ + ส่งออก</b><small data-outs="strip"></small></span><code>_strip</code></label>
+      <div class="sub">
+      <label class="fld" data-i18n="front_h">แนวหน้าแปลง (เส้น A→C)</label>
+      <div class="row">
+        <button class="btn ghost" id="btnC" type="button" data-i18n="front_set">กำหนดจุด C</button>
+        <button class="btn ghost" id="btnCauto" type="button" style="flex:0 0 auto" data-i18n="front_auto">อัตโนมัติ</button>
+      </div>
+      <p class="hint" id="spDir" style="margin:5px 0 9px"></p>
+      <div class="row">
         <div style="flex:1">
           <label class="fld" data-i18n="spray_w">แถบพ่น (ม.)</label>
           <input class="in mono" id="spW" type="number" value="4" min="0.1" step="0.1" inputmode="decimal">
@@ -982,17 +1060,88 @@ textarea.in{min-height:112px;resize:vertical;line-height:1.45}
         </div>
       </div>
       <p class="hint" id="spPitch" style="margin-top:4px"></p>
-      <label class="fld" style="margin-top:4px" data-i18n="spray_rate">อัตราพ่น (L/ha)</label>
-      <input class="in mono" id="spRate" type="number" value="375" min="1" step="1" inputmode="decimal">
-      <p class="hint" id="spRateRai"></p>
-      <label class="chk" style="margin-top:7px"><input type="checkbox" id="spCross"><span data-i18n="spray_cross">หมุนแนวแถบ 90°</span></label>
+      <label class="fld" style="margin-top:4px" data-i18n="spray_spine">สันเชื่อม (ม.)</label>
+      <input class="in mono" id="spSpine" type="number" value="0.1" min="0.1" step="0.1" inputmode="decimal">
+      <p class="hint" id="spNeck"></p>
+      <label class="fld" style="margin-top:7px" data-i18n="spray_side">ด้านที่วางสันเชื่อม</label>
+      <div class="row">
+        <button class="btn ghost" id="spSideL" data-i18n="spray_left">← ซ้าย</button>
+        <button class="btn ghost" id="spSideR" data-i18n="spray_right">ขวา →</button>
+      </div>
       <div class="instr">
         <div class="cell"><div class="lab" data-i18n="spray_n">จำนวนแถบพ่น</div><div class="num mono"><span id="spN">–</span></div></div>
         <div class="cell"><div class="lab" data-i18n="spray_area">พื้นที่พ่น</div><div class="num mono"><span id="spA">–</span></div></div>
       </div>
-      <p class="hint" id="spDir"></p>
       <p class="hint hidden" id="spWarn"></p>
-      <p class="hint" data-i18n="spray_note">Rx Map ของ AllyNav: แถบพ่น = อัตราที่ตั้ง, แถบหยุด = 0 (VS100 หยุดพ่น) · บนจอ: Rx Spray → Import Rx → โฟลเดอร์ …_Rx</p>
+      <p class="hint" data-i18n="spray_note">ได้ polygon เดียว — สันเชื่อมทุกแถบไว้ด้านเดียว เครื่องพ่นที่เปิด/ปิดตามขอบเขตจึงพ่นตามรูปนี้ได้</p>
+      </div>
+    </section>
+
+    <!-- SPOTS + RX BOXES — a point and a rate each; boxes are the AllyNav Rx Map around them -->
+    <section class="card hidden" id="card-spot">
+      <h2 data-i18n="st_h">จุดพ่น + กล่อง Rx (Demo)</h2>
+      <label class="outk"><input type="checkbox" data-out="spot"><span class="tx"><b data-i18n="ok_spot">ส่งออกจุดพ่น</b><small data-outs="spot"></small></span><code>_spot</code></label>
+      <label class="outk"><input type="checkbox" data-out="box"><span class="tx"><b data-i18n="ok_box">ส่งออกกล่อง Rx</b><small data-outs="box"></small></span><code>_RxBox</code></label>
+      <div class="sub">
+        <label class="fld" data-i18n="st_how">วิธีสร้างจุด</label>
+        <div class="seg four" id="stHow">
+          <button type="button" data-how="rows" data-i18n="st_rows">บนแถว</button>
+          <button type="button" data-how="random" data-i18n="st_random">สุ่มทั่วแปลง</button>
+          <button type="button" data-how="tap" data-i18n="st_tap">แตะบนแผนที่</button>
+          <button type="button" data-how="file" data-i18n="st_file">จากไฟล์</button>
+        </div>
+        <div id="stProws" class="how">
+          <div class="row">
+            <div><label class="fld" data-i18n="st_nrow">จุดต่อแถว</label><input class="in mono" id="stNRow" type="number" value="3" min="1" step="1" inputmode="numeric"></div>
+            <div style="flex:1.7"><label class="fld" data-i18n="st_pos">ตำแหน่งบนแถว</label>
+              <div class="seg" id="stMode"><button type="button" data-mode="even" class="active" data-i18n="st_even">สลับฟันปลา</button><button type="button" data-mode="random" data-i18n="st_rnd">สุ่ม</button></div></div>
+          </div>
+        </div>
+        <div id="stPrandom" class="how">
+          <label class="fld" data-i18n="st_ntot">จำนวนจุดทั้งแปลง</label><input class="in mono" id="stNTot" type="number" value="10" min="1" step="1" inputmode="numeric">
+        </div>
+        <div id="stPtap" class="how">
+          <button class="btn ghost block" id="stAdd" type="button"></button>
+          <p class="hint" data-i18n="st_tap_note">แตะ = วางจุด · ลากก่อนยกนิ้วเพื่อเล็งตำแหน่ง · ใช้สองนิ้วซูม/เลื่อนแผนที่</p>
+        </div>
+        <div id="stPfile" class="how">
+          <button class="btn ghost block" id="stPick" type="button" data-i18n="st_pick">เลือกไฟล์จุด…</button>
+          <input type="file" id="stFile" hidden>
+          <p class="hint" id="stSrc"></p>
+          <div id="stFileOpt" class="hidden">
+            <div id="stLayerWrap"><label class="fld" data-i18n="st_layer">ชั้นข้อมูล</label><select class="in" id="stLayer"></select></div>
+            <div class="row" style="margin-top:8px">
+              <div style="flex:1.5"><label class="fld" data-i18n="st_field">ฟิลด์อัตรา</label><select class="in" id="stField"></select></div>
+              <div><label class="fld" data-i18n="st_colunit">หน่วยในไฟล์</label><select class="in" id="stColUnit"><option value="rai" data-i18n="u_rai">L/ไร่</option><option value="ha" data-i18n="u_ha">L/ha</option></select></div>
+            </div>
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <div style="flex:1.25"><label class="fld" data-i18n="st_unit">หน่วยอัตราพ่น</label>
+            <div class="seg" id="stUnit"><button type="button" data-unit="rai" class="active" data-i18n="u_rai">L/ไร่</button><button type="button" data-unit="ha" data-i18n="u_ha">L/ha</button></div></div>
+          <div><label class="fld" data-i18n="st_size">ขนาดกล่อง (ม.)</label><input class="in mono" id="stSize" type="number" value="2" min="0.1" step="0.1" inputmode="decimal"></div>
+        </div>
+        <label class="fld" style="margin-top:10px" data-i18n="st_range">ช่วงอัตราที่สุ่ม (ทีละ 5)</label>
+        <div class="row rng"><input class="in mono" id="stMin" type="number" value="40" min="0" step="5" inputmode="numeric"><span>–</span><input class="in mono" id="stMax" type="number" value="80" min="0" step="5" inputmode="numeric"></div>
+        <button class="btn block" id="stMake" type="button" style="margin-top:10px"></button>
+        <p class="hint why hidden" id="stNeed"></p>
+        <div id="stBody" class="hidden">
+          <div class="instr">
+            <div class="cell"><div class="lab" data-i18n="st_n">จำนวนจุด</div><div class="num mono"><span id="stN">–</span></div></div>
+            <div class="cell"><div class="lab" data-i18n="st_area">พื้นที่พ่น</div><div class="num mono"><span id="stA">–</span><small>m²</small></div></div>
+          </div>
+          <p class="hint" id="stRange"></p>
+          <p class="hint" id="stDir"></p>
+          <p class="hint why hidden" id="stWarn"></p>
+          <p class="hint" data-i18n="st_edit_note">แตะจุดบนแผนที่เพื่อแก้อัตรา ลาก หรือลบ</p>
+          <label class="chk"><input type="checkbox" id="stFill"><span data-i18n="st_fill">เติมส่วนที่เหลือของแปลงเป็น 0 ใน _RxBox</span></label>
+        </div>
+        <div class="row" style="margin-top:9px">
+          <button class="btn ghost sm" id="stUndo" type="button" data-i18n="st_undo">↶ เลิกทำ</button>
+          <button class="btn ghost sm" id="stReroll" type="button" data-i18n="st_reroll">สุ่มอัตราใหม่</button>
+          <button class="btn danger sm" id="stClear" type="button" data-i18n="st_clear">ล้างจุด</button>
+        </div>
+      </div>
     </section>
 
     <!-- EXPORT -->
@@ -1000,15 +1149,23 @@ textarea.in{min-height:112px;resize:vertical;line-height:1.45}
       <h2 data-i18n="export_h">ส่งออก</h2>
       <label class="fld fnlab" for="fname"><span data-i18n="fn_label">ชื่อไฟล์</span><span class="fnedit" data-i18n="fn_edit">แก้ไขได้</span></label>
       <div class="fnwrap"><input class="in mono fn" id="fname" value="field" data-i18n-ph="fn_ph" placeholder="field01" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="pen" aria-hidden="true">✎</span></div>
-      <div class="exline" id="exNames"></div>
+      <label class="fld" style="margin-top:12px" data-i18n="ex_pick">เลือกสิ่งที่จะส่งออก</label>
+      <div class="outs" id="outList">
+        <label class="outr"><input type="checkbox" data-out="bound"><span class="tx"><b data-i18n="o_bound">ขอบเขตแปลง</b><small data-outd="bound"></small></span><code>_bound</code></label>
+        <label class="outr"><input type="checkbox" data-out="ab"><span class="tx"><b data-i18n="o_ab">เส้น AB</b><small data-outd="ab"></small></span><code>_AB</code></label>
+        <label class="outr"><input type="checkbox" data-out="spot"><span class="tx"><b data-i18n="o_spot">จุดพ่น</b><small data-outd="spot"></small></span><code>_spot</code></label>
+        <label class="outr"><input type="checkbox" data-out="box"><span class="tx"><b data-i18n="o_box">กล่อง Rx</b><small data-outd="box"></small></span><code>_RxBox</code></label>
+        <label class="outr"><input type="checkbox" data-out="strip"><span class="tx"><b data-i18n="o_strip">แถบพ่น</b><small data-outd="strip"></small></span><code>_strip</code></label>
+        <label class="outr"><input type="checkbox" data-out="rows"><span class="tx"><b data-i18n="o_rows">เส้นแนวแถว</b><small data-outd="rows"></small></span><code>_rows</code></label>
+      </div>
+      <p class="hint" id="exNames"></p>
       <p class="hint hidden" id="exNote"></p>
       <div class="row" style="margin-top:11px">
         <button class="btn" id="btnShp" data-i18n="export_shp">Shapefile (.zip)</button>
         <button class="btn" id="btnKml" data-i18n="export_kml">KML</button>
       </div>
       <button class="btn block two" id="btnUsb" style="margin-top:9px"><span data-i18n="export_usb">บันทึกลงไดรฟ์…</span><small data-i18n="export_usb_sub">Shapefile + KML</small></button>
-      <p class="hint" id="usbNote" data-i18n="usb_note">เลือกในเครื่องหรือแฟลชไดรฟ์ USB · ได้โฟลเดอร์ชื่อเดียวกับไฟล์ (ทุกชั้น + KML) ไม่ต้องแตก zip · ชื่อซ้ำจะทับของเดิม</p>
-      <p class="hint" data-i18n="export_note">ชื่อที่จาง = ไม่ส่งออก · แถบพ่นและเส้นแนวแถวออกไปด้วยเมื่อติ๊กแสดงบนแผนที่</p>
+      <p class="hint" id="usbNote" data-i18n="usb_note">เลือกในเครื่องหรือแฟลชไดรฟ์ USB · ได้โฟลเดอร์ชื่อเดียวกับไฟล์ (ชั้นที่ติ๊ก + KML) ไม่ต้องแตก zip · ชั้นชื่อซ้ำจะทับของเดิม</p>
     </section>
 
     <!-- JOHN DEERE (G5 / Gen 4) — rarely used, so since v1.22 it sits under Export and the
@@ -1064,6 +1221,17 @@ textarea.in{min-height:112px;resize:vertical;line-height:1.45}
       <button id="bpOsm" data-i18n="map_osm">แผนที่</button>
     </div>
     <div id="map"></div>
+    <div id="spotBar" class="hidden">
+      <div class="ttl"><span id="sbTitle"></span><small id="sbSub"></small></div>
+      <div class="row">
+        <button class="btn ghost" id="sbUndo" type="button" data-i18n-title="st_undo">↶</button>
+        <button class="btn ghost" id="sbMinus" type="button">−</button>
+        <input class="in mono" id="sbVal" type="number" min="0" step="5" inputmode="decimal">
+        <button class="btn ghost" id="sbPlus" type="button">+</button>
+        <button class="btn danger" id="sbDel" type="button" data-i18n-title="sb_del">🗑</button>
+        <button class="btn wide" id="sbDone" type="button" data-i18n="sb_done">เสร็จ</button>
+      </div>
+    </div>
   </div>
 </main>
 
@@ -1079,6 +1247,18 @@ textarea.in{min-height:112px;resize:vertical;line-height:1.45}
       <button class="btn" id="fbSend" data-i18n="fb_send">ส่ง</button>
       <button class="btn ghost" id="fbCopy" data-i18n="fb_copy">คัดลอกข้อความ</button>
       <button class="btn ghost" id="fbClose" style="flex:0 0 52px">✕</button>
+    </div>
+  </div>
+</div>
+
+<div id="verWrap" class="modal hidden">
+  <div class="modalBox">
+    <h3 data-i18n="ver_h">เวอร์ชัน — เลือกใช้และอ่านรายละเอียด</h3>
+    <p class="hint" style="margin:0 0 10px" data-i18n="ver_note">“เปิดใช้” จะเปิดเวอร์ชันนั้นในแท็บใหม่ งานในหน้านี้ไม่หาย · บุ๊กมาร์กลิงก์ไว้ใช้ประจำได้</p>
+    <div id="verList"></div>
+    <div class="row" style="margin-top:12px">
+      <a class="btn ghost" id="verAll" target="_blank" rel="noopener" style="text-decoration:none" data-i18n="ver_all">หน้ารวมทุกเวอร์ชัน</a>
+      <button class="btn" id="verClose" type="button" data-i18n="ver_close">ปิด</button>
     </div>
   </div>
 </div>
@@ -1104,9 +1284,52 @@ textarea.in{min-height:112px;resize:vertical;line-height:1.45}
 <script>
 //MAIN-SCRIPT-BEGIN
 /* ===== APP META (APP_VER = single source) ===== */
-var APP_VER="1.23";
+var APP_VER="1.28";
 var DEV_EMAIL="vasu.ud@kmitl.ac.th";
 var CHANGELOG=[
+  {v:"1.28",d:"2026-12-25",
+   th:["วางจุด C เองได้ ไม่ต้องอยู่บนมุมแปลง: กด “กำหนดจุด C” แล้วลากบนแผนที่เพื่อเล็งแนวหน้าแปลง แถบขยับตามทันที ยกนิ้วเพื่อวาง · ใกล้มุมแปลงจะดูดเข้ามุมให้ · ลากจุด C ปรับซ้ำได้",
+       "แสดงมุมระหว่างแนวหน้าแปลงกับเส้น AB",
+       "ปุ่ม “ใช้ปลายเส้นที่โหลด” เปลี่ยนเป็น “กลับไปใช้เส้น AB จากไฟล์” และโผล่เฉพาะเมื่อย้าย A หรือ B ออกจากเส้นเดิมแล้ว"],
+   en:["Point C can go anywhere, not only on a corner: press “Set point C” and drag on the map to aim the front line, the strips follow live, lift to place · it snaps when close to a corner · drag C again to adjust",
+       "Shows the angle between the front line and the AB line",
+       "“Use the loaded line's endpoints” is now “Back to the AB line from the file” and only appears once A or B has been moved off it"]},
+  {v:"1.27",d:"2026-12-25",
+   th:["แถบพ่นขนานกับแนวหน้าแปลง (เส้น A→C) แทนการตั้งฉากกับเส้น AB — C คือมุมแปลงฝั่งหน้าแปลง แอปเลือกให้เอง หรือกด “กำหนดจุด C” แล้วแตะจุดอื่นบนขอบแปลงได้",
+       "เอาช่อง “หมุนแนวแถบ 90°” ออก เพราะแนวหน้าแปลงกำหนดทิศของแถบแล้ว",
+       "ปุ่มขึ้น/ลงของขนาดกล่องขยับทีละ 0.1 ม. · ระยะระหว่างแถวและสเต็ปขยับเส้น AB ไม่กระโดดเป็นเลขเศษอีก"],
+   en:["Spray strips run parallel to the front of the field (the A→C line) instead of square to the AB line — C is the field corner on the front side: the app picks it, or press “Set point C” and tap another point on the boundary",
+       "“Rotate bands 90°” is gone: the front line sets the direction",
+       "The box size steps by 0.1 m · row spacing and the AB nudge step no longer jump to odd numbers"]},
+  {v:"1.26",d:"2026-12-25",
+   th:["จุดพ่นบนแถวสลับฟันปลา: จุดของแถวที่ติดกันเยื้องกันครึ่งช่วง ไม่เรียงตรงกันอีก · แบบสุ่มก็พยายามเลี่ยงไม่ให้ตรงกับแถวข้าง ๆ",
+       "แถวแรกเริ่มห่างจากขอบแปลง 100 ซม. เมื่อเส้น AB อยู่ริมแปลง (ปรับได้ในการ์ดเส้นแนวแถว · ใช้กับ _rows ด้วย)",
+       "กล่องที่สร้างบนแถวอยู่ในขอบแปลงทั้งกล่อง — แถวที่วางกล่องไม่พอดีจะถูกข้าม"],
+   en:["Spots on rows are staggered: neighbouring rows are half a gap apart instead of lining up · random placing also steers clear of the row beside it",
+       "The first row starts 100 cm in from the field edge when the AB line lies on that edge (set it in the Row lines card · applies to _rows too)",
+       "Boxes made on rows stay completely inside the boundary — a row with no room for a box is skipped"]},
+  {v:"1.25",d:"2026-12-25",
+   th:["จุดพ่น (spot) เป็นชั้นของตัวเอง: ส่งออกเป็น shapefile จุด “ชื่อ_spot” ในไฟล์ zip เดียวกัน และโหลดกลับเข้ามาได้พร้อมขอบเขตกับเส้น AB · กล่องรอบจุดเปลี่ยนชื่อเป็น “ชื่อ_RxBox”",
+       "สร้างจุดได้ 3 วิธี: บนแถว (กี่จุดต่อแถว ห่างเท่ากันหรือสุ่ม) · สุ่มทั่วแปลง · แตะบนแผนที่ (ลากก่อนยกนิ้วได้) — สุ่มอัตราในช่วงที่ตั้ง ทีละ 5",
+       "แตะจุดเพื่อแก้อัตรา ลาก หรือลบ · เลิกทำได้ · เลือกหน่วย L/ไร่ หรือ L/ha",
+       "เลือกได้ว่าจะส่งออกอะไรบ้าง — เริ่มต้นเป็นขอบเขตกับเส้น AB · ช่องติ๊กในแต่ละการ์ดเด่นขึ้นและบอกชัดว่าอยู่ในไฟล์ส่งออกหรือไม่",
+       "แตะเลขเวอร์ชันมุมบนเพื่ออ่านรายละเอียดและเปิดใช้เวอร์ชันเก่า",
+       "ระยะระหว่างแถวเริ่มต้น 200 ซม. · “บันทึกลงไดรฟ์…” ไม่ลบชั้นที่ไม่ได้ติ๊กอีกแล้ว แต่จะแจ้งว่ามีอะไรค้างอยู่"],
+   en:["Spots are a layer of their own: a point shapefile “name_spot” inside the same zip, and it can be loaded back together with the boundary and AB line · the boxes around them are now called “name_RxBox”",
+       "Three ways to make spots: on the rows (how many per row, evenly spaced or random) · at random over the field · by tapping the map (drag before lifting) — rates drawn at random from a range, in steps of 5",
+       "Tap a spot to change its rate, drag it or delete it · undo · L/rai or L/ha",
+       "Choose what gets exported — boundary and AB line by default · the tick in every card stands out and says whether it is going into the file",
+       "Tap the version number at the top to read about older versions and open one",
+       "Row spacing starts at 200 cm · “Save to a drive…” no longer deletes layers you did not tick, it tells you what is still there"]},
+  {v:"1.24",d:"2026-12-25",
+   th:["ใหม่: กล่อง Rx จากจุด — นำเข้าไฟล์จุดที่มีอัตรา (L/ไร่) แล้วแอปสร้างกล่อง 2×2 ม. รอบแต่ละจุด วางแนวตามเส้น AB ส่งออกเป็น Rx Map ของ AllyNav ในโฟลเดอร์ “ชื่อ_RxSpot” (แปลงเป็น L/ha ให้)",
+       "แตะกล่องบนแผนที่เพื่อดูและแก้อัตราทีละกล่อง",
+       "แถบพ่นกลับมาเป็นแบบ v1.22 (polygon เดียว มีสันเชื่อม) — ชื่อที่ส่งออกเปลี่ยนจาก _spray เป็น _strip · เลิกใช้แถบ Rx ของ v1.23",
+       "แก้: สลับภาษาแล้วป้ายตอนเลือกไฟล์ (P1, L1) โผล่ค้างบนแผนที่"],
+   en:["New: Rx boxes from points — import a point file carrying a rate (L/rai) and the app builds a 2 × 2 m box around each point, square to the AB line, exported as an AllyNav Rx Map in a “name_RxSpot” folder (converted to L/ha)",
+       "Tap a box on the map to see and change its rate",
+       "Spray strips are back to the v1.22 shape (one polygon with a spine) — exported as _strip instead of _spray · the v1.23 Rx bands are gone",
+       "Fixed: switching language left the file-chooser badges (P1, L1) on the map"]},
   {v:"1.23",d:"2026-11-19",
    th:["แถบพ่นส่งออกเป็น Rx Map สำหรับ AllyNav (ตัวควบคุมพ่น VS100) ในโฟลเดอร์ “ชื่อ_Rx” — แถบพ่น = อัตราที่ตั้ง, แถบหยุด = 0 ซึ่ง VS100 จะหยุดพ่น · ตารางข้อมูลแบบเดียวกับไฟล์ตัวอย่างของ AllyNav (คอลัมน์ตัวเลข Tgt_Rate_k)",
        "เลิกใช้แถบพ่นรูปหวี (polygon เดียว + สันเชื่อม) — แต่ละแถบเป็น polygon ของตัวเอง ไม่ต้องตั้งสันเชื่อมหรือด้านที่วางสันอีก",
@@ -1299,14 +1522,14 @@ var CHANGELOG=[
 var I18N={
  th:{
   app_title:"ออกแบบแปลง AutoSteer", app_sub:"Boundary + AB Line",
-  import_h:"นำเข้าไฟล์", import_drop:"แตะเพื่อเลือกไฟล์ หรือวางไฟล์ที่นี่", import_hint:"KML · KMZ · Shapefile (.shp / .zip) · SW Maps · GeoJSON",
+  import_h:"นำเข้าไฟล์", import_drop:"แตะเพื่อเลือกไฟล์ หรือวางไฟล์ที่นี่", import_hint:"KML · KMZ · Shapefile (.shp / .zip) · SW Maps · GeoJSON · CSV จุด",
   choose_h:"เลือกสิ่งที่จะโหลด", choose_bound:"ขอบเขตแปลง — polygon", choose_ab:"เส้น AB — line",
-  choose_hint:"แตะเพื่อเลือก (ไฮไลต์บนแผนที่) · แตะซ้ำ = ยกเลิก · เลือกอย่างเดียวหรือทั้งคู่ก็ได้",
+  choose_hint:"แตะเพื่อเลือก (ไฮไลต์บนแผนที่) · แตะซ้ำ = ยกเลิก · เลือกเท่าที่ต้องการ",
   choose_load:"โหลดที่เลือก", choose_none:"ไม่มีในไฟล์นี้", choose_nosel:"ยังไม่ได้เลือกอะไรเลย",
   pts:"จุด",
   loaded_h:"ข้อมูลที่โหลด", kv_bound:"ขอบเขต", kv_line:"เส้นที่โหลด", b_area:"พื้นที่",
   lg_bound:"ขอบเขต", lg_ab:"เส้น AB", lg_abOrig:"AB เดิม", lg_imp:"เส้นที่โหลด", lg_rows:"เส้นแนวแถว",
-  rows_h:"เส้นแนวแถว", rows_show:"แสดงเส้นแนวแถวบนแผนที่", rows_sp:"ระยะระหว่างแถว (ซม.)",
+  rows_h:"เส้นแนวแถว",rows_sp:"ระยะระหว่างแถว (ซม.)", rows_in:"แถวแรกห่างขอบ (ซม.)", rows_in_ab:"แถวแรกอยู่บนเส้น AB", rows_in_off:"แถวแรกห่างจากเส้น AB {0} ซม. เข้าในแปลง",
   rows_count:"จำนวนแถว", rows_len:"ความยาวรวม",
   rows_toomany:"ระยะห่างน้อยเกินไป (เกิน 2000 แถว) — ลองเพิ่มระยะ",
   rows_note:"ไว้ดูบนแผนที่ — AllyNav ไม่ใช้",
@@ -1323,18 +1546,17 @@ var I18N={
   rx_note:"จอ import ผ่าน เห็นรูปแปลงบนจอ · เส้น AB ออกเป็นแถบกว้าง 0.5 ม. · แตก zip ใส่โฟลเดอร์ Rx บน USB",
   rx_warn:"⚠ ไว้ดูอย่างเดียว — ไม่ใช่ขอบเขตหรือเส้นนำทาง AutoTrac ตามไม่ได้",
   rx_need:"ต้องมีขอบเขตหรือเส้น AB อย่างน้อยหนึ่งอย่าง",
-  lg_spray:"แถบพ่น",
-  spray_h:"แถบพ่น (Demo)", spray_on:"แสดงแถบพ่นบนแผนที่",
-  spray_w:"แถบพ่น (ม.)", spray_k:"แถบหยุด (ม.)", spray_rate:"อัตราพ่น (L/ha)", spray_rate_rai:"≈ {0} L/ไร่ · ไฟล์ Rx เก็บเป็น L/ha เสมอ ไม่ขึ้นกับหน่วยบนจอ",
+  lg_spray:"แถบพ่น", lg_spot:"จุดพ่น", choose_spot:"จุดพ่น — point", ok_rows:"แสดงบนแผนที่ + ส่งออก", ok_strip:"แสดงบนแผนที่ + ส่งออก", ok_spot:"ส่งออกจุดพ่น", ok_box:"ส่งออกกล่อง Rx", os_on:"✓ อยู่ในไฟล์ส่งออก", os_off:"ยังไม่ส่งออก — แตะเพื่อเพิ่ม", os_seen:"เห็นบนแผนที่ แต่ยังไม่ส่งออก", o_bound:"ขอบเขตแปลง", o_ab:"เส้น AB", o_spot:"จุดพ่น", o_box:"กล่อง Rx (AllyNav)", o_strip:"แถบพ่น", o_rows:"เส้นแนวแถว", od_bound:"polygon · {0} มุม", od_nobound:"ยังไม่มีขอบเขต", od_noab:"ยังไม่มีเส้น AB", od_nospot:"ยังไม่มีจุด", od_spot:"{0} จุด", od_box:"{0} กล่อง · {1} ม.", od_strip:"{0} แถบ ใน polygon เดียว", od_badstrip:"สร้างไม่ได้ — ดูการ์ดแถบพ่น", od_rows:"{0} แถว", od_badrows:"สร้างไม่ได้ — ดูระยะระหว่างแถว", od_needboth:"ต้องมีขอบเขตและเส้น AB", ex_pick:"เลือกสิ่งที่จะส่งออก", ex_will:"จะได้โฟลเดอร์: {0}", ex_none:"ยังไม่ได้เลือกอะไรที่จะส่งออก", ex_spots_left:"มีจุดพ่น {0} จุดบนแผนที่ แต่ยังไม่ได้ติ๊กส่งออก", usb_left:"ในโฟลเดอร์ยังมีชั้นเดิม {0} (ไม่ได้แตะต้อง)", st_h:"จุดพ่น + กล่อง Rx (Demo)", st_how:"วิธีสร้างจุด", st_rows:"บนแถว", st_random:"สุ่มทั่วแปลง", st_tap:"แตะบนแผนที่", st_file:"จากไฟล์", st_nrow:"จุดต่อแถว", st_pos:"ตำแหน่งบนแถว", st_even:"สลับฟันปลา", st_rnd:"สุ่ม", st_ntot:"จำนวนจุดทั้งแปลง", st_add_start:"เริ่มแตะวางจุด", st_add_stop:"กำลังวางจุด — แตะตรงนี้เมื่อเสร็จ", st_tap_note:"แตะ = วางจุด · ลากก่อนยกนิ้วเพื่อเล็งตำแหน่ง · ใช้สองนิ้วซูม/เลื่อนแผนที่", st_pick:"เลือกไฟล์จุด…", st_src_none:"SW Maps · KML · Shapefile (.zip) · GeoJSON · CSV (lat, lon, rate)", st_src:"{0} · {1} จุด", st_layer:"ชั้นข้อมูล", st_field:"ฟิลด์อัตรา", st_field_none:"— ยังไม่เลือก —", st_colunit:"หน่วยในไฟล์", u_rai:"L/ไร่", u_ha:"L/ha", st_unit:"หน่วยอัตราพ่น", st_size:"ขนาดกล่อง (ม.)", st_range:"ช่วงอัตราที่สุ่ม (ทีละ 5)", st_make0:"สร้างจุด", st_make:"สร้าง {0} จุด", st_remake:"สร้างใหม่ {0} จุด", st_make_rows:"{0} แถว × {1}", st_need_ab:"ต้องมีขอบเขตและเส้น AB ก่อน จึงจะมีแถวให้วางจุด", st_need_rows:"ไม่มีแถวที่วางกล่องได้พอดี — ตรวจระยะระหว่างแถวหรือขนาดกล่อง", st_need_bound:"ต้องมีขอบเขตแปลงก่อน", st_need_n:"จำนวนจุดต้องเป็น 1 ขึ้นไป", st_need_less:"เกิน 2000 จุด — ลดจำนวนลง", st_n:"จำนวนจุด", st_area:"พื้นที่พ่น", st_range_rai:"อัตรา {0} L/ไร่ → ไฟล์ _RxBox เก็บ {1} L/ha", st_range_ha:"อัตรา {0} L/ha", st_all_zero:"ทุกจุดเป็น 0 — ไม่มีจุดที่พ่น", st_dir_ab:"กล่องวางแนวตามเส้น AB", st_dir_edge:"ยังไม่มีเส้น AB — กล่องวางตามขอบที่ยาวที่สุด", st_dir_north:"ยังไม่มีเส้น AB — กล่องวางตามทิศเหนือ", st_edit_note:"แตะจุดบนแผนที่เพื่อแก้อัตราหรือลบ · แตะแล้วลากเพื่อย้าย", st_fill:"เติมส่วนที่เหลือของแปลงเป็น 0 ใน _RxBox", st_undo:"↶ เลิกทำ", st_reroll:"สุ่มอัตราใหม่", st_clear:"ล้างจุด", st_loaded:"โหลด {0} จุดแล้ว", st_w_field:"เลือกฟิลด์อัตราก่อน — ตอนนี้ทุกจุดเป็น 0", st_w_nofield:"ไฟล์นี้ไม่มีคอลัมน์ตัวเลข ทุกจุดเป็น 0 — กด “สุ่มอัตราใหม่” หรือแตะจุดเพื่อใส่ค่า", st_w_missing:"{0} จุดไม่มีค่าในไฟล์ — ใช้ 0", st_w_outside:"{0} จุดอยู่นอกขอบแปลง", st_w_overlap:"กล่องซ้อนกัน {0} คู่ — ลดขนาดกล่องหรือจำนวนจุด", st_w_concave:"แปลงมีมุมเว้า — เติม 0 ไม่ได้ ส่งออกเฉพาะกล่อง", st_w_fillmany:"ส่วนเติม 0 เกิน 5000 ชิ้น — ส่งออกเฉพาะกล่อง", st_w_nobound:"ไม่มีขอบแปลง — เติม 0 ไม่ได้", st_e_size:"ขนาดกล่องต้องมากกว่า 0", st_e_many:"เกิน 5000 จุด", st_e_nopts:"ไม่พบจุดในไฟล์นี้", sb_title:"{0} · อัตรา ({1})", sb_add:"แตะแผนที่เพื่อวางจุด", sb_del:"ลบจุดนี้", sb_done:"เสร็จ", ver_h:"เวอร์ชัน — เลือกใช้และอ่านรายละเอียด", ver_note:"“เปิดใช้” จะเปิดเวอร์ชันนั้นในแท็บใหม่ งานในหน้านี้ไม่หาย · บุ๊กมาร์กลิงก์ไว้ใช้ประจำได้", ver_all:"หน้ารวมทุกเวอร์ชัน", ver_close:"ปิด", ver_now:"กำลังใช้", ver_std:"มาตรฐาน", ver_open:"เปิดใช้", ver_offweb:"ไม่มีบนเว็บ", ver_detail:"รายละเอียด ({0})", lg_rx:"อัตราน้อย → มาก",  spray_h:"แถบพ่น (Demo)",  spray_w:"แถบพ่น (ม.)", spray_k:"แถบหยุด (ม.)",
+  spray_spine:"สันเชื่อม (ม.)",
   spray_pitch:"ลายซ้ำทุก {0} ม. (พ่น {1} + หยุด {2})",
-  spray_cross:"หมุนแนวแถบ 90°",
-  spray_n:"จำนวนแถบพ่น", spray_area:"พื้นที่พ่น",
-  spray_note:"Rx Map ของ AllyNav: แถบพ่น = อัตราที่ตั้ง, แถบหยุด = 0 (VS100 หยุดพ่น) · บนจอ: Rx Spray → Import Rx → โฟลเดอร์ …_Rx",
-  spray_dir_ab:"แถบตั้งฉากกับเส้น AB — ขับตาม AB แล้วหัวพ่นสลับเปิด/ปิด",
-  spray_dir_edge:"ยังไม่มีเส้น AB — แถบอิงขอบที่ยาวที่สุด",
+  spray_neck:"สันแคบสุด {0} ม. · ถ้าจอไม่รับรูป ให้เพิ่มค่านี้",
+  spray_side:"ด้านที่วางสันเชื่อม", spray_left:"← ซ้าย", spray_right:"ขวา →",
+  spray_n:"จำนวนแถบพ่น", front_h:"แนวหน้าแปลง (เส้น A→C)", front_set:"กำหนดจุด C", front_auto:"อัตโนมัติ", front_pick:"แตะหรือลากบนแผนที่เพื่อเล็งแนวหน้าแปลง แล้วยกนิ้วเพื่อวางจุด C · ใกล้มุมแปลงจะดูดเข้ามุม", front_now:"แถบขนานกับ A→C · ทำมุม {0}° กับเส้น AB · C: {1}", front_isauto:"แอปเลือกให้", front_isman:"มุมแปลงที่เลือก", front_isfree:"วางเอง", front_drag:"ลากจุด C บนแผนที่เพื่อปรับ", front_edge:"ยังไม่มีเส้น AB — ใช้ขอบที่ยาวที่สุดแทนไปก่อน", spray_e_front:"A→C เกือบขนานกับเส้น AB — ขยับจุด C", spray_area:"พื้นที่พ่น",
+  spray_note:"ได้ polygon เดียว — สันเชื่อมทุกแถบไว้ด้านเดียว เครื่องพ่นที่เปิด/ปิดตามขอบเขตจึงพ่นตามรูปนี้ได้",
   spray_e_concave:"แปลงมีมุมเว้า — ยังสร้างแถบพ่นไม่ได้ (ต้องเป็นแปลงนูน)",
+  spray_e_spine:"สันเชื่อมกว้างเกินความกว้างแปลง — ลดค่าลง",
   spray_e_many:"แถบย่อยเกิน 500 แถบ — เพิ่มความกว้างแถบ",
-  spray_e_width:"ความกว้างต้องมากกว่า 0 ทุกช่อง", spray_e_rate:"อัตราพ่นต้องมากกว่า 0",
+  spray_e_width:"ความกว้างต้องมากกว่า 0 ทุกช่อง",
   spray_e_empty:"ไม่มีแถบพ่นตกในแปลงเลย — ตรวจค่าที่กรอก",
   about_h:"ผู้พัฒนา",
   dev_name:"วสุ อุดมเพทายกุล",
@@ -1347,7 +1569,7 @@ var I18N={
   fb_need:"กรุณาพิมพ์รายละเอียดก่อน", fb_copied:"คัดลอกแล้ว — วางในอีเมลถึง vasu.ud@kmitl.ac.th",
   fb_nomail:"เปิดแอปอีเมลไม่ได้ — ใช้ “คัดลอกข้อความ” แทน",
   ab_h:"เส้น AB (แนวขับ)", ab_setA:"กำหนดจุด A", ab_setB:"กำหนดจุด B", ab_clear:"ล้าง A/B",
-  ab_useLine:"ใช้ปลายเส้นที่โหลด",
+  ab_useLine:"↺ กลับไปใช้เส้น AB จากไฟล์",
   ab_none:"กด “กำหนดจุด A” แล้วแตะจุดบนขอบเขตหรือบนเส้น",
   ab_pickA:"แตะจุดบนขอบเขตหรือบนเส้น → เป็นจุด A",
   ab_pickB:"แตะจุดบนขอบเขตหรือบนเส้น → เป็นจุด B",
@@ -1360,7 +1582,7 @@ var I18N={
   export_h:"ส่งออก", fn_label:"ชื่อไฟล์", fn_edit:"แก้ไขได้", fn_ph:"field01",
   export_shp:"Shapefile (.zip)", export_kml:"KML",
   export_usb:"บันทึกลงไดรฟ์…", export_usb_sub:"Shapefile + KML",
-  usb_note:"เลือกในเครื่องหรือแฟลชไดรฟ์ USB · ได้โฟลเดอร์ชื่อเดียวกับไฟล์ (ทุกชั้น + KML) ไม่ต้องแตก zip · ชื่อซ้ำจะทับของเดิม",
+  usb_note:"เลือกในเครื่องหรือแฟลชไดรฟ์ USB · ได้โฟลเดอร์ชื่อเดียวกับไฟล์ (ชั้นที่ติ๊ก + KML) ไม่ต้องแตก zip · ชั้นชื่อซ้ำจะทับของเดิม",
   usb_done:"บันทึกโฟลเดอร์ “{0}” ลงใน “{1}” แล้ว — shapefile {2} ชั้น + KML",
   usb_done_here:"บันทึกลงโฟลเดอร์ “{0}” แล้ว — shapefile {1} ชั้น + KML",
   usb_fail:"บันทึกไม่สำเร็จ: {0} — ใช้ Shapefile (.zip) แทน",
@@ -1371,7 +1593,6 @@ var I18N={
   ex_abonly:"ไม่มีขอบเขต — จะส่งออกเฉพาะเส้น AB",
   ex_spray_bad:"แถบพ่นยังสร้างไม่ได้ (ดูการ์ดแถบพ่น) — ไม่ส่งออก",
   ex_rows_bad:"เส้นแนวแถวมากเกินไป (ดูการ์ดเส้นแนวแถว) — ไม่ส่งออก",
-  export_note:"ชื่อที่จาง = ไม่ส่งออก · แถบพ่นและเส้นแนวแถวออกไปด้วยเมื่อติ๊กแสดงบนแผนที่",
   changelog:"บันทึกการแก้ไข", unit_rai:"ไร่",
   theme_toLight:"โหมดสว่าง", theme_toDark:"โหมดมืด", map_osm:"แผนที่", map_sat:"ดาวเทียม",
   need_any:"ยังไม่มีอะไรให้ส่งออก",
@@ -1381,14 +1602,14 @@ var I18N={
  },
  en:{
   app_title:"AutoSteer Field Designer", app_sub:"Boundary + AB Line",
-  import_h:"Import file", import_drop:"Tap to choose a file, or drop one here", import_hint:"KML · KMZ · Shapefile (.shp / .zip) · SW Maps · GeoJSON",
+  import_h:"Import file", import_drop:"Tap to choose a file, or drop one here", import_hint:"KML · KMZ · Shapefile (.shp / .zip) · SW Maps · GeoJSON · CSV points",
   choose_h:"Choose what to load", choose_bound:"Field boundary — polygon", choose_ab:"AB line — line",
-  choose_hint:"Tap to select (it lights up on the map) · tap again = skip · one or both",
+  choose_hint:"Tap to select (it lights up on the map) · tap again = skip · take what you need",
   choose_load:"Load selected", choose_none:"none in this file", choose_nosel:"Nothing selected yet",
   pts:"pts",
   loaded_h:"Loaded", kv_bound:"Boundary", kv_line:"Loaded line", b_area:"Area",
   lg_bound:"Boundary", lg_ab:"AB line", lg_abOrig:"Original AB", lg_imp:"Loaded line", lg_rows:"Row lines",
-  rows_h:"Row lines", rows_show:"Show row lines on the map", rows_sp:"Row spacing (cm)",
+  rows_h:"Row lines",rows_sp:"Row spacing (cm)", rows_in:"First row from edge (cm)", rows_in_ab:"The first row is on the AB line", rows_in_off:"The first row is {0} cm from the AB line, into the field",
   rows_count:"Rows", rows_len:"Total length",
   rows_toomany:"Spacing too small (over 2000 rows) — try a larger spacing",
   rows_note:"For viewing on maps — AllyNav does not use them",
@@ -1405,18 +1626,17 @@ var I18N={
   rx_note:"Imports on the display and shows the field in the cab · the AB line becomes a 0.5 m strip · unzip into the Rx folder on the USB",
   rx_warn:"⚠ For viewing only — not a boundary or a guidance line; AutoTrac cannot follow it",
   rx_need:"Load a boundary or an AB line first",
-  lg_spray:"Spray strips",
-  spray_h:"Spray strips (Demo)", spray_on:"Show spray strips on the map",
-  spray_w:"Spray band (m)", spray_k:"Skip band (m)", spray_rate:"Rate (L/ha)", spray_rate_rai:"≈ {0} L/rai · an Rx file always holds L/ha, whatever the display unit",
+  lg_spray:"Spray strips", lg_spot:"Spots", choose_spot:"Spray spots — point", ok_rows:"Show on the map + export", ok_strip:"Show on the map + export", ok_spot:"Export the spots", ok_box:"Export the Rx boxes", os_on:"✓ Going into the export file", os_off:"Not exported — tap to add", os_seen:"On the map, not exported", o_bound:"Boundary", o_ab:"AB line", o_spot:"Spray spots", o_box:"Rx boxes (AllyNav)", o_strip:"Spray strips", o_rows:"Row lines", od_bound:"polygon · {0} corners", od_nobound:"no boundary yet", od_noab:"no AB line yet", od_nospot:"no spots yet", od_spot:"{0} points", od_box:"{0} boxes · {1} m", od_strip:"{0} bands in one polygon", od_badstrip:"can’t be built — see its card", od_rows:"{0} rows", od_badrows:"can’t be built — see the row spacing", od_needboth:"needs a boundary and an AB line", ex_pick:"Choose what to export", ex_will:"You will get: {0}", ex_none:"Nothing chosen to export yet", ex_spots_left:"{0} spots on the map are not ticked for export", usb_left:"older layers still in the folder: {0} (left alone)", st_h:"Spots + Rx boxes (Demo)", st_how:"How to make the spots", st_rows:"On the rows", st_random:"Random in field", st_tap:"Tap the map", st_file:"From a file", st_nrow:"Spots per row", st_pos:"Position on the row", st_even:"Zigzag", st_rnd:"Random", st_ntot:"Spots in the whole field", st_add_start:"Start placing spots", st_add_stop:"Placing spots — tap here when done", st_tap_note:"Tap = a spot · drag before lifting to aim · two fingers zoom and move the map", st_pick:"Choose a point file…", st_src_none:"SW Maps · KML · Shapefile (.zip) · GeoJSON · CSV (lat, lon, rate)", st_src:"{0} · {1} points", st_layer:"Layer", st_field:"Rate field", st_field_none:"— not chosen —", st_colunit:"Unit in the file", u_rai:"L/rai", u_ha:"L/ha", st_unit:"Rate unit", st_size:"Box size (m)", st_range:"Random rate range (steps of 5)", st_make0:"Make spots", st_make:"Make {0} spots", st_remake:"Make {0} new spots", st_make_rows:"{0} rows × {1}", st_need_ab:"Needs a boundary and an AB line first — they make the rows", st_need_rows:"No row has room for a box — check the row spacing or box size", st_need_bound:"Needs a field boundary first", st_need_n:"The number of spots must be 1 or more", st_need_less:"Over 2000 spots — ask for fewer", st_n:"Spots", st_area:"Sprayed area", st_range_rai:"Rate {0} L/rai → stored as {1} L/ha in _RxBox", st_range_ha:"Rate {0} L/ha", st_all_zero:"Every spot is 0 — nothing gets sprayed", st_dir_ab:"Boxes sit square to the AB line", st_dir_edge:"No AB line yet — boxes follow the longest edge", st_dir_north:"No AB line yet — boxes face north", st_edit_note:"Tap a spot on the map to change its rate or delete it · then drag it to move it", st_fill:"Fill the rest of the field with 0 in _RxBox", st_undo:"↶ Undo", st_reroll:"New rates", st_clear:"Clear", st_loaded:"{0} points loaded", st_w_field:"Choose the rate field — every spot is 0 for now", st_w_nofield:"No numeric column in this file, so every spot is 0 — press “New rates” or tap a spot to set it", st_w_missing:"{0} points had no value — using 0", st_w_outside:"{0} spots lie outside the boundary", st_w_overlap:"{0} pairs of boxes overlap — use smaller boxes or fewer spots", st_w_concave:"Concave field — it can’t be filled with 0, only the boxes go out", st_w_fillmany:"Over 5000 fill pieces — only the boxes go out", st_w_nobound:"No boundary — nothing to fill with 0", st_e_size:"The box size must be greater than 0", st_e_many:"Over 5000 spots", st_e_nopts:"No points in this file", sb_title:"{0} · rate ({1})", sb_add:"Tap the map to place a spot", sb_del:"Delete this spot", sb_done:"Done", ver_h:"Versions — open one or read about it", ver_note:"“Open” starts that version in a new tab, your work here stays · bookmark the link to keep using it", ver_all:"All versions page", ver_close:"Close", ver_now:"In use", ver_std:"Standard", ver_open:"Open", ver_offweb:"Not on the web", ver_detail:"Details ({0})", lg_rx:"low → high rate",  spray_h:"Spray strips (Demo)",  spray_w:"Spray band (m)", spray_k:"Skip band (m)",
+  spray_spine:"Spine (m)",
   spray_pitch:"Pattern repeats every {0} m (spray {1} + skip {2})",
-  spray_cross:"Rotate bands 90°",
-  spray_n:"Spray bands", spray_area:"Sprayed area",
-  spray_note:"Exported as an AllyNav Rx Map (VS100): spray band = the set rate, skip band = 0 (stop) · on the display: Rx Spray → Import Rx → the …_Rx folder",
-  spray_dir_ab:"Bands run across the AB line — drive the AB line and the booms toggle",
-  spray_dir_edge:"No AB line yet — bands follow the longest edge",
+  spray_neck:"Narrowest spine {0} m · widen it if the display rejects the shape",
+  spray_side:"Edge carrying the spine", spray_left:"← Left", spray_right:"Right →",
+  spray_n:"Spray bands", front_h:"Front of the field (A→C line)", front_set:"Set point C", front_auto:"Automatic", front_pick:"Tap or drag on the map to aim the front line, lift to place C · it snaps when close to a corner", front_now:"Strips run parallel to A→C · {0}° to the AB line · C: {1}", front_isauto:"picked by the app", front_isman:"a corner you picked", front_isfree:"placed by hand", front_drag:"drag C on the map to adjust", front_edge:"No AB line yet — using the longest edge for now", spray_e_front:"A→C runs almost along the AB line — move point C", spray_area:"Sprayed area",
+  spray_note:"One polygon — a spine on one side joins every band, so a sprayer that toggles on boundaries follows it",
   spray_e_concave:"This field has a concave corner — strips need a convex field for now",
+  spray_e_spine:"The spine is wider than the field — reduce it",
   spray_e_many:"Over 500 bands — widen the bands",
-  spray_e_width:"Every width must be greater than 0", spray_e_rate:"The rate must be greater than 0",
+  spray_e_width:"Every width must be greater than 0",
   spray_e_empty:"No spray band falls inside the field — check the widths",
   about_h:"Developer",
   dev_name:"Vasu Udompetaikul",
@@ -1429,7 +1649,7 @@ var I18N={
   fb_need:"Please write some details first", fb_copied:"Copied — paste it into an email to vasu.ud@kmitl.ac.th",
   fb_nomail:"Could not open a mail app — use “Copy text” instead",
   ab_h:"AB Line (guidance)", ab_setA:"Set point A", ab_setB:"Set point B", ab_clear:"Clear A/B",
-  ab_useLine:"Use the loaded line's endpoints",
+  ab_useLine:"↺ Back to the AB line from the file",
   ab_none:"Tap “Set point A”, then tap a vertex on the boundary or the line",
   ab_pickA:"Tap a vertex on the boundary or the line → point A",
   ab_pickB:"Tap a vertex on the boundary or the line → point B",
@@ -1442,7 +1662,7 @@ var I18N={
   export_h:"Export", fn_label:"File name", fn_edit:"editable", fn_ph:"field01",
   export_shp:"Shapefile (.zip)", export_kml:"KML",
   export_usb:"Save to a drive…", export_usb_sub:"Shapefile + KML",
-  usb_note:"This computer or a USB flash drive · one folder named after the file (every layer + KML), nothing to unzip · a same-name folder is replaced",
+  usb_note:"Pick this device or a USB drive · makes one folder named like the file (ticked layers + KML), nothing to unzip · a layer of the same name is replaced",
   usb_done:"Saved folder “{0}” into “{1}” — {2} shapefile layer(s) + KML",
   usb_done_here:"Saved into folder “{0}” — {1} shapefile layer(s) + KML",
   usb_fail:"Could not save: {0} — use Shapefile (.zip) instead",
@@ -1451,9 +1671,8 @@ var I18N={
   usb_no_api:"This browser does not support it (Chrome/Edge on a computer, Chrome on Android only) · use Shapefile (.zip) for now",
   ex_boundonly:"No AB line yet — the boundary alone will be exported",
   ex_abonly:"No boundary — the AB line alone will be exported",
-  ex_spray_bad:"Spray strips can’t be built yet (see their card) — left out",
+  ex_spray_bad:"The spray strips can’t be built yet (see their card) — left out",
   ex_rows_bad:"Too many row lines (see their card) — left out",
-  export_note:"Faded names are not exported · spray strips and row lines go too while shown on the map",
   changelog:"Changelog", unit_rai:"rai",
   theme_toLight:"Light mode", theme_toDark:"Dark mode", map_osm:"Map", map_sat:"Satellite",
   need_any:"Nothing to export yet",
@@ -1480,7 +1699,9 @@ function applyLang(){
   for(i=0;i<tt.length;i++){tt[i].setAttribute("title",t(tt[i].getAttribute("data-i18n-title")));}
   document.getElementById("langBtn").textContent=(LANG==="th")?"EN":"ไทย";
   document.documentElement.lang=LANG;
-  syncThemeBtn(); renderChooser(); updateInfo(); updateAbHint();
+  syncThemeBtn(); if(!el("card-chooser").classList.contains("hidden")) renderChooser();
+  if(layers.boundary) redraw(); else updateInfo();          // redraw: tooltips carry the unit
+  updateAbHint();
 }
 function setLang(l){LANG=l;applyLang();}
 /* ============================================================================
@@ -2008,6 +2229,44 @@ function cleanRing(ring, tol){                     // drop repeats + collinear S
   return out.length>=3 ? out : [];
 }
 function ringAreaUV(r){ let s=0; for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length]; s+=a[0]*b[1]-b[0]*a[1];} return Math.abs(s/2); }
+/* The upper (or lower) chain of a CONVEX ring, as a piecewise-linear v(u).
+   The spine must hug the FIELD EDGE, not a single highest point: on a field
+   whose two long edges are not parallel, measuring the spine down from vMax
+   eats the whole connector at the far end and the comb pinches into separate
+   pieces. Offsetting the chain itself keeps the connector SP wide all along. */
+function convexChain(F, upper){
+  /* Walk the ring between its extreme-u vertices instead of testing each edge's
+     direction: a side that is vertical in u carries micron-level noise from the
+     lat/lon round trip, so sign tests put it on the wrong chain and corrupt it. */
+  const n=F.length; if(n<3) return [];
+  const TOL=1e-6;
+  const better=(a,b)=>upper ? a[1]>b[1] : a[1]<b[1];
+  let iMax=0, iMin=0;
+  for(let i=1;i<n;i++){
+    const a=F[i], b=F[iMax];
+    if(a[0]>b[0]+TOL || (Math.abs(a[0]-b[0])<=TOL && better(a,b))) iMax=i;
+  }
+  for(let i=1;i<n;i++){
+    const a=F[i], b=F[iMin];
+    if(a[0]<b[0]-TOL || (Math.abs(a[0]-b[0])<=TOL && better(a,b))) iMin=i;
+  }
+  const out=[];                                      // CCW: upper runs iMax->iMin, lower iMin->iMax
+  let i = upper ? iMax : iMin; const stop = upper ? iMin : iMax;
+  out.push(F[i]);
+  for(let guard=0; i!==stop && guard<=n; guard++){ i=(i+1)%n; out.push(F[i]); }
+  if(upper) out.reverse();                           // ascending u, uMin .. uMax
+  return out;
+}
+function chainVAt(chain, u){
+  const n=chain.length; if(!n) return null;
+  if(u<=chain[0][0]) return chain[0][1];
+  if(u>=chain[n-1][0]) return chain[n-1][1];
+  for(let i=0;i<n-1;i++){
+    const a=chain[i], b=chain[i+1];
+    if(u>=a[0] && u<=b[0]){ const tt=(b[0]-a[0])?(u-a[0])/(b[0]-a[0]):0; return a[1]+(b[1]-a[1])*tt; }
+  }
+  return chain[n-1][1];
+}
 function longestEdge(poly){                        // fallback band direction when no AB line
   if(!poly || poly.length<2) return null;
   let best=-1, bi=0;
@@ -2018,25 +2277,42 @@ function longestEdge(poly){                        // fallback band direction wh
   }
   return [poly[bi], poly[(bi+1)%poly.length]];
 }
-/* --- Spray strips as an Rx Map (v1.23, replaces the v1.12-1.22 comb).
-       The field is cut into bands across the band axis, starting at its first edge with a
-       spray band: spray bands carry `rate`, skip bands 0 (AllyNav VS100: rate 0 = stop spraying).
-       Together the bands cover the whole field, so nothing depends on how a display treats
-       ground outside the map. Convex fields only for now: a band could otherwise fall apart
-       into pieces. opt = {sprayW, skipW, rate (L/ha), cross:bool, cap} — metres --- */
-function sprayZones(poly, A, B, opt){
-  const o=opt||{}, S=+o.sprayW, K=+o.skipW, R=+o.rate;
-  const bad=r=>({zones:[], teeth:0, areaM2:0, fieldM2:0, pct:0, rate:R, ok:false, reason:r});
+/* The front of the field = the vector A->C. base is A when A sits on the boundary, else the
+   boundary corner nearest to it. C is found as the vertex furthest to the side of AB while
+   staying at A's end: the other front corner, also when the front edge has points in between. */
+function fieldFront(poly, A, B){
+  if(!poly || poly.length<3 || !A || !B) return null;
+  const ua=LL2UTM(A.lat,A.lon), ub=LL2UTM(B.lat,B.lon); let x=ub.E-ua.E, y=ub.N-ua.N; const L=Math.hypot(x,y);
+  if(!L) return null; x/=L; y/=L;
+  const F=poly.map(p=>{ const q=LL2UTM(p.lat,p.lon), e=q.E-ua.E, n=q.N-ua.N; return [e*x+n*y, n*x-e*y]; });
+  let o=[0,0], base={lat:A.lat,lon:A.lon};
+  if(ringDistUV([0,0],F)>1){ let k=0; F.forEach((q,i)=>{ if(Math.hypot(q[0],q[1])<Math.hypot(F[k][0],F[k][1])) k=i; }); o=F[k]; base=poly[k]; }
+  let c=-1, best=0;
+  F.forEach((q,i)=>{ const s=Math.abs(q[1]-o[1])-0.7*Math.abs(q[0]-o[0]); if(s>best+1e-6){ best=s; c=i; } });
+  return {base:{lat:base.lat,lon:base.lon}, c:c, C:c<0 ? null : {lat:poly[c].lat,lon:poly[c].lon}};
+}
+/* opt = {sprayW, skipW, spineW, side:'left'|'right', front:[base,C], cap} — metres.
+   With front, every band edge is parallel to base->C and widths are measured square to it;
+   without it the bands are square to A->B. left/right always means left/right of A->B. */
+function sprayStrips(poly, A, B, opt){
+  const o=opt||{}, S=+o.sprayW, K=+o.skipW, SP=+o.spineW;
+  const bad=r=>({ring:[], teeth:0, areaM2:0, fieldM2:0, pct:0, ok:false, reason:r});
   if(!poly || poly.length<3) return bad('no_boundary');
   if(!A || !B) return bad('no_ab');
-  if(!(S>0) || !(K>0)) return bad('bad_width');
-  if(!(R>0)) return bad('bad_rate');
+  if(!(S>0) || !(K>0) || !(SP>0)) return bad('bad_width');
 
   const ua=LL2UTM(A.lat,A.lon), ub=LL2UTM(B.lat,B.lon), zone=ua.Zone;
   let dE=ub.E-ua.E, dN=ub.N-ua.N; const LEN=Math.hypot(dE,dN);
   if(!LEN) return bad('no_ab');
   dE/=LEN; dN/=LEN;
-  if(o.cross){ const sw=dE; dE=-dN; dN=sw; }       // rotate the whole pattern 90 deg
+  if(o.front && o.front[0] && o.front[1]){
+    const p=LL2UTM(o.front[0].lat,o.front[0].lon), q=LL2UTM(o.front[1].lat,o.front[1].lon);
+    let fE=q.N-p.N, fN=-(q.E-p.E); const fl=Math.hypot(fE,fN);        // square to the front
+    let toB=fl ? (fE*dE+fN*dN)/fl : 0;
+    if(Math.abs(toB)<0.25) return bad('bad_front');                    // under ~15 deg from AB: not a front
+    if(toB<0){ fE=-fE; fN=-fN; }
+    dE=fE/fl; dN=fN/fl;
+  }
   const nE=-dN, nN=dE;                             // left-hand normal of the band axis
   const toUV=q=>[ (q.E-ua.E)*dE+(q.N-ua.N)*dN, (q.E-ua.E)*nE+(q.N-ua.N)*nN ];
   const toLL=q=>UTM2LL(ua.E+q[0]*dE+q[1]*nE, ua.N+q[0]*dN+q[1]*nN, zone);
@@ -2046,26 +2322,435 @@ function sprayZones(poly, A, B, opt){
   let uMin=Infinity,uMax=-Infinity,vMin=Infinity,vMax=-Infinity;
   for(const q of F){ if(q[0]<uMin)uMin=q[0]; if(q[0]>uMax)uMax=q[0];
                      if(q[1]<vMin)vMin=q[1]; if(q[1]>vMax)vMax=q[1]; }
+  if(SP >= (vMax-vMin)) return bad('spine_too_wide');
   const span=uMax-uMin, nT=Math.floor(span/(S+K))+1, cap=o.cap||500;
   if(nT>cap) return Object.assign(bad('too_many'),{teeth:nT});
-  const vL=vMin-1, vH=vMax+1;
+  const M=Math.max(10, 0.25*Math.max(span, vMax-vMin));
 
-  const zones=[]; let u=uMin, k=0, teeth=0, sprayed=0;
-  while(u < uMax-1e-9){
-    const spray=(k%2===0), w=spray?S:K, u2=Math.min(u+w, uMax);
-    const piece=cleanRing(clipConvexSH(F, ringCCW([[u,vL],[u2,vL],[u2,vH],[u,vH]])));
-    const a=piece.length>=3 ? ringAreaUV(piece) : 0;
-    if(a>0.01){
-      zones.push({ ring: piece.map(q=>{ const g=toLL(q); return {lat:g.lat, lon:g.lon}; }),
-                   rate: spray?R:0, spray:spray, areaM2:a });
-      if(spray){ teeth++; sprayed+=a; }
-    }
-    u+=w; k++;
+  const left=(o.side!=='right');
+  const spineChain=convexChain(F, left), farChain=convexChain(F, !left);
+  if(spineChain.length<2) return bad('empty');
+  const sv=u=>chainVAt(spineChain,u) + (left ? -SP : SP);   // spine inner edge, SP inside the edge
+  const vOut = left ? vMax+M  : vMin-M;            // spine outer edge (outside the field)
+  const vFar = left ? vMin-M  : vMax+M;            // far tip of every tooth
+  const uL=uMin-M, uR=uMax+M;
+
+  const bands=[];
+  for(let k=0;k<nT;k++){ const a=uMin+k*(S+K); bands.push([a,a+S]); }
+
+  /* chain corners that fall in a gap become real vertices of the spine underside */
+  const breaks=spineChain.map(q=>q[0]).filter(x=>x>uL && x<uR);
+  const under=(fromU,toU,arr)=>{                   // walk the underside right-to-left
+    breaks.filter(x=>x<fromU-1e-9 && x>toU+1e-9).sort((a,b)=>b-a)
+          .forEach(x=>arr.push([x, sv(x)]));
+  };
+  const comb=[[uL,vOut],[uR,vOut],[uR,sv(uR)]];
+  let prev=uR;
+  for(let k=bands.length-1;k>=0;k--){
+    under(prev, bands[k][1], comb);
+    comb.push([bands[k][1],sv(bands[k][1])],[bands[k][1],vFar],
+              [bands[k][0],vFar],[bands[k][0],sv(bands[k][0])]);
+    prev=bands[k][0];
   }
-  if(!teeth) return bad('empty');
-  const fieldM2=ringAreaUV(F);
-  return { zones:zones, teeth:teeth, areaM2:sprayed, fieldM2:fieldM2, rate:R,
-           pct: fieldM2 ? 100*sprayed/fieldM2 : 0, ok:true, reason:'' };
+  under(prev, uL, comb);
+  comb.push([uL,sv(uL)]);
+
+  const clipped=cleanRing(clipConvexSH(comb, F));
+  if(clipped.length<3) return bad('empty');
+
+  let teeth=0;                                     // bands that actually reach the field
+  for(const b of bands){
+    const piece=clipConvexSH(F, ringCCW([[b[0],vFar],[b[1],vFar],[b[1],vOut],[b[0],vOut]]));
+    if(piece.length>=3 && ringAreaUV(piece)>0.05) teeth++;
+  }
+  /* narrowest connector across the gaps — what actually holds the comb together */
+  let neck=Infinity;
+  for(let k=0;k+1<bands.length;k++){
+    const mid=(bands[k][1]+bands[k+1][0])/2;
+    if(mid<=uMin || mid>=uMax) continue;
+    const edge=chainVAt(spineChain,mid), far=chainVAt(farChain,mid), cut=sv(mid);
+    const w = left ? (edge - Math.max(far,cut)) : (Math.min(far,cut) - edge);
+    if(w<neck) neck=w;
+  }
+  if(!isFinite(neck)) neck=SP;
+  const areaM2=ringAreaUV(clipped), fieldM2=ringAreaUV(F);
+  return { ring: clipped.map(q=>{ const g=toLL(q); return {lat:g.lat, lon:g.lon}; }),
+           teeth:teeth, areaM2:areaM2, fieldM2:fieldM2, neckM:neck,
+           pct: fieldM2 ? 100*areaM2/fieldM2 : 0, ok:true, reason:'' };
+}
+/* --- Rx Map from points (exported as _RxBox) ------------------------------
+   Every point becomes a square box centred on it, its sides parallel and perpendicular to
+   the AB line, carrying that point's rate. Rates come in as L/rai and leave as L/ha
+   (AllyNav: an Rx file always holds L/ha). With opt.fill, the rest of a CONVEX field is
+   tiled with rate-0 pieces (VS100: 0 = stop spraying), so nothing depends on how the display
+   treats ground outside the map. No piece has a hole: the field is cut into slabs at every
+   box edge, and each slab keeps only the gaps between the boxes that span it.
+   opt = {size (m), poly, fill:bool, cap} · rates[i] = L/rai of pts[i] --- */
+function ptInRingUV(p, r){ let c=false;
+  for(let i=0,j=r.length-1;i<r.length;j=i++){ const a=r[i], b=r[j];
+    if(((a[1]>p[1])!==(b[1]>p[1])) && (p[0] < (b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])) c=!c; }
+  return c; }
+function rateStr(v){ return String(+(+v).toFixed(2)); }
+function rxBoxes(pts, rates, A, B, opt){
+  const o=opt||{}, S=+o.size, cap=o.cap||5000;
+  const res={boxes:[], fill:[], zones:[], n:0, sprayN:0, areaM2:0, fieldM2:0, outside:0, overlap:0,
+             minRai:0, maxRai:0, ok:false, reason:'', fillReason:''};
+  if(!pts || !pts.length){ res.reason='no_points'; return res; }
+  if(pts.length>cap){ res.reason='too_many'; return res; }
+  if(!(S>0)){ res.reason='bad_size'; return res; }
+  if(!A || !B){ res.reason='no_dir'; return res; }
+  const ua=LL2UTM(A.lat,A.lon), ub=LL2UTM(B.lat,B.lon), zone=ua.Zone;
+  let dE=ub.E-ua.E, dN=ub.N-ua.N; const LEN=Math.hypot(dE,dN);
+  if(!LEN){ res.reason='no_dir'; return res; }
+  dE/=LEN; dN/=LEN; const nE=-dN, nN=dE;
+  const toUV=g=>{ const q=LL2UTM(g.lat,g.lon); return [(q.E-ua.E)*dE+(q.N-ua.N)*dN, (q.E-ua.E)*nE+(q.N-ua.N)*nN]; };
+  const toLL=q=>{ const g=UTM2LL(ua.E+q[0]*dE+q[1]*nE, ua.N+q[0]*dN+q[1]*nN, zone); return {lat:g.lat, lon:g.lon}; };
+  const F=(o.poly && o.poly.length>=3) ? ringCCW(o.poly.map(toUV)) : null;
+  if(F) res.fieldM2=ringAreaUV(F);
+  const h=S/2, bx=[];
+  let lo=Infinity, hi=-Infinity;
+  pts.forEach(function(p,i){
+    const c=toUV(p), r=+rates[i], rai=(isFinite(r) && r>0) ? r : 0;
+    const b={u0:c[0]-h, u1:c[0]+h, v0:c[1]-h, v1:c[1]+h};
+    bx.push(b);
+    res.boxes.push({ ring:[[b.u0,b.v0],[b.u1,b.v0],[b.u1,b.v1],[b.u0,b.v1]].map(toLL),
+                     i:i, rateRai:rai, rate:+lraiToLha(rai).toFixed(4), spray:rai>0, box:true,
+                     areaM2:S*S, center:{lat:p.lat, lon:p.lon},
+                     label:'P'+String(i+1).padStart(2,'0')+' '+rateStr(rai)+' L/rai' });
+    if(rai>0){ res.sprayN++; if(rai<lo)lo=rai; if(rai>hi)hi=rai; }
+    if(F && !ptInRingUV(c,F) && ringDistUV(c,F)>0.05) res.outside++;      // a spot ON the edge is not outside
+  });
+  if(res.sprayN){ res.minRai=lo; res.maxRai=hi; }
+  res.areaM2=res.sprayN*S*S;
+  const E=1e-6, TOUCH=0.005;                        // sides less than 5 mm into each other only touch
+  for(let a=0;a<bx.length;a++) for(let b=a+1;b<bx.length;b++){
+    const p=bx[a], q=bx[b];
+    if(p.u0<q.u1-TOUCH && q.u0<p.u1-TOUCH && p.v0<q.v1-TOUCH && q.v0<p.v1-TOUCH) res.overlap++;
+  }
+  if(o.fill){
+    if(!F) res.fillReason='no_boundary';
+    else if(!ringIsConvex(F)) res.fillReason='concave';
+    else {
+      let uMin=Infinity,uMax=-Infinity,vMin=Infinity,vMax=-Infinity;
+      for(const q of F){ if(q[0]<uMin)uMin=q[0]; if(q[0]>uMax)uMax=q[0];
+                         if(q[1]<vMin)vMin=q[1]; if(q[1]>vMax)vMax=q[1]; }
+      const cuts=[uMin,uMax];
+      bx.forEach(b=>{ [b.u0,b.u1].forEach(u=>{ if(u>uMin+E && u<uMax-E) cuts.push(u); }); });
+      cuts.sort((x,y)=>x-y);
+      const U=[cuts[0]]; for(const u of cuts) if(u-U[U.length-1]>E) U.push(u);
+      const vL=vMin-1, vH=vMax+1, out=[];
+      const gapsOf=(a,c)=>{
+        const iv=bx.filter(b=>b.u0<=a+E && b.u1>=c-E).map(b=>[b.v0,b.v1]).sort((x,y)=>x[0]-y[0]);
+        const g=[]; let cur=vL;
+        for(const q of iv){ if(q[0]>cur+E) g.push([cur,q[0]]); if(q[1]>cur) cur=q[1]; }
+        if(vH>cur+E) g.push([cur,vH]);
+        return g; };
+      const same=(g1,g2)=>g1.length===g2.length && g1.every((x,k)=>Math.abs(x[0]-g2[k][0])<E && Math.abs(x[1]-g2[k][1])<E);
+      const flush=sl=>{ for(const g of sl.g){
+          const piece=cleanRing(clipConvexSH(F, ringCCW([[sl.a,g[0]],[sl.c,g[0]],[sl.c,g[1]],[sl.a,g[1]]])));
+          if(piece.length>=3){ const ar=ringAreaUV(piece); if(ar>1e-3) out.push({uv:piece, areaM2:ar}); } } };
+      let cur=null;
+      for(let k=0;k+1<U.length && out.length<=cap;k++){
+        const a=U[k], c=U[k+1], g=gapsOf(a,c);
+        if(cur && same(cur.g,g)) cur.c=c;            // neighbouring slabs with the same gaps -> one piece
+        else { if(cur) flush(cur); cur={a:a, c:c, g:g}; }
+      }
+      if(cur && out.length<=cap) flush(cur);
+      if(out.length>cap) res.fillReason='too_many';
+      else res.fill=out.map((f,k)=>({ ring:f.uv.map(toLL), rate:0, rateRai:0, spray:false, box:false,
+                                      areaM2:f.areaM2, label:'Z'+String(k+1).padStart(2,'0')+' 0 L/ha' }));
+    }
+  }
+  res.zones=res.boxes.concat(res.fill);
+  res.n=res.boxes.length; res.ok=res.n>0;
+  return res;
+}
+/* rate -> box colour on screen: pale yellow (lowest) -> green -> deep blue (highest) */
+function rxRamp(t){
+  const S=[[255,236,130],[38,198,140],[21,101,192]];
+  t=Math.max(0, Math.min(1, +t||0)); const x=t*2, k=Math.min(1, Math.floor(x)), f=x-k;
+  return '#'+S[k].map((v,j)=>Math.round(v+(S[k+1][j]-v)*f).toString(16).padStart(2,'0')).join('');
+}
+
+function rxColor(rx, rai){ return rxRamp(rx.maxRai>rx.minRai ? (rai-rx.minRai)/(rx.maxRai-rx.minRai) : 1); }
+
+/* --- Rx points: any point layer with a numeric column (the rate, L/rai) --- */
+function rxNum(v){
+  if(typeof v==='number') return isFinite(v) ? v : NaN;
+  const s=String(v==null?'':v).trim().replace(/^([-+]?\d+),(\d+)$/,'$1.$2');   // 12,5 -> 12.5
+  return /^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(s) ? parseFloat(s) : NaN;
+}
+/* columns where every filled-in value is a number (at least one) */
+function numericFields(pts){
+  const seen=[], st={};
+  (pts||[]).forEach(p=>{ Object.keys(p.props||{}).forEach(k=>{
+    if(!st[k]){ st[k]={n:0,bad:0}; seen.push(k); }
+    const v=p.props[k]; if(v===null || v===undefined || String(v).trim()==='') return;
+    if(isFinite(rxNum(v))) st[k].n++; else st[k].bad++; }); });
+  return seen.filter(k=>st[k].n>0 && st[k].bad===0);
+}
+/* Which column is the rate? A rate-like name wins; else the only numeric column that is not an
+   id / position / time; else none — the user picks, rather than spraying by row number. */
+function isRateName(f){ return /rate|อัตรา|dose|^rx|l_?(per_?)?rai|^rai$|^l_?(per_?)?ha$/i.test(f||''); }
+function pickRateField(fields){
+  const fs=fields||[], hit=fs.find(isRateName); if(hit) return hit;
+  const c=fs.filter(f=>!/^(name|id|fid|no|num|seq|index|point|objectid|uuid)$|_id$|lat|lon|lng|elev|alt|height|ht$|time|date|accuracy|hdop|pdop|vdop|speed|bearing|sats?|fix|^[xyz]$|zone|east|north/i.test(f));
+  return c.length===1 ? c[0] : '';
+}
+/* --- Spots (v1.25): where to spray, one point + one rate each --------------------------
+   A spot comes from a file, or is made here three ways: along the row lines, at random over
+   the field, or by tapping the map. Rates are kept in L/rai whatever unit is on screen. --- */
+/* the multiples of step inside [lo,hi] (either order); never empty */
+function rateSteps(lo, hi, step){
+  const a=Math.min(lo,hi), b=Math.max(lo,hi), out=[];
+  for(let k=Math.ceil(a/step-1e-9); k*step<=b+1e-9; k++) out.push(k*step);
+  return out.length ? out : [a];
+}
+function pickOne(list, rng){ return list[Math.min(list.length-1, Math.floor(rng()*list.length))]; }
+/* How far to push the row pattern off the AB line so that the first row is at least d metres
+   inside the field edge AB runs along. 0 when AB is already that far in. + = right of A->B. */
+function rowShift(poly, A, B, d){
+  if(!poly || poly.length<3 || !A || !B || !(d>0)) return 0;
+  const ua=LL2UTM(A.lat,A.lon), ub=LL2UTM(B.lat,B.lon), x=ub.E-ua.E, y=ub.N-ua.N, L=Math.hypot(x,y);
+  if(!L) return 0;
+  const s=poly.map(p=>{ const q=LL2UTM(p.lat,p.lon); return ((q.E-ua.E)*y-(q.N-ua.N)*x)/L; });
+  const left=-Math.min(...s), right=Math.max(...s);               // field to the left / right of AB
+  return left<=right ? Math.max(0,d-left) : -Math.max(0,d-right);
+}
+/* where along a line v = const the ring is crossed: [[u0,u1],…] */
+function ringCutsV(F, v){
+  const x=[];
+  for(let i=0;i<F.length;i++){ const a=F[i], b=F[(i+1)%F.length];
+    if((a[1]>v)!==(b[1]>v)) x.push(a[0]+(v-a[1])*(b[0]-a[0])/(b[1]-a[1])); }
+  x.sort((p,q)=>p-q); const out=[];
+  for(let i=0;i+1<x.length;i+=2) out.push([x[i],x[i+1]]);
+  return out;
+}
+function cutsAnd(P, Q){ const out=[];
+  P.forEach(p=>Q.forEach(q=>{ const a=Math.max(p[0],q[0]), b=Math.min(p[1],q[1]); if(b>a) out.push([a,b]); }));
+  return out; }
+/* every row with the stretches where a box centre may lie so the whole box is in the field.
+   A,B = the first row's line. Rows with no room are left out. */
+function rowRoom(poly, A, B, spacing, size, cap){
+  const res={rows:[], toLL:null}; if(!poly || poly.length<3 || !A || !B || !(spacing>0)) return res;
+  const ua=LL2UTM(A.lat,A.lon), ub=LL2UTM(B.lat,B.lon); let x=ub.E-ua.E, y=ub.N-ua.N; const L=Math.hypot(x,y);
+  if(!L) return res; x/=L; y/=L;
+  const F=poly.map(p=>{ const q=LL2UTM(p.lat,p.lon), e=q.E-ua.E, n=q.N-ua.N; return [e*x+n*y, e*y-n*x]; });   // u along, v right
+  const vs=F.map(q=>q[1]), h=size/2, in1=Math.max(0,h-0.001);     // 1 mm slack: a box side may lie ON the edge
+  const k0=Math.ceil(Math.min(...vs)/spacing-1e-9), k1=Math.floor(Math.max(...vs)/spacing+1e-9);
+  if(k1-k0+1>(cap||2000)) return res;
+  for(let k=k0;k<=k1;k++){ const v=k*spacing;
+    const iv=cutsAnd(cutsAnd(ringCutsV(F,v-in1), ringCutsV(F,v+in1)), ringCutsV(F,v)).map(p=>[p[0]+h,p[1]-h]).filter(p=>p[1]>=p[0]);
+    if(iv.length) res.rows.push({k:k, v:v, iv:iv, len:iv.reduce((s,p)=>s+p[1]-p[0],0)}); }
+  res.toLL=(u,v)=>{ const g=UTM2LL(ua.E+u*x+v*y, ua.N+u*y-v*x, ua.Zone); return {lat:g.lat, lon:g.lon}; };
+  return res;
+}
+/* n spots on every row that has room (room = rowRoom()).
+   'even'  : equal gaps, every other row moved half a gap, so the spots zigzag
+   'random': boxes of one row never overlap; of 60 draws, the one lining up least with the row
+             before is kept. A row too short for n boxes falls back to even */
+function spotsOnRows(room, n, mode, size, rng){
+  const out=[]; let prev=[];
+  room.rows.forEach((r,j)=>{
+    const toU=d=>{ let k=0; while(k<r.iv.length-1 && d>r.iv[k][1]-r.iv[k][0]){ d-=r.iv[k][1]-r.iv[k][0]; k++; }
+                   return Math.min(r.iv[k][1], r.iv[k][0]+d); };
+    const free=r.len-(n-1)*size; let at=null;
+    if(mode==='random' && free>0){
+      let best=-1;
+      for(let q=0;q<60 && best<size;q++){
+        const c=[]; for(let i=0;i<n;i++) c.push(rng()*free);
+        const u=c.sort((a,b)=>a-b).map((d,i)=>toU(d+i*size));
+        const near=prev.length ? Math.min(...u.map(a=>Math.min(...prev.map(b=>Math.abs(a-b))))) : size;
+        if(near>best){ best=near; at=u; }
+      }
+    } else { at=[]; for(let i=0;i<n;i++) at.push(toU(r.len*(i+(j%2 ? 0.75 : 0.25))/n)); }
+    at.forEach(u=>{ const g=room.toLL(u,r.v); g.row=j+1; out.push(g); });
+    prev=at;
+  });
+  return out;
+}
+/* n spots at random over the field (concave is fine). First choice: the whole box inside and
+   touching no other box; when the field gets too full the rule is relaxed one step at a time
+   (overlap allowed, then only the centre inside) so n is always reached. */
+function spotsRandom(poly, A, B, n, size, rng){
+  if(!poly || poly.length<3 || !A || !B) return [];
+  const ua=LL2UTM(A.lat,A.lon), ub=LL2UTM(B.lat,B.lon);
+  let dE=ub.E-ua.E, dN=ub.N-ua.N; const LEN=Math.hypot(dE,dN); if(!LEN) return [];
+  dE/=LEN; dN/=LEN; const nE=-dN, nN=dE, h=size/2;
+  const F=poly.map(g=>{ const q=LL2UTM(g.lat,g.lon); return [(q.E-ua.E)*dE+(q.N-ua.N)*dN, (q.E-ua.E)*nE+(q.N-ua.N)*nN]; });
+  const us=F.map(q=>q[0]), vs=F.map(q=>q[1]);
+  const u0=Math.min(...us), uw=Math.max(...us)-u0, v0=Math.min(...vs), vw=Math.max(...vs)-v0, got=[];
+  const inside=c=>ptInRingUV(c,F), boxIn=c=>[[-h,-h],[h,-h],[h,h],[-h,h]].every(d=>inside([c[0]+d[0],c[1]+d[1]]));
+  const clear=c=>got.every(g=>Math.abs(g[0]-c[0])>=size || Math.abs(g[1]-c[1])>=size);
+  const rules=[c=>inside(c)&&boxIn(c)&&clear(c), c=>inside(c)&&boxIn(c), inside];
+  let rule=0;
+  while(got.length<n && rule<rules.length){
+    let hit=null;
+    for(let k=0;k<800 && !hit;k++){ const c=[u0+rng()*uw, v0+rng()*vw]; if(rules[rule](c)) hit=c; }
+    if(hit) got.push(hit); else rule++;
+  }
+  return got.map(c=>{ const g=UTM2LL(ua.E+c[0]*dE+c[1]*nE, ua.N+c[0]*dN+c[1]*nN, ua.Zone); return {lat:g.lat, lon:g.lon}; });
+}
+/* distance from a point to a ring's edge, metres */
+function ringDistUV(p, r){ let m=Infinity;
+  for(let i=0;i<r.length;i++){ const a=r[i], b=r[(i+1)%r.length], x=b[0]-a[0], y=b[1]-a[1], L=x*x+y*y;
+    const t=L ? Math.max(0,Math.min(1,((p[0]-a[0])*x+(p[1]-a[1])*y)/L)) : 0;
+    m=Math.min(m, Math.hypot(p[0]-a[0]-t*x, p[1]-a[1]-t*y)); }
+  return m; }
+/* which unit a rate column is in, when its name says so: 'ha' | 'rai' | '' */
+function unitOfField(f){ f=String(f||'');
+  if(/^tgt_rate/i.test(f) || /เฮก|(^|[^a-z])l?_?(per_?)?ha$|lha$|hectare/i.test(f)) return 'ha';
+  return /rai$|ไร่/i.test(f) ? 'rai' : ''; }
+/* rate column of a file -> L/rai per point; blanks and negatives take def (L/rai) */
+function spotRates(pts, field, unit, def){
+  let missing=0;
+  const rates=(pts||[]).map(p=>{ const v=field ? rxNum((p.props||{})[field]) : NaN;
+    if(isFinite(v) && v>=0) return unit==='ha' ? v*HA_PER_RAI : v;
+    missing++; return def; });
+  return {rates:rates, missing:missing};
+}
+/* one list per point layer: KML folder, shapefile, SW Maps layer, or the whole file */
+function groupPointLayers(pts, fallback){
+  const by={}, out=[];
+  (pts||[]).forEach(p=>{ const k=p.layer||fallback||'points'; if(!by[k]){ by[k]={label:k, points:[]}; out.push(by[k]); } by[k].points.push(p); });
+  out.forEach(l=>{
+    /* points simply named "60", "45"… : offer the name as a column too (never picked by itself) */
+    if(l.points.every(p=>isFinite(rxNum(p.name)) && !('name' in p.props))) l.points.forEach(p=>{ p.props.name=p.name; });
+    l.fields=numericFields(l.points); l.field=pickRateField(l.fields); });
+  return out;
+}
+/* which layer is the spots? ours (_spot), else a rate column, else the only one, else none */
+function pickSpotLayer(ls){
+  let i=ls.findIndex(l=>/_spot$/i.test(l.label)); if(i<0) i=ls.findIndex(l=>isRateName(l.field));
+  return i; }
+function _rxPt(lat, lon, props, name){
+  lat=+lat; lon=+lon;
+  if(!(isFinite(lat) && isFinite(lon) && Math.abs(lat)<=90 && Math.abs(lon)<=180) || (lat===0 && lon===0)) return null;
+  return {lat:lat, lon:lon, props:props||{}, name:name||''};
+}
+function parseKMLPoints(text){
+  const doc=new DOMParser().parseFromString(text,'text/xml');
+  if(doc.querySelector('parsererror')) throw new Error('Cannot read KML (malformed XML)');
+  const out=[];
+  for(const pm of [...doc.getElementsByTagName('Placemark')]){
+    const geo=pm.getElementsByTagName('Point'); if(!geo.length) continue;
+    const nm=((pm.getElementsByTagName('name')[0]||{}).textContent||'').trim(), props={};
+    for(const d of [...pm.getElementsByTagName('Data')]){ const k=d.getAttribute('name');
+      const ve=d.getElementsByTagName('value')[0]; if(k) props[k]=ve ? ve.textContent.trim() : ''; }
+    for(const d of [...pm.getElementsByTagName('SimpleData')]){ const k=d.getAttribute('name'); if(k) props[k]=d.textContent.trim(); }
+    /* SW Maps writes its attributes into the description as <p>Key: value</p> */
+    const ds=(pm.getElementsByTagName('description')[0]||{}).textContent||'', re=/<p>\s*([^:<>]+?)\s*:\s*([^<]*?)\s*<\/p>/gi;
+    for(let m; (m=re.exec(ds)); ) if(!(m[1] in props) && !/^remarks$/i.test(m[1])) props[m[1]]=m[2];
+    if(/^[AB]$/.test(nm) && !Object.keys(props).length) continue;       // our own A/B labels
+    let fd=pm.parentNode; while(fd && fd.nodeName && !/(^|:)Folder$/.test(fd.nodeName)) fd=fd.parentNode;
+    const fn=fd ? [...fd.childNodes].find(c=>/(^|:)name$/.test(c.nodeName)) : null, layer=fn ? fn.textContent.trim() : '';
+    for(let i=0;i<geo.length;i++){ const ce=geo[i].getElementsByTagName('coordinates')[0]; if(!ce) continue;
+      const c=ce.textContent.trim().split(/\s+/)[0].split(',');
+      const q=_rxPt(parseFloat(c[1]), parseFloat(c[0]), Object.assign({},props), nm); if(q){ q.layer=layer; out.push(q); } }
+  }
+  return out;
+}
+function parseGeoJSONPoints(text){
+  let d; try{ d=JSON.parse(String(text).replace(/^\uFEFF/,'')); }catch(e){ throw new Error('Cannot read GeoJSON (invalid JSON)'); }
+  const feats = (d&&d.type==='FeatureCollection') ? (d.features||[])
+              : (d&&d.type==='Feature') ? [d] : (d&&d.type) ? [{geometry:d, properties:{}}] : [];
+  const out=[];
+  feats.forEach(f=>{ const g=f&&f.geometry; if(!g) return;
+    const pr=Object.assign({}, f.properties||{}), nm=String(pr.name||pr.Name||'');
+    const cs = g.type==='Point' ? [g.coordinates] : g.type==='MultiPoint' ? (g.coordinates||[]) : [];
+    cs.forEach(c=>{ if(c && c.length>=2){ const q=_rxPt(c[1], c[0], Object.assign({},pr), nm); if(q) out.push(q); } }); });
+  return out;
+}
+/* every column of a .dbf, as strings */
+function readDBF(bytes){
+  if(!bytes || bytes.byteLength<32) return {fields:[], rows:[]};
+  const dv=new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), dec=new TextDecoder();
+  const nRec=dv.getInt32(4,true), hSize=dv.getUint16(8,true), rSize=dv.getUint16(10,true);
+  const fl=[]; let o=32, off=1;
+  while(o+32<=hSize && bytes[o]!==0x0d){
+    fl.push({name:dec.decode(bytes.subarray(o,o+11)).replace(/\0[\s\S]*$/,'').trim(), off:off, len:bytes[o+16]});
+    off+=bytes[o+16]; o+=32; }
+  const rows=[];
+  for(let i=0;i<nRec;i++){ const ro=hSize+i*rSize; if(ro+rSize>bytes.byteLength) break;
+    const r={}; fl.forEach(f=>{ r[f.name]=dec.decode(bytes.subarray(ro+f.off, ro+f.off+f.len)).trim(); }); rows.push(r); }
+  return {fields:fl.map(f=>f.name), rows:rows};
+}
+/* point records of a .shp (Point / MultiPoint, Z and M too — Z ignored), with their record no. */
+function parseSHPPoints(bytes){
+  const dv=new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  if(dv.getInt32(0,false)!==9994) throw new Error('Cannot read .shp (not a valid shapefile)');
+  const end=Math.min(bytes.byteLength, dv.getInt32(24,false)*2), out=[]; let p=100, rec=0;
+  while(p+12<=end){
+    const len=dv.getInt32(p+4,false), o=p+8, st=dv.getInt32(o,true);
+    if(st===1||st===11||st===21) out.push({rec:rec, pts:[[dv.getFloat64(o+4,true), dv.getFloat64(o+12,true)]]});
+    else if(st===8||st===18||st===28){ const n=dv.getInt32(o+36,true), a=[];
+      for(let i=0;i<n;i++) a.push([dv.getFloat64(o+40+i*16,true), dv.getFloat64(o+48+i*16,true)]);
+      out.push({rec:rec, pts:a}); }
+    rec++; p=o+len*2;
+  }
+  return out;
+}
+function shpPointsWithAttrs(shp, dbf){
+  const g=parseSHPPoints(shp), t=dbf ? readDBF(dbf) : {rows:[]}, out=[];
+  g.forEach(r=>r.pts.forEach(c=>{ const q=_rxPt(c[1], c[0], Object.assign({}, t.rows[r.rec]||{})); if(q) out.push(q); }));
+  return out;
+}
+function _csvSplit(line, d){
+  const out=[]; let cur='', q=false;
+  for(let i=0;i<line.length;i++){ const ch=line[i];
+    if(q){ if(ch==='"'){ if(line[i+1]==='"'){ cur+='"'; i++; } else q=false; } else cur+=ch; }
+    else if(ch==='"') q=true; else if(ch===d){ out.push(cur); cur=''; } else cur+=ch; }
+  out.push(cur); return out.map(x=>x.trim());
+}
+/* CSV / TSV with a header row; lat + lon columns found by name, every other column kept */
+function parseCSVPoints(text){
+  const lines=String(text).replace(/^\uFEFF/,'').split(/\r?\n/).filter(l=>l.trim());
+  if(lines.length<2) return [];
+  const d=[',',';','\t'].map(c=>[c,_csvSplit(lines[0],c).length]).sort((a,b)=>b[1]-a[1])[0][0];
+  const H=_csvSplit(lines[0],d), find=re=>H.findIndex(h=>re.test(h));
+  const iLat=find(/^(lat|latitude|y|ละติจูด)$/i), iLon=find(/^(lon|lng|long|longitude|x|ลองจิจูด)$/i);
+  if(iLat<0 || iLon<0) return [];
+  const iNm=find(/^(name|id|no|point|จุด)$/i), out=[];
+  for(let k=1;k<lines.length;k++){ const c=_csvSplit(lines[k],d), props={};
+    H.forEach((h,j)=>{ if(j!==iLat && j!==iLon) props[h]=(c[j]!==undefined) ? c[j] : ''; });
+    const q=_rxPt(rxNum(c[iLat]), rxNum(c[iLon]), props, iNm>=0 ? c[iNm] : ''); if(q) out.push(q); }
+  return out;
+}
+/* SW Maps project: POINT layers, attributes from attribute_fields / attribute_values */
+function parseSWMapsPoints(bytes){
+  const db=readSQLiteTables(bytes,['feature_layers','features','points','attribute_fields','attribute_values']);
+  const pl={}, fname={}, attrs={}, byFid={}, out=[];
+  (db.feature_layers||[]).forEach(l=>{ if(String(l.geom_type||'').toUpperCase()==='POINT') pl[l.uuid]=l.name||''; });
+  (db.attribute_fields||[]).forEach(f=>{ fname[f.uuid]=f.field_name; });
+  (db.attribute_values||[]).forEach(v=>{ const k=fname[v.field_id]; if(!k) return;
+    (attrs[v.item_id]=attrs[v.item_id]||{})[k]=(v.value==null) ? '' : v.value; });
+  (db.points||[]).forEach(p=>{ (byFid[p.fid]=byFid[p.fid]||[]).push(p); });
+  (db.features||[]).forEach(f=>{ if(!(f.layer_id in pl)) return;
+    const p=(byFid[f.uuid]||[]).slice().sort((a,b)=>a.seq-b.seq)[0]; if(!p) return;
+    const q=_rxPt(p.lat, p.lon, Object.assign({}, attrs[f.uuid]||{}), f.name||pl[f.layer_id]); if(q){ q.layer=pl[f.layer_id]; out.push(q); } });
+  return out;
+}
+/* any file -> its point layers: [{label, points, fields (numeric columns), field (the rate, or '')}] */
+async function parsePointLayers(buf, name){
+  const u8=new Uint8Array(buf); let pts=[];
+  if(isSQLite(u8)) pts=parseSWMapsPoints(u8);
+  else if(u8[0]===0x50 && u8[1]===0x4b && u8[2]===0x03 && u8[3]===0x04){
+    const entries=await readZipEntries(buf);
+    const kml=entries.find(e=>/\.kml$/i.test(e.name));
+    const shps=entries.filter(e=>/\.shp$/i.test(e.name) && !RX_FILE.test(e.name));
+    const db=entries.find(e=>/\.(swm2|sqlite|db)$/i.test(e.name) || isSQLite(e.bytes));
+    if(kml) pts=parseKMLPoints(new TextDecoder().decode(kml.bytes));
+    else if(shps.length) shps.forEach(sh=>{ const base=sh.name.replace(/\.shp$/i,'');
+      const dbf=entries.find(e=>e.name.toLowerCase()===(base+'.dbf').toLowerCase());
+      const q=shpPointsWithAttrs(sh.bytes, dbf && dbf.bytes); q.forEach(p=>{ p.layer=baseNameOf(sh.name); }); pts=pts.concat(q); });
+    else if(db) pts=parseSWMapsPoints(db.bytes);
+  }
+  else if(buf.byteLength>=4 && new DataView(buf).getInt32(0,false)===9994) pts=shpPointsWithAttrs(u8, null);
+  else {
+    const txt=new TextDecoder().decode(u8).replace(/^\uFEFF/,''), h=txt.trimStart()[0];
+    pts = h==='<' ? parseKMLPoints(txt) : (h==='{'||h==='[') ? parseGeoJSONPoints(txt) : parseCSVPoints(txt);
+  }
+  return groupPointLayers(pts, baseNameOf(name));
 }
 
 /* AllyNav "PreTarget" file for the VS100. Byte layout copied from AllyNav's own sample
@@ -2073,7 +2758,19 @@ function sprayZones(poly, A, B, opt){
    plus a .cpg. AllyNav: any Int/Double column works; the sample's name is kept to stay
    byte-for-byte on known ground. Values are L/ha — always, whatever the display shows. */
 const RX_FIELD='Tgt_Rate_k', HA_PER_RAI=0.16;      // 1 rai = 1600 m2 = 0.16 ha
-function lhaToLrai(v){ return v*HA_PER_RAI; }
+function lraiToLha(v){ return v/HA_PER_RAI; }
+/* our Rx shapefiles, whatever they were called: _Rx (v1.23), _RxSpot (v1.24), _RxBox */
+const RX_FILE=/_Rx(Spot|Box)?\.shp$/i;
+/* the spots themselves: points, both units side by side so no one has to guess */
+const SPOT_HA='Rate_Lha', SPOT_RAI='Rate_Lrai';
+function spotName(i){ return 'P'+String(i+1).padStart(2,'0'); }
+function buildSpotShapefile(spots){
+  const f=writeShapefile(spots.map((p,i)=>({ type:'point', parts:[[[p.lon,p.lat]]],
+      attrs:{Name:spotName(i), [SPOT_HA]:lraiToLha(p.rai).toFixed(2), [SPOT_RAI]:(+p.rai).toFixed(2)} })),
+    [{name:'Name',length:10},{name:SPOT_HA,length:12},{name:SPOT_RAI,length:12}]);
+  dbfToNumeric(f.dbf, SPOT_HA, 2); dbfToNumeric(f.dbf, SPOT_RAI, 2);
+  return f;
+}
 function buildRxShapefile(zones){
   const f=writeShapefile(zones.map(z=>({ type:'polygon', parts:[buildBoundaryRing(z.ring)],
                                          attrs:{[RX_FIELD]:(+z.rate).toFixed(4)} })),
@@ -2083,40 +2780,41 @@ function buildRxShapefile(zones){
   f.cpg=new TextEncoder().encode('UTF-8');
   return f;
 }
-function rxZoneLabel(z,i){ return 'Rx'+String(i+1).padStart(2,'0')+' '+(+z.rate)+' L/ha'; }
+function rxOk(rx){ return !!(rx && rx.zones && rx.zones.length); }
 function buildBoundaryRing(poly){
   let ring=poly.map(p=>[p.lon,p.lat]);
   if(ring.length){const a=ring[0],b=ring[ring.length-1]; if(a[0]!==b[0]||a[1]!==b[1])ring.push([a[0],a[1]]);}
   return ensureCW(ring);
 }
 function exportNames(filename){ const base=fnSafe(filename)||'field';
-  return {base:base, boundName:base+'_bound', abName:base+'_AB', rxName:base+'_Rx', rowsName:base+'_rows'}; }
+  return {base:base, boundName:base+'_bound', abName:base+'_AB', stripName:base+'_strip', spotName:base+'_spot', rxName:base+'_RxBox', rowsName:base+'_rows'}; }
 
 /* --- Export layers, one shapefile folder each, every layer optional.
-       rx = sprayZones() result (its .zones); rows = {rows:[[ll,ll],…], idx:[row no.,…]}.
-       Both are passed only while they are shown on the map (what you see is what you export).
+       spray = the comb ring; rows = {rows:[[ll,ll],…], idx:[row no.,…]}; rx = rxBoxes() result;
+       spots = [{lat,lon,rai}]. The caller passes only what is ticked for export.
        The same file list feeds the .zip AND the save-straight-to-USB writer. --- */
 function rowsOk(rows){ return !!(rows && rows.rows && rows.rows.length); }
 function rowLabel(rows,i){ return 'R'+((rows.idx && rows.idx[i]) || (i+1)); }
-function rxOk(rx){ return !!(rx && rx.zones && rx.zones.length); }
-function buildExportFiles(poly, abA, abB, filename, rx, rows){
+function buildExportFiles(poly, abA, abB, filename, spray, rows, rx, spots){
   const n=exportNames(filename);
-  const hasB=!!(poly&&poly.length>=3), hasAB=!!(abA&&abB), hasX=rxOk(rx), hasR=rowsOk(rows);
-  if(!hasB && !hasAB && !hasX && !hasR) return null;
+  const hasB=!!(poly&&poly.length>=3), hasAB=!!(abA&&abB), hasS=!!(spray&&spray.length>=3), hasR=rowsOk(rows), hasX=rxOk(rx), hasP=!!(spots&&spots.length);
+  if(!hasB && !hasAB && !hasS && !hasR && !hasX && !hasP) return null;
   const files=[], NAME=[{name:'Name',length:50}];
   const add=function(name,f){
     [['shp',f.shp],['shx',f.shx],['dbf',f.dbf],['prj',f.prj],['cpg',f.cpg]].forEach(function(e){
       if(e[1]) files.push({name:name+'/'+name+'.'+e[0], data:e[1]}); }); };
   if(hasB)  add(n.boundName, writeShapefile([{type:'polygon',parts:[buildBoundaryRing(poly)],attrs:{Name:n.boundName}}],NAME));
   if(hasAB) add(n.abName,    writeShapefile([{type:'polyline',parts:[[[abA.lon,abA.lat],[abB.lon,abB.lat]]],attrs:{Name:n.abName}}],NAME));
+  if(hasS)  add(n.stripName, writeShapefile([{type:'polygon',parts:[buildBoundaryRing(spray)],attrs:{Name:n.stripName}}],NAME));
+  if(hasP)  add(n.spotName,  buildSpotShapefile(spots));
   if(hasX)  add(n.rxName,    buildRxShapefile(rx.zones));
   if(hasR)  add(n.rowsName,  writeShapefile(rows.rows.map(function(sg,i){
               return {type:'polyline', parts:[[[sg[0].lon,sg[0].lat],[sg[1].lon,sg[1].lat]]], attrs:{Name:rowLabel(rows,i)}}; }),NAME));
-  return {files:files, base:n.base, boundName:n.boundName, abName:n.abName, rxName:n.rxName, rowsName:n.rowsName,
-          hasBound:hasB, hasAB:hasAB, hasRx:hasX, hasRows:hasR};
+  return {files:files, base:n.base, boundName:n.boundName, abName:n.abName, stripName:n.stripName, rowsName:n.rowsName, rxName:n.rxName, spotName:n.spotName,
+          hasBound:hasB, hasAB:hasAB, hasSpray:hasS, hasRows:hasR, hasRx:hasX, hasSpots:hasP};
 }
-function buildExportZip(poly, abA, abB, filename, rx, rows){
-  const b=buildExportFiles(poly, abA, abB, filename, rx, rows);
+function buildExportZip(poly, abA, abB, filename, spray, rows, rx, spots){
+  const b=buildExportFiles(poly, abA, abB, filename, spray, rows, rx, spots);
   if(!b) return null;
   b.zip=makeZip(b.files); b.name=b.base+'.zip';
   return b;
@@ -2127,24 +2825,24 @@ function buildExportZip(poly, abA, abB, filename, rx, rows){
        toward the screen centre (its own dropped pin slides the same), while clamped polygons and
        lines stay on the imagery. So the position is a small disc draped exactly like the boundary. */
 const AB_MARK_R=0.5, AB_MARK_N=24;            // 1 m across, 24 sides
-function abMarkRing(p){
+function abMarkRing(p, radius){
   const r=[];
-  for(let i=0;i<AB_MARK_N;i++){ const g=projectedLL(p.lat,p.lon,AB_MARK_R,2*Math.PI*i/AB_MARK_N); r.push([g.lon,g.lat]); }
+  for(let i=0;i<AB_MARK_N;i++){ const g=projectedLL(p.lat,p.lon,radius||AB_MARK_R,2*Math.PI*i/AB_MARK_N); r.push([g.lon,g.lat]); }
   r.push(r[0].slice());
   return ensureCW(r);
 }
-function abMarkKML(name, style, p){
+function abMarkKML(name, style, p, radius){
   return '<Placemark><name>'+name+'</name><styleUrl>'+style+'</styleUrl>'+
     '<Polygon><tessellate>1</tessellate><altitudeMode>clampToGround</altitudeMode><outerBoundaryIs><LinearRing>'+
-    '<coordinates>'+abMarkRing(p).map(q=>q[0]+','+q[1]+',0').join(' ')+'</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>\n';
+    '<coordinates>'+abMarkRing(p, radius).map(q=>q[0]+','+q[1]+',0').join(' ')+'</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>\n';
 }
 
 /* --- KML: one Folder per exported layer (folders omitted when unused).
        A single plain file — KMZ (a zip) was dropped in v1.17 so nothing needs unpacking --- */
-function buildKML(poly, abA, abB, filename, rx, rows){
+function buildKML(poly, abA, abB, filename, spray, rows, rx, spots){
   const n=exportNames(filename);
-  const hasB=!!(poly&&poly.length>=3), hasAB=!!(abA&&abB), hasX=rxOk(rx), hasR=rowsOk(rows);
-  if(!hasB && !hasAB && !hasX && !hasR) return null;
+  const hasB=!!(poly&&poly.length>=3), hasAB=!!(abA&&abB), hasS=!!(spray&&spray.length>=3), hasR=rowsOk(rows), hasX=rxOk(rx), hasP=!!(spots&&spots.length);
+  if(!hasB && !hasAB && !hasS && !hasR && !hasX && !hasP) return null;
   const ICON='http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png';
   let s='<?xml version="1.0" encoding="UTF-8"?>\n'+
   '<kml xmlns="http://www.opengis.net/kml/2.2"><Document>\n'+
@@ -2161,11 +2859,11 @@ function buildKML(poly, abA, abB, filename, rx, rows){
   /* ...and the position itself is a disc draped on the ground, like the boundary */
   '<Style id="sAm"><LineStyle><color>ffffffff</color><width>2</width></LineStyle><PolyStyle><color>ff5f9e2f</color></PolyStyle></Style>\n'+
   '<Style id="sBm"><LineStyle><color>ffffffff</color><width>2</width></LineStyle><PolyStyle><color>ff4545e0</color></PolyStyle></Style>\n'+
-  /* Rx bands: spray = cyan fill, skip (0 = stop) = outline only */
-  '<Style id="sRxOn"><LineStyle><color>ffd4b800</color><width>1</width></LineStyle>'+
-  '<PolyStyle><color>66d4b800</color></PolyStyle></Style>\n'+
-  '<Style id="sRxOff"><LineStyle><color>99ffffff</color><width>1</width></LineStyle>'+
-  '<PolyStyle><color>00ffffff</color></PolyStyle></Style>\n'+
+  '<Style id="sSpot"><IconStyle><color>00ffffff</color><scale>0</scale><Icon><href>'+ICON+'</href></Icon></IconStyle><LabelStyle><scale>0.8</scale></LabelStyle></Style>\n'+
+  '<Style id="sSpotm"><LineStyle><color>ffffffff</color><width>1</width></LineStyle><PolyStyle><color>ff601bd8</color></PolyStyle></Style>\n'+
+  '<Style id="sRxOff"><LineStyle><color>99ffffff</color><width>1</width></LineStyle><PolyStyle><color>00ffffff</color></PolyStyle></Style>\n'+
+  '<Style id="sSpray"><LineStyle><color>ffd4b800</color><width>2</width></LineStyle>'+
+  '<PolyStyle><color>55d4b800</color></PolyStyle></Style>\n'+
   '<Style id="sRows"><LineStyle><color>e6ffffff</color><width>1</width></LineStyle></Style>\n';
   if(hasB){
     const cB=buildBoundaryRing(poly).map(p=>p[0]+','+p[1]+',0').join(' ');
@@ -2185,14 +2883,35 @@ function buildKML(poly, abA, abB, filename, rx, rows){
     '<Placemark><name>B</name><styleUrl>#sB</styleUrl><Point><coordinates>'+abB.lon+','+abB.lat+',0</coordinates></Point></Placemark>\n'+
     '</Folder>\n';
   }
-  if(hasX){
+  if(hasS){
+    const cS=buildBoundaryRing(spray).map(p=>p[0]+','+p[1]+',0').join(' ');
+    s+='<Folder><name>'+xmlEsc(n.stripName)+'</name><visibility>1</visibility>\n'+
+    '<Placemark><name>'+xmlEsc(n.stripName)+'</name><styleUrl>#sSpray</styleUrl>'+
+    '<Polygon><altitudeMode>clampToGround</altitudeMode><outerBoundaryIs><LinearRing>'+
+    '<coordinates>'+cS+'</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>\n</Folder>\n';
+  }
+  if(hasX){                                     // each box in the colour it has on screen
     s+='<Folder><name>'+xmlEsc(n.rxName)+'</name><visibility>1</visibility>\n';
-    rx.zones.forEach(function(z,i){
-      s+='<Placemark><name>'+rxZoneLabel(z,i)+'</name><styleUrl>#'+(z.rate>0?'sRxOn':'sRxOff')+'</styleUrl>'+
-         '<ExtendedData><Data name="'+RX_FIELD+'"><value>'+(+z.rate)+'</value></Data></ExtendedData>'+
+    rx.zones.forEach(function(z){
+      const c=rxColor(rx, z.rateRai).slice(1), bgr=c.slice(4,6)+c.slice(2,4)+c.slice(0,2);
+      s+='<Placemark><name>'+z.label+'</name>'+(z.rate>0
+         ? '<Style><LineStyle><color>ffffffff</color><width>1</width></LineStyle><PolyStyle><color>cc'+bgr+'</color></PolyStyle></Style>'
+         : '<styleUrl>#sRxOff</styleUrl>')+
+         '<ExtendedData><Data name="'+RX_FIELD+'"><value>'+(+z.rate)+'</value></Data>'+
+         (z.box ? '<Data name="L_rai"><value>'+rateStr(z.rateRai)+'</value></Data>' : '')+'</ExtendedData>'+
          '<Polygon><altitudeMode>clampToGround</altitudeMode><outerBoundaryIs><LinearRing>'+
          '<coordinates>'+buildBoundaryRing(z.ring).map(p=>p[0]+','+p[1]+',0').join(' ')+'</coordinates>'+
          '</LinearRing></outerBoundaryIs></Polygon></Placemark>\n';
+    });
+    s+='</Folder>\n';
+  }
+  if(hasP){                                     // after the boxes, so the centres lie on top of them
+    s+='<Folder><name>'+xmlEsc(n.spotName)+'</name><visibility>1</visibility>\n';
+    spots.forEach(function(p,i){
+      s+=abMarkKML(spotName(i),'#sSpotm',p,0.2)+
+         '<Placemark><name>'+spotName(i)+'</name><styleUrl>#sSpot</styleUrl><ExtendedData>'+
+         '<Data name="'+SPOT_HA+'"><value>'+rateStr(lraiToLha(p.rai))+'</value></Data><Data name="'+SPOT_RAI+'"><value>'+rateStr(p.rai)+'</value></Data></ExtendedData>'+
+         '<Point><coordinates>'+p.lon+','+p.lat+',0</coordinates></Point></Placemark>\n';
     });
     s+='</Folder>\n';
   }
@@ -2382,15 +3101,15 @@ function shpFeatures(bytes, names, fallback){
 function shpEntriesToFeatures(entries){
   const polygons=[], lines=[];
   let shps=entries.filter(e=>/\.shp$/i.test(e.name));
-  /* our own export zip: the _Rx bands sit beside the real layers — not a field to pick */
-  if(shps.some(e=>!/_Rx\.shp$/i.test(e.name))) shps=shps.filter(e=>!/_Rx\.shp$/i.test(e.name));
+  /* our own export zip: the Rx pieces sit beside the real layers — not a field to pick */
+  if(shps.some(e=>!RX_FILE.test(e.name))) shps=shps.filter(e=>!RX_FILE.test(e.name));
   shps.forEach(function(s){
     const base=s.name.replace(/\.shp$/i,'');
     const dbf=entries.find(e=>e.name.toLowerCase()===(base+'.dbf').toLowerCase());
     const r=shpFeatures(s.bytes, dbf?dbfNames(dbf.bytes):null, baseNameOf(base));
     polygons.push.apply(polygons,r.polygons); lines.push.apply(lines,r.lines);
   });
-  return {polygons:polygons, lines:lines};
+  return {polygons:polygons, lines:dropOwnRows(lines)};
 }
 /* SW Maps: toolkit's parseSWMaps returns polygons only; this reads LINE layers too */
 function parseSWMapsAll(bytes){
@@ -2415,9 +3134,12 @@ function parseSWMapsAll(bytes){
   return {polygons:polygons, lines:lines};
 }
 /* a KML exported by v1.21+ carries the A/B discs (≈0.8 m²) — never offer them as fields */
-function dropABMarks(polys){ return polys.filter(p=>!(/^[AB]$/.test(p.label) && polyAreaM2(p.points)<2)); }
-/* …and v1.23+ KMLs carry the Rx bands, named "Rx01 375 L/ha" etc. */
-function dropOwnMarks(polys){ return dropABMarks(polys).filter(p=>!/^Rx\d+ [\d.]+ L\/ha$/.test(p.label)); }
+/* …and the spot centres (≈0.1 m²) */
+function dropABMarks(polys){ return polys.filter(p=>!(/^([AB]|P\d+)$/.test(p.label) && polyAreaM2(p.points)<2)); }
+/* our row lines are named R1, R2…: never the AB line while the file holds another line */
+function dropOwnRows(lines){ const k=lines.filter(l=>!/^R\d+$/.test(l.label)); return k.length ? k : lines; }
+/* …and Rx pieces: "Rx01 375 L/ha" (v1.23), "P01 60 L/rai" / "Z01 0 L/ha" (v1.24+) */
+function dropOwnMarks(polys){ return dropABMarks(polys).filter(p=>!/^(Rx\d+ [\d.]+ L\/ha|P\d+ [\d.]+ L\/rai|Z\d+ 0 L\/ha)$/.test(p.label)); }
 async function parseAnyToFeatures(buf, name){
   const u8=new Uint8Array(buf);
   if(isSQLite(u8)) return parseSWMapsAll(u8);
@@ -2426,7 +3148,7 @@ async function parseAnyToFeatures(buf, name){
     const entries=await readZipEntries(buf);
     const kml=entries.find(e=>/\.kml$/i.test(e.name));
     if(kml){ const txt=new TextDecoder().decode(kml.bytes);
-      return {polygons:dropOwnMarks(parseKMLPolygons(txt)), lines:parseKMLLines(txt)}; }
+      return {polygons:dropOwnMarks(parseKMLPolygons(txt)), lines:dropOwnRows(parseKMLLines(txt))}; }
     if(entries.some(e=>/\.shp$/i.test(e.name))) return shpEntriesToFeatures(entries);
     const db=entries.find(e=>/\.(swm2|sqlite|db)$/i.test(e.name)||isSQLite(e.bytes));
     if(db) return parseSWMapsAll(db.bytes);
@@ -2437,7 +3159,7 @@ async function parseAnyToFeatures(buf, name){
   const txt=new TextDecoder().decode(u8);
   const head=txt.replace(/^\uFEFF/,'').trimStart()[0];
   if(head==='{'||head==='[') return parseGeoJSON(txt, baseNameOf(name));   // .gjson / .geojson
-  return {polygons:dropOwnMarks(parseKMLPolygons(txt)), lines:parseKMLLines(txt)};
+  return {polygons:dropOwnMarks(parseKMLPolygons(txt)), lines:dropOwnRows(parseKMLLines(txt))};
 }
 
 /* node-test exports (pure) */
@@ -2449,7 +3171,13 @@ if (typeof module !== 'undefined' && module.exports) {
     parseGeoJSON, uuid4, buildJDBoundary, jdBoundaryFileName, jdTrackFields,
     dbfToNumeric, abCorridor, buildRxZip,
     ringIsConvex, ringCCW, clipConvexSH, cleanRing, ringAreaUV, longestEdge,
-    sprayZones, buildRxShapefile, RX_FIELD, lhaToLrai, rxZoneLabel, rxOk, dropOwnMarks,
+    sprayStrips, fieldFront,
+    convexChain, chainVAt,
+    rxBoxes, ptInRingUV, rateStr, rxRamp, rxColor, rxNum, numericFields, isRateName, pickRateField,
+    rateSteps, pickOne, rowShift, rowRoom, spotsOnRows, spotsRandom, ringDistUV, unitOfField, spotRates, groupPointLayers, pickSpotLayer,
+    buildSpotShapefile, spotName, RX_FILE, dropOwnRows,
+    parseKMLPoints, parseGeoJSONPoints, readDBF, parseSHPPoints, shpPointsWithAttrs, parseCSVPoints,
+    parseSWMapsPoints, parsePointLayers, buildRxShapefile, RX_FIELD, HA_PER_RAI, lraiToLha, rxOk, dropOwnMarks,
     nearestVertexIdx, lineEndpoints, buildBoundaryRing, exportNames,
     buildExportFiles, buildExportZip, buildKML, rowsOk, rowLabel,
     parseKMLLines, dropABMarks, abMarkRing, AB_MARK_R, dbfNames, shpFeatures, shpEntriesToFeatures, parseSWMapsAll,
@@ -2460,10 +3188,22 @@ if (typeof module !== 'undefined' && module.exports) {
 /* ===== CUT-FOR-NODE-TESTS: everything below is browser-only UI ===== */
 var map=null, layers={}, baseOSM=null, baseSat=null;
 /* poly & line are BOTH optional. A/B are free points snapped to any loaded vertex. */
-var state={ poly:null, polyName:"", line:null, A:null, B:null, aKey:null, bKey:null, pickMode:null, abOff:0 };
-var pend={ polygons:[], lines:[], b:null, l:null };     // pending import choice
+var state={ poly:null, polyName:"", line:null, A:null, B:null, aKey:null, bKey:null, C:null, pickMode:null, abOff:0 };   // C = front corner picked by hand, null = automatic
+var pend={ polygons:[], lines:[], points:[], b:null, l:null, s:null };     // pending import choice
 var rowsInfo={ rows:[], idx:[], count:0, totalM:0, tooMany:false };
-var sprayInfo={ zones:[], teeth:0, areaM2:0, fieldM2:0, pct:0, rate:0, ok:false, reason:'' };
+var sprayInfo={ ring:[], teeth:0, areaM2:0, fieldM2:0, pct:0, ok:false, reason:'' };
+var spraySide='left';
+/* what goes into the export file. Strips and rows are drawn only while ticked. */
+var OUT={ bound:true, ab:true, spot:false, box:false, strip:false, rows:false };
+/* spots: list = [{lat,lon,rai}], rai = L/rai whatever the unit on screen; sel = the tapped one;
+   file = where they came from {name, layers, k, field, unit, missing}, or null */
+var UNIT="rai", SPOT_CAP=5000, MAKE_CAP=2000;
+var spot={ list:[], sel:-1, add:false, typing:false, how:"rows", file:null, undo:[] };
+var RX_EMPTY={ boxes:[], fill:[], zones:[], n:0, sprayN:0, areaM2:0, fieldM2:0, outside:0, overlap:0,
+               minRai:0, maxRai:0, ok:false, reason:'', fillReason:'' };
+var rxInfo=RX_EMPTY;
+/* angle between A->C and A->B, 0..180 */
+function frontAngle(f, ab){ var d=Math.abs(abBearingLength(f.A,f.C).bearing-abBearingLength(ab.A,ab.B).bearing)%360; return d>180 ? 360-d : d; }
 function sprayNum(id,d){ var v=parseFloat(el(id).value); return (isFinite(v)&&v>0)?v:d; }
 /* band direction: the AB line when one is set, otherwise the field's longest edge */
 function sprayDir(){
@@ -2471,18 +3211,34 @@ function sprayDir(){
   if(state.poly && state.poly.length>=2){ var e=longestEdge(state.poly); if(e) return {A:e[0], B:e[1], src:'edge'}; }
   return null;
 }
-/* rate: blank/garbage -> 0 so the card says so, instead of silently exporting a default */
-function sprayRate(){ var v=parseFloat(el("spRate").value); return (isFinite(v)&&v>0)?v:0; }
 function sprayOpts(){
-  return { sprayW:sprayNum("spW",4), skipW:sprayNum("spK",4), rate:sprayRate(),
-           cross:el("spCross").checked, cap:500 };
+  return { sprayW:sprayNum("spW",4), skipW:sprayNum("spK",4), spineW:sprayNum("spSpine",0.1),
+           side:spraySide, cap:500 };
 }
-function rowSpacingM(){ var cm=parseFloat(el("rowsSp").value); if(!isFinite(cm)||cm<=0)cm=185; return cmToM(cm); }
+var frShown=false;                                  // is C on the map (and so draggable)?
+/* the front line in use: [base, C], from the ORIGINAL A (nudging AB does not move the front) */
+function frontLine(){
+  if(!state.poly) return null;
+  var e=hasAB() ? [state.A,state.B] : longestEdge(state.poly), f=e&&fieldFront(state.poly, e[0], e[1]);
+  if(!f || !(state.C||f.C)) return null;
+  return {A:f.base, C:state.C||f.C, auto:!state.C};
+}
+function syncSpraySide(){
+  el("spSideL").classList.toggle("active", spraySide==='left');
+  el("spSideR").classList.toggle("active", spraySide==='right');
+}
+/* the line the first row runs on: AB itself, or moved in when AB lies on the field edge */
+function rowBase(){
+  var P=abPts(), cm=parseFloat(el("rowsIn").value), sh=rowShift(state.poly, P[0], P[1], (isFinite(cm)&&cm>0)?cmToM(cm):0);
+  if(!sh) return {A:P[0], B:P[1], shift:0};
+  var q=offsetABLine(P[0], P[1], sh); return {A:q[0], B:q[1], shift:sh};
+}
+function rowSpacingM(){ var cm=parseFloat(el("rowsSp").value); if(!isFinite(cm)||cm<=0)cm=200; return cmToM(cm); }
 
 function cssvar(n){ try{ var v=getComputedStyle(document.documentElement).getPropertyValue(n).trim(); return v||"#888"; }catch(e){ return "#888"; } }
 function el(id){ return document.getElementById(id); }
-function toast(msg){ var e=el("toast"); e.textContent=msg; e.classList.add("show");
-  clearTimeout(toast._t); toast._t=setTimeout(function(){e.classList.remove("show");},2600); }
+function toast(msg, ms){ var e=el("toast"); e.textContent=msg; e.classList.add("show");
+  clearTimeout(toast._t); toast._t=setTimeout(function(){e.classList.remove("show");},ms||2600); }
 function hasAB(){ return !!(state.A && state.B); }
 function verts(){ return allVertsOf(state.poly, state.line); }
 
@@ -2499,13 +3255,18 @@ function buildMap(){
   layers.imp=L.layerGroup().addTo(map);
   layers.ab=L.layerGroup().addTo(map);
   layers.verts=L.layerGroup().addTo(map);
+  layers.spot=L.layerGroup().addTo(map);      // spots and their boxes on top
+  layers.gest=L.layerGroup().addTo(map);      // the spot under the finger
   /* TOUCH: tap anywhere -> snap to the nearest vertex of ANY loaded feature */
   map.on("click",function(e){
-    if(!state.pickMode) return;
-    var vs=verts(); if(!vs.length) return;
+    if(!state.pickMode){ onMapTap(e.containerPoint); return; }
+    if(state.pickMode==="C") return;                  // aimed by onMapDown/Move/Up
+    var vs=verts();
+    if(!vs.length) return;
     var i=nearestVertexIdx(vs, e.latlng.lat, e.latlng.lng);
     if(i>=0) pickVertex(vs[i]);
   });
+  bindSpotGestures();
 }
 function setBase(which){
   if(!map)return;
@@ -2522,32 +3283,30 @@ function redraw(){
   if(!layers.boundary)return;
   layers.boundary.clearLayers(); layers.imp.clearLayers(); layers.ab.clearLayers();
   layers.verts.clearLayers(); layers.rows.clearLayers(); layers.spray.clearLayers();
+  layers.spot.clearLayers();
   /* planting rows: computed from the NUDGED AB line, clipped to the boundary.
      Drawn first => they sit under the boundary/AB. Exported only while shown. */
   var Pab=abPts();
   rowsInfo = (state.poly && hasAB())
-    ? plantingRows(state.poly, Pab[0], Pab[1], rowSpacingM(), 2000)
+    ? (function(){ var b=rowBase(); return plantingRows(state.poly, b.A, b.B, rowSpacingM(), 2000); })()
     : {rows:[],idx:[],count:0,totalM:0,tooMany:false};
-  if(state.poly && hasAB() && el("rowsOn").checked){
+  if(state.poly && hasAB() && OUT.rows){
     rowsInfo.rows.forEach(function(sg){
       L.polyline([[sg[0].lat,sg[0].lon],[sg[1].lat,sg[1].lon]],
         rowLineStyle()).addTo(layers.rows);
     });
   }
-  /* spray strips = Rx bands: spray bands filled, skip bands (rate 0) outlined. Computed
-     whenever a boundary exists so the readouts are honest before it is switched on. */
-  var sdir=sprayDir();
+  /* spray strips: one comb polygon clipped to the field. Computed whenever a
+     boundary exists so the readouts are honest before it is switched on. */
+  var sdir=sprayDir(), fr=frontLine(), sop=sprayOpts(); if(fr) sop.front=[fr.A,fr.C];
   sprayInfo = (state.poly && sdir)
-    ? sprayZones(state.poly, sdir.A, sdir.B, sprayOpts())
-    : { zones:[], teeth:0, areaM2:0, fieldM2:0, pct:0, rate:0, ok:false, reason:'' };
-  if(sprayInfo.ok && el("sprayOn").checked){
-    sprayInfo.zones.forEach(function(z){
-      L.polygon(z.ring.map(function(q){return [q.lat,q.lon];}),
-        z.spray ? {color:cssvar("--c-spray"), weight:1.5, opacity:.95,
-                   fillColor:cssvar("--c-spray"), fillOpacity:.32, interactive:false}
-                : {color:cssvar("--c-spray"), weight:1, opacity:.55, dashArray:"3,3",
-                   fill:false, interactive:false}).addTo(layers.spray);
-    });
+    ? sprayStrips(state.poly, sdir.A, sdir.B, sop)
+    : { ring:[], teeth:0, areaM2:0, fieldM2:0, pct:0, ok:false, reason:'' };
+  var aimC=(state.pickMode==="C" || (gest && gest.kind==="C"));       // aiming: preview the strips even when they are not ticked
+  if(sprayInfo.ok && (OUT.strip || aimC)){
+    L.polygon(sprayInfo.ring.map(function(q){return [q.lat,q.lon];}),
+      {color:cssvar("--c-spray"), weight:2, opacity:.95,
+       fillColor:cssvar("--c-spray"), fillOpacity:.28, interactive:false}).addTo(layers.spray);
   }
   /* boundary — non-interactive so every tap reaches the map (snap logic) */
   if(state.poly){
@@ -2572,6 +3331,11 @@ function redraw(){
   }
   if(P[0]) abMarker(P[0],"A","a");
   if(P[1]) abMarker(P[1],"B","b");
+  frShown=!!(fr && (OUT.strip || state.C || aimC));
+  if(frShown){          // the front line, while it matters
+    L.polyline([[fr.A.lat,fr.A.lon],[fr.C.lat,fr.C.lon]], {color:"#00838f",weight:4,dashArray:"2,7",interactive:false}).addTo(layers.ab);
+    abMarker(fr.C,"C","c");
+  }
   /* every snappable vertex. The picked corner is hidden only while its marker sits exactly
      on top of it; once the line is nudged away, the corner reappears as a normal vertex. */
   var picking=state.pickMode!=null;
@@ -2583,8 +3347,351 @@ function redraw(){
        fillColor:picking?cssvar("--c-pick"):(v.src==="line"?cssvar("--c-imp"):cssvar("--c-vert")),
        fillOpacity:picking?1:.85,interactive:false}).addTo(layers.verts);
   });
+  map.doubleClickZoom[spot.add ? "disable" : "enable"]();            // two quick taps = two spots
+  drawSpots();
   updateInfo();
 }
+/* ---- spots: drawing ---- */
+function spotTag(i){ return "P"+String(i+1).padStart(2,"0"); }
+function hasSpots(){ return spot.list.length>0; }
+function boxSize(){ var v=parseFloat(el("stSize").value); return (isFinite(v)&&v>0)?v:0; }
+/* boxes need a direction even before a field or AB exists: fall back to north */
+function spotDir(){
+  var d=sprayDir(); if(d) return d;
+  var p=spot.list[0];
+  return p ? {A:{lat:p.lat,lon:p.lon}, B:{lat:p.lat+0.001,lon:p.lon}, src:'north'} : null;
+}
+/* rates live in L/rai; the screen shows and takes whichever unit is chosen */
+function toUnit(rai){ return UNIT==="ha" ? lraiToLha(rai) : rai; }
+function fromUnit(v){ return UNIT==="ha" ? v*HA_PER_RAI : v; }
+function unitTx(){ return t(UNIT==="ha" ? "u_ha" : "u_rai"); }
+/* one box per spot, shaded by rate, and its centre. Solid = going into the export, faint and
+   dashed = only on the map. Taps are resolved by distance (spotHit), not by the shapes. */
+function drawSpots(){
+  var d=spotDir();
+  rxInfo=(hasSpots() && d) ? rxBoxes(spot.list, spot.list.map(function(p){return p.rai;}), d.A, d.B,
+                                     {size:boxSize(), poly:state.poly, fill:el("stFill").checked, cap:SPOT_CAP}) : RX_EMPTY;
+  if(spot.sel>=spot.list.length) spot.sel=-1;
+  if(OUT.box) rxInfo.fill.forEach(function(z){
+    L.polygon(z.ring.map(function(q){return [q.lat,q.lon];}),
+      {color:"#ffffff", weight:.8, opacity:.6, dashArray:"2,3", fill:false, interactive:false}).addTo(layers.spot); });
+  rxInfo.boxes.forEach(function(z){
+    var sel=(z.i===spot.sel);
+    L.polygon(z.ring.map(function(q){return [q.lat,q.lon];}),
+      {color:sel?cssvar("--c-pick"):"#ffffff", weight:sel?4:1.5, opacity:(sel||OUT.box)?1:.75, dashArray:(OUT.box||sel)?null:"4,3",
+       fillColor:z.spray?rxColor(rxInfo,z.rateRai):"#000000", fillOpacity:z.spray?(OUT.box?.85:.45):.2, smoothFactor:0, interactive:true})
+      .bindTooltip(spotTag(z.i)+" · "+rateStr(toUnit(z.rateRai))+" "+unitTx(), {direction:"top"}).addTo(layers.spot); });
+  spot.list.forEach(function(p,i){
+    L.circleMarker([p.lat,p.lon], {radius:i===spot.sel?5.5:(OUT.spot?4.5:3.5), color:"#ffffff", weight:2, opacity:1,
+      fillColor:i===spot.sel?cssvar("--c-pick"):"#d81b60", fillOpacity:1, interactive:false}).addTo(layers.spot); });
+}
+
+/* ---- spots: changing them. Every change can be undone. ---- */
+function keepUndo(){
+  spot.undo.push({list:spot.list.map(function(p){return {lat:p.lat,lon:p.lon,rai:p.rai};}), file:spot.file});
+  if(spot.undo.length>40) spot.undo.shift();
+}
+function undoSpot(){ var u=spot.undo.pop(); if(!u) return;
+  spot.list=u.list; spot.file=u.file; spot.sel=-1; spot.typing=false; fillFileOpts(); redraw(); syncExportCard(); }
+function selectSpot(i){
+  spot.sel=i; spot.typing=false;
+  if(i>=0) el("sbVal").value=rateStr(toUnit(spot.list[i].rai));      // set here, never while typing
+  redraw();
+}
+function setSpotRate(v, typed){                                     // v in the unit on screen
+  if(spot.sel<0 || !isFinite(v) || v<0) return;
+  if(!typed || !spot.typing) keepUndo();                            // one undo step per spell of typing
+  spot.typing=!!typed;
+  spot.list[spot.sel].rai=fromUnit(v);
+  if(!typed) el("sbVal").value=rateStr(v);
+  redraw();
+}
+function stepSpotRate(dir){
+  if(spot.sel<0) return;
+  var v=+rateStr(toUnit(spot.list[spot.sel].rai));
+  setSpotRate(Math.max(0, dir>0 ? Math.floor(v/5+1e-9)*5+5 : Math.ceil(v/5-1e-9)*5-5), false);
+}
+function deleteSpot(){ if(spot.sel<0) return; keepUndo(); spot.list.splice(spot.sel,1); spot.sel=-1; redraw(); syncExportCard(); }
+function clearSpots(){ if(!hasSpots()) return; keepUndo(); spot.list=[]; spot.file=null; spot.sel=-1; fillFileOpts(); redraw(); syncExportCard(); }
+function forgetSpots(){ spot.list=[]; spot.file=null; spot.sel=-1; spot.add=false; spot.undo=[]; fillFileOpts(); }
+/* the Export card is there as soon as anything could be exported */
+function syncExportCard(){ el("card-export").classList.toggle("hidden", !(state.poly || state.line || hasSpots())); }
+
+/* ---- spots: making them ---- */
+function numOf(id, d){ var v=parseFloat(el(id).value); return isFinite(v) ? v : d; }
+function rateList(){ return rateSteps(Math.max(0,numOf("stMin",0)), Math.max(0,numOf("stMax",0)), 5); }
+function randomRai(){ return fromUnit(pickOne(rateList(), Math.random)); }
+function snapRange(){                                               // multiples of 5, low before high
+  var a=Math.max(0,Math.round(numOf("stMin",0)/5)*5), b=Math.max(0,Math.round(numOf("stMax",0)/5)*5);
+  el("stMin").value=Math.min(a,b); el("stMax").value=Math.max(a,b);
+}
+/* how many spots the button would make, or the reason (i18n key) it cannot */
+function makePlan(){
+  var n=Math.floor(numOf(spot.how==="rows"?"stNRow":"stNTot",0));
+  if(spot.how==="rows"){
+    if(!state.poly || !hasAB()) return {why:"st_need_ab"};
+    if(rowsInfo.tooMany || !rowsInfo.count) return {why:"st_need_rows"};
+    var b=rowBase(), room=rowRoom(state.poly, b.A, b.B, rowSpacingM(), boxSize()||2, 2000), nr=room.rows.length;
+    if(!nr) return {why:"st_need_rows"};
+    if(n<1) return {why:"st_need_n"};
+    return n*nr>MAKE_CAP ? {why:"st_need_less"} : {n:n*nr, per:n, room:room};
+  }
+  if(!state.poly) return {why:"st_need_bound"};
+  if(n<1) return {why:"st_need_n"};
+  return n>MAKE_CAP ? {why:"st_need_less"} : {n:n};
+}
+function makeSpots(){
+  var plan=makePlan(); if(plan.why){ toast(t(plan.why)); return; }
+  snapRange();
+  var d=spotDir(), size=boxSize()||2, first=!hasSpots();
+  var mode=el("stMode").querySelector(".active").getAttribute("data-mode");
+  var pts = spot.how==="rows" ? spotsOnRows(plan.room, plan.per, mode, size, Math.random)
+                              : spotsRandom(state.poly, d.A, d.B, plan.n, size, Math.random);
+  keepUndo();
+  spot.file=null; spot.sel=-1;
+  spot.list=pts.map(function(p){ return {lat:p.lat, lon:p.lon, rai:randomRai()}; });
+  fillFileOpts(); redraw(); syncExportCard();
+  if(first) fitAll();
+}
+function rerollRates(){ if(!hasSpots()) return; snapRange(); keepUndo(); spot.list.forEach(function(p){ p.rai=randomRai(); }); spot.sel=-1; redraw(); }
+function setHow(h){
+  spot.how=h; spot.add=(h==="tap");                                 // choosing "tap" starts placing right away
+  if(spot.add){ state.pickMode=null; closeUp(); }
+  redraw();
+}
+/* placing 2 m boxes needs to be close enough; never zooms out on someone already closer */
+function closeUp(){
+  if(!state.poly) return;
+  var b=L.latLngBounds(state.poly.map(function(p){return [p.lat,p.lon];}));
+  if(map.getZoom()<Math.min(22,map.getBoundsZoom(b,false,L.point(30,30)))) map.fitBounds(b,{padding:[15,15],maxZoom:22,animate:false});
+}
+function setAdd(on){ spot.add=on; if(on){ state.pickMode=null; closeUp(); } else spot.sel=-1; redraw(); }
+function setUnit(u){
+  if(u===UNIT) return;
+  var a=fromUnit(numOf("stMin",0)), b=fromUnit(numOf("stMax",0));
+  UNIT=u;
+  el("stMin").value=Math.round(toUnit(a)/5)*5; el("stMax").value=Math.round(toUnit(b)/5)*5;
+  spot.typing=false; if(spot.sel>=0) el("sbVal").value=rateStr(toUnit(spot.list[spot.sel].rai));
+  redraw();
+}
+
+/* ---- spots: from a file ---- */
+function loadSpotLayers(ls, k, name){
+  keepUndo();
+  spot.file={name:name||"", layers:ls, k:k, field:ls[k].field, unit:unitOfField(ls[k].field)||UNIT, missing:0};
+  spot.how="file"; spot.add=false;
+  fillFileOpts(); applySpotFile();
+  if(!state.poly && !state.line) el("fname").value=fnSafe(baseNameOf(name))||"field";
+  syncExportCard(); fitAll();
+}
+function applySpotFile(){
+  var f=spot.file; if(!f) return;
+  var r=spotRates(f.layers[f.k].points, f.field, f.unit, 0);
+  f.missing=r.missing; spot.sel=-1;
+  spot.list=f.layers[f.k].points.map(function(p,i){ return {lat:p.lat, lon:p.lon, rai:r.rates[i]}; });
+  redraw();
+}
+function fillFileOpts(){
+  var f=spot.file; el("stFileOpt").classList.toggle("hidden", !f);
+  if(!f) return;
+  el("stLayerWrap").classList.toggle("hidden", f.layers.length<2);
+  el("stLayer").innerHTML=""; el("stField").innerHTML="";
+  f.layers.forEach(function(l,i){ var o=document.createElement("option"); o.value=String(i); o.textContent=l.label+" · "+l.points.length; el("stLayer").appendChild(o); });
+  el("stLayer").value=String(f.k);
+  [""].concat(f.layers[f.k].fields).forEach(function(x){ var o=document.createElement("option"); o.value=x;
+    o.textContent=x||t("st_field_none"); if(!x) o.setAttribute("data-i18n","st_field_none"); el("stField").appendChild(o); });
+  el("stField").value=f.field; el("stColUnit").value=f.unit;
+}
+function changeSpotFile(set){ if(!spot.file) return; keepUndo();
+  spot.file=Object.assign({}, spot.file, set); fillFileOpts(); applySpotFile(); }
+async function importSpotFile(file){
+  try{
+    if(looksLikeImage(file)){ toast(t("err_isimage")); return; }
+    var ls=await parsePointLayers(await file.arrayBuffer(), file.name);
+    if(!ls.length){ toast(t("st_e_nopts")); return; }
+    var k=Math.max(0, pickSpotLayer(ls));
+    loadSpotLayers(ls, k, file.name); toast(t("st_loaded", ls[k].points.length));
+  }catch(e){ toast(t("err_read",(e&&e.message)||String(e))); }
+}
+
+/* ---- spots: fingers on the map ----
+   tap a spot = select it · drag the selected spot = move it · while "tap to place" is on, a tap
+   on empty ground makes a spot that follows the finger until it lifts. A second finger always
+   cancels and hands the map back to pinch-zoom. */
+var gest=null, ownClick=false, fingers={}, lastPointer="mouse";
+function boxPx(){ var m=map.getCenter(); return boxSize()/(40075016.686*Math.cos(m.lat*PI/180)/Math.pow(2,map.getZoom()+8)); }
+function spotHit(cp, slack){
+  var best=-1, bd=Infinity;
+  spot.list.forEach(function(p,i){ var q=map.latLngToContainerPoint([p.lat,p.lon]), d=Math.hypot(q.x-cp.x,q.y-cp.y); if(d<bd){ bd=d; best=i; } });
+  return bd<=Math.max(boxPx()*.58, slack) ? best : -1;
+}
+function drawGest(){
+  layers.gest.clearLayers(); if(!gest) return;
+  var g=gest.at, d=spotDir()||{A:g,B:{lat:g.lat+0.001,lon:g.lon}}, b=map.getBounds();
+  var line={color:"#ffffff", weight:1.2, opacity:.9, dashArray:"5,5", interactive:false};
+  L.polyline([[g.lat,b.getWest()],[g.lat,b.getEast()]], line).addTo(layers.gest);     // cross-hair: visible past the finger
+  L.polyline([[b.getSouth(),g.lon],[b.getNorth(),g.lon]], line).addTo(layers.gest);
+  var bx=rxBoxes([g],[1],d.A,d.B,{size:boxSize()||2}).boxes[0];
+  L.polygon(bx.ring.map(function(q){return [q.lat,q.lon];}), {color:cssvar("--c-pick"), weight:4, fillColor:cssvar("--c-pick"), fillOpacity:.25, smoothFactor:0, interactive:false}).addTo(layers.gest);
+  L.circleMarker([g.lat,g.lon], {radius:5.5, color:"#fff", weight:2, fillColor:"#d81b60", fillOpacity:1, interactive:false}).addTo(layers.gest);
+}
+function endGest(){ gest=null; layers.gest.clearLayers(); el("spotBar").classList.remove("away"); map.dragging.enable(); ownClick=true; }     // the click that follows this lift is already dealt with
+function onMapDown(e){
+  if(e.target && e.target.closest && e.target.closest(".leaflet-control")) return;
+  if(e.isPrimary) fingers={};                                        // first finger down: start counting afresh
+  lastPointer=e.pointerType||"mouse"; fingers[e.pointerId]=1; ownClick=false;
+  if(gest){ if(gest.kind==="C") state.C=gest.prev; endGest(); redraw(); return; }                          // second finger: never mind, zoom instead
+  if(Object.keys(fingers).length>1 || (e.button||0)!==0) return;
+  var cp=map.mouseEventToContainerPoint(e), coarse=lastPointer!=="mouse";
+  if(startAimC(e, cp, coarse) || state.pickMode) return;
+  var hit=spotHit(cp, spot.add ? (coarse?15:9) : (coarse?24:11));
+  if(hit<0 && !spot.add) return;
+  if(hit>=0 && !spot.add && hit!==spot.sel) return;                 // first tap selects (map click), then it can be dragged
+  var p=hit>=0 ? spot.list[hit] : map.containerPointToLatLng(cp), q=map.latLngToContainerPoint([p.lat, hit>=0?p.lon:p.lng]);
+  gest={ id:e.pointerId, i:hit, from:cp, grab:{x:q.x-cp.x, y:q.y-cp.y}, moved:hit<0, at:{lat:p.lat, lon:hit>=0?p.lon:p.lng} };
+  map.dragging.disable();
+  try{ map.getContainer().setPointerCapture(e.pointerId); }catch(err){}
+  if(hit<0){ el("spotBar").classList.add("away"); drawGest(); }
+}
+/* point C: while "Set point C" is on, anywhere on the map; afterwards by grabbing C itself.
+   It moves with the finger, the strips follow, and a boundary corner close by attracts it. */
+function startAimC(e, cp, coarse){
+  var pick=state.pickMode==="C", grab={x:0,y:0};
+  if(!pick){
+    if(state.pickMode || spot.add || !frShown) return false;
+    var f=frontLine(), q=f&&map.latLngToContainerPoint([f.C.lat,f.C.lon]);
+    if(!q || Math.hypot(q.x-cp.x,q.y-cp.y)>(coarse?24:12)) return false;
+    grab={x:q.x-cp.x, y:q.y-cp.y};
+  }
+  gest={ kind:"C", id:e.pointerId, prev:state.C, from:cp, grab:grab, moved:pick, snap:coarse?18:10 };
+  map.dragging.disable();
+  try{ map.getContainer().setPointerCapture(e.pointerId); }catch(err){}
+  if(pick) aimC(cp);
+  return true;
+}
+function aimC(cp){
+  var p=L.point(cp.x+gest.grab.x, cp.y+gest.grab.y), best=null, bd=gest.snap;
+  state.poly.forEach(function(v){ var q=map.latLngToContainerPoint([v.lat,v.lon]), d=Math.hypot(q.x-p.x,q.y-p.y); if(d<=bd){ bd=d; best=v; } });
+  var g=map.containerPointToLatLng(p);
+  state.C=best ? {lat:best.lat, lon:best.lon, snap:true} : {lat:g.lat, lon:g.lng, snap:false};
+  if(gest.due) return; gest.due=true;                               // at most one redraw per frame
+  requestAnimationFrame(function(){
+    if(!gest || gest.kind!=="C") return;
+    gest.due=false; redraw();
+    layers.gest.clearLayers();
+    var f=frontLine(); if(!f) return;                               // the line carried on both ways, to sight along the field edge
+    var a=map.latLngToContainerPoint([f.A.lat,f.A.lon]), c=map.latLngToContainerPoint([f.C.lat,f.C.lon]), l=Math.hypot(c.x-a.x,c.y-a.y); if(l<1) return;
+    var k=3000/l, end=function(s){ return map.containerPointToLatLng(L.point(a.x+(c.x-a.x)*s, a.y+(c.y-a.y)*s)); };
+    L.polyline([end(-k),end(k)], {color:"#ffffff", weight:1.3, opacity:.95, dashArray:"6,5", interactive:false}).addTo(layers.gest);
+  });
+}
+function onMapMove(e){
+  if(!gest || e.pointerId!==gest.id) return;
+  var cp=map.mouseEventToContainerPoint(e);
+  if(gest.kind==="C"){
+    if(!gest.moved && Math.hypot(cp.x-gest.from.x, cp.y-gest.from.y)<(lastPointer==="mouse"?4:9)) return;
+    gest.moved=true; aimC(cp); return;
+  }
+  if(!gest.moved){ if(Math.hypot(cp.x-gest.from.x, cp.y-gest.from.y) < (lastPointer==="mouse"?4:9)) return;
+    gest.moved=true; el("spotBar").classList.add("away"); }
+  var g=map.containerPointToLatLng(L.point(cp.x+gest.grab.x, cp.y+gest.grab.y));
+  gest.at={lat:g.lat, lon:g.lng}; drawGest();
+}
+function onMapUp(e){
+  delete fingers[e.pointerId];
+  if(!gest || e.pointerId!==gest.id) return;
+  var g=gest; endGest();
+  if(g.kind==="C"){ if(e.type==="pointercancel") state.C=g.prev; else if(g.moved) state.pickMode=null; redraw(); return; }
+  if(e.type==="pointercancel") { redraw(); return; }
+  if(g.i<0){
+    if(spot.list.length>=SPOT_CAP){ toast(t("st_e_many")); return; }
+    keepUndo(); spot.list.push({lat:g.at.lat, lon:g.at.lon, rai:randomRai()}); syncExportCard(); selectSpot(spot.list.length-1);
+  }else if(g.moved){ keepUndo(); spot.list[g.i].lat=g.at.lat; spot.list[g.i].lon=g.at.lon; selectSpot(g.i); }
+  else selectSpot(g.i);
+}
+function onMapTap(cp){                                              // a plain click, map not dragged
+  if(spot.add || ownClick){ ownClick=false; return; }
+  var h=spotHit(cp, lastPointer==="mouse"?11:24);
+  if(h>=0 || spot.sel>=0) selectSpot(h);
+}
+function bindSpotGestures(){
+  var c=map.getContainer();
+  c.addEventListener("pointerdown", onMapDown, true);
+  c.addEventListener("pointermove", onMapMove);
+  c.addEventListener("pointerup", onMapUp); c.addEventListener("pointercancel", onMapUp);
+  window.addEventListener("pointerup", function(e){ delete fingers[e.pointerId]; });
+  window.addEventListener("pointercancel", function(e){ delete fingers[e.pointerId]; });
+}
+
+/* ---- spots: readouts ---- */
+function on(id, cls, v){ el(id).classList.toggle(cls, !!v); }
+function markSeg(id, attr, v){ el(id).querySelectorAll("button").forEach(function(b){ b.classList.toggle("active", b.getAttribute(attr)===v); }); }
+function updateSpotCard(){
+  var has=hasSpots(), f=spot.file, u=unitTx();
+  on("card-spot","hidden", !(state.poly || state.line || has));
+  markSeg("stHow","data-how",spot.how); markSeg("stUnit","data-unit",UNIT);
+  ["rows","random","tap","file"].forEach(function(h){ on("stP"+h,"hidden", h!==spot.how); });
+  on("stBody","hidden",!has); on("lgSpot","hidden",!has);
+  el("stUndo").disabled=!spot.undo.length; el("stReroll").disabled=!has; el("stClear").disabled=!has;
+  el("stAdd").textContent=t(spot.add ? "st_add_stop" : "st_add_start"); on("stAdd","active",spot.add);
+  el("stSrc").textContent=f ? t("st_src", f.name||"—", f.layers[f.k].points.length) : t("st_src_none");
+  /* the make button says how many, and why not when it cannot */
+  var gen=(spot.how==="rows"||spot.how==="random"); on("stMake","hidden",!gen); on("stNeed","hidden",true);
+  if(gen){
+    var plan=makePlan(); el("stMake").disabled=!!plan.why;
+    el("stMake").textContent = plan.why ? t("st_make0")
+      : t(has?"st_remake":"st_make", plan.n)+(plan.per ? " ("+t("st_make_rows", plan.room.rows.length, plan.per)+")" : "");
+    if(plan.why){ el("stNeed").textContent=t(plan.why); on("stNeed","hidden",false); }
+  }
+  if(has){
+    var warn=[], lo=rxInfo.minRai, hi=rxInfo.maxRai, two=function(x){ return rateStr(toUnit(x)); }, ha=function(x){ return rateStr(lraiToLha(x)); };
+    el("stN").textContent=spot.list.length;
+    el("stA").textContent=rxInfo.ok ? Math.round(rxInfo.areaM2).toLocaleString() : "–";
+    var span=lo===hi ? two(lo) : two(lo)+"–"+two(hi), spanHa=lo===hi ? ha(lo) : ha(lo)+"–"+ha(hi);
+    el("stRange").textContent=!rxInfo.ok ? "" : !rxInfo.sprayN ? t("st_all_zero")
+      : UNIT==="ha" ? t("st_range_ha", span) : t("st_range_rai", span, spanHa);
+    el("stDir").textContent=t("st_dir_"+spotDir().src);
+    if(!rxInfo.ok) warn.push(t(rxInfo.reason==="too_many" ? "st_e_many" : "st_e_size"));
+    if(f && !f.field)       warn.push(t(f.layers[f.k].fields.length ? "st_w_field" : "st_w_nofield"));
+    else if(f && f.missing) warn.push(t("st_w_missing", f.missing));
+    if(rxInfo.outside) warn.push(t("st_w_outside", rxInfo.outside));
+    if(rxInfo.overlap) warn.push(t("st_w_overlap", rxInfo.overlap));
+    var fk={concave:"st_w_concave", too_many:"st_w_fillmany", no_boundary:"st_w_nobound"}[rxInfo.fillReason];
+    if(fk) warn.push(t(fk));
+    el("stWarn").textContent=warn.join(" · "); on("stWarn","hidden",!warn.length);
+  }
+  /* floating bar: the tapped spot, or the tap-to-place reminder */
+  var s=spot.sel; on("spotBar","hidden", s<0 && !spot.add);
+  ["sbMinus","sbVal","sbPlus","sbDel"].forEach(function(id){ on(id,"hidden", s<0); });
+  on("sbUndo","hidden", !spot.add); el("sbUndo").disabled=!spot.undo.length;
+  if(s>=0){
+    el("sbTitle").textContent=t("sb_title", spotTag(s), u);
+    el("sbSub").textContent=UNIT==="ha" ? "" : "= "+rateStr(lraiToLha(spot.list[s].rai))+" L/ha";
+  }else{ el("sbTitle").textContent=t("sb_add"); el("sbSub").textContent=has?String(spot.list.length):""; }
+}
+
+/* ---- outputs: one switch each, shown in its own card and in the Export list ---- */
+var OUT_KEYS=["bound","ab","spot","box","strip","rows"];
+/* can it go out right now, and what would go out */
+function outInfo(k){
+  if(k==="bound") return state.poly ? {ok:true, tx:t("od_bound", state.poly.length)} : {tx:t("od_nobound")};
+  if(k==="ab")    return hasAB() ? {ok:true, tx:abBearingLength(state.A,state.B).length.toFixed(1)+" m"} : {tx:t("od_noab")};
+  if(k==="spot")  return hasSpots() ? {ok:true, tx:t("od_spot", spot.list.length)} : {tx:t("od_nospot")};
+  if(k==="box")   return !hasSpots() ? {tx:t("od_nospot")} : rxInfo.ok ? {ok:true, tx:t("od_box", rxInfo.n, rateStr(boxSize()))} : {tx:t("st_e_size")};
+  if(k==="strip") return !state.poly ? {tx:t("od_nobound")} : sprayInfo.ok ? {ok:true, tx:t("od_strip", sprayInfo.teeth)} : {tx:t("od_badstrip")};
+  return !(state.poly && hasAB()) ? {tx:t("od_needboth")} : rowsInfo.rows.length ? {ok:true, tx:t("od_rows", rowsInfo.count)} : {tx:t("od_badrows")};
+}
+function going(k){ return OUT[k] && !!outInfo(k).ok; }
+function setOut(k, v){ OUT[k]=v; redraw(); }
+function syncOutputs(){
+  document.querySelectorAll("input[data-out]").forEach(function(b){
+    var k=b.getAttribute("data-out"), i=outInfo(k), go=OUT[k]&&!!i.ok, box=b.closest("label");
+    b.checked=go; b.disabled=!i.ok; box.classList.toggle("on",go); box.classList.toggle("na",!i.ok); });
+  document.querySelectorAll("[data-outd]").forEach(function(e){ e.textContent=outInfo(e.getAttribute("data-outd")).tx; });
+  document.querySelectorAll("[data-outs]").forEach(function(e){ var k=e.getAttribute("data-outs"), i=outInfo(k);
+    e.textContent = !i.ok ? i.tx : OUT[k] ? t("os_on") : t((k==="spot"||k==="box") ? "os_seen" : "os_off"); });
+}
+
 function abPts(){ return abDisplayPts(state.A, state.B, state.abOff); }
 /* Row lines must stay quieter than boundary (2 px) and AB (3.5 px) yet readable on BOTH
    base maps: a dark green vanishes into satellite imagery and white vanishes on the
@@ -2594,7 +3701,7 @@ function rowLineColor(){ return onSatellite() ? "#ffffff" : cssvar("--c-row"); }
 function rowLineStyle(){ return {color:rowLineColor(), weight:1.6, opacity:.9, dashArray:"6,4", interactive:false}; }
 function abMarker(pt,txt,cls){
   var m=L.circleMarker([pt.lat,pt.lon],
-    {radius:9,color:"#fff",weight:2,fillColor:cssvar(cls==="a"?"--c-a":"--c-b"),
+    {radius:9,color:"#fff",weight:2,fillColor:cls==="c"?"#00838f":cssvar(cls==="a"?"--c-a":"--c-b"),
      fillOpacity:1,interactive:false}).addTo(layers.ab);
   m.bindTooltip(txt,{permanent:true,direction:"right",className:"abtip "+cls,offset:[10,0]});
 }
@@ -2602,7 +3709,8 @@ function fitAll(){
   var pts=[];
   if(state.poly) state.poly.forEach(function(p){pts.push([p.lat,p.lon]);});
   if(state.line) state.line.points.forEach(function(p){pts.push([p.lat,p.lon]);});
-  if(map && pts.length) map.fitBounds(pts,{padding:[30,30],maxZoom:19});
+  spot.list.forEach(function(p){pts.push([p.lat,p.lon]);});
+  if(map && pts.length) map.fitBounds(pts,{padding:[30,30],maxZoom:hasSpots()?22:19});
 }
 
 /* ---- readouts ---- */
@@ -2616,7 +3724,8 @@ function updateInfo(){
   el("rowLine").classList.toggle("hidden",!hasL);
   el("lgBound").classList.toggle("hidden",!hasB);
   el("lgImp").classList.toggle("hidden",!hasL);
-  el("btnUseLine").classList.toggle("hidden",!hasL);
+  var le=hasL ? lineEndpoints(state.line) : null, same=function(p,q){ return !!(p&&q&&p.lat===q.lat&&p.lon===q.lon); };
+  el("btnUseLine").classList.toggle("hidden", !le || (same(state.A,le[0]) && same(state.B,le[1])));
   if(hasB){ el("kvBound").textContent=(state.polyName||"—")+" · "+state.poly.length+" "+t("pts");
             el("kvArea").textContent=fmtArea(polyAreaM2(state.poly)); }
   if(hasL){ el("kvLine").textContent=(state.line.label||"—")+" · "+state.line.points.length+" "+t("pts"); }
@@ -2636,11 +3745,13 @@ function updateInfo(){
   /* planting rows (needs a boundary AND an AB line to make sense) */
   var canRows=!!(state.poly && hasAB());
   el("card-rows").classList.toggle("hidden", !canRows);
-  el("lgRows").classList.toggle("hidden", !(canRows && el("rowsOn").checked));
+  el("lgRows").classList.toggle("hidden", !(canRows && OUT.rows));
   /* legend chip = the dashes on a patch of the base map they are drawn over */
   el("lgRowsSw").style.setProperty("--rowc", rowLineColor());
   el("lgRowsSw").style.setProperty("--rowbg", onSatellite() ? "#4d5a45" : "#ece8df");
   if(canRows){
+    var rsh=Math.round(Math.abs(rowBase().shift)*100);
+    el("rowsInNote").textContent=rsh ? t("rows_in_off", rsh) : t("rows_in_ab");
     if(rowsInfo.tooMany){
       el("rowsN").textContent="–"; el("rowsL").textContent="–";
       el("rowsWarn").classList.remove("hidden");
@@ -2653,14 +3764,18 @@ function updateInfo(){
   /* spray strips (needs a boundary; direction falls back to the longest edge) */
   var sdir2=sprayDir(), canSpray=!!(state.poly && sdir2);
   el("card-spray").classList.toggle("hidden", !canSpray);
-  el("lgSpray").classList.toggle("hidden", !(canSpray && el("sprayOn").checked && sprayInfo.ok));
+  el("lgSpray").classList.toggle("hidden", !(canSpray && OUT.strip && sprayInfo.ok));
   if(canSpray){
-    el("spDir").textContent = t(sdir2.src==='ab' ? "spray_dir_ab" : "spray_dir_edge");
+    var fl=frontLine();
+    el("spDir").textContent = state.pickMode==="C" ? t("front_pick")
+      : (sdir2.src==='ab' ? "" : t("front_edge")+" · ")
+        +(fl ? t("front_now", frontAngle(fl, sdir2).toFixed(1), t(fl.auto?"front_isauto":state.C.snap?"front_isman":"front_isfree")) : "");
+    if(frShown && fl && state.pickMode!=="C") el("spDir").textContent+=" · "+t("front_drag");
+    el("btnC").classList.toggle("pickon",state.pickMode==="C"); el("btnCauto").disabled=!state.C;
     var so=sprayOpts();
     el("spPitch").textContent = t("spray_pitch", (so.sprayW+so.skipW).toFixed(1),
                                   so.sprayW.toFixed(1), so.skipW.toFixed(1));
-    var rt=sprayRate();
-    el("spRateRai").textContent = rt>0 ? t("spray_rate_rai", (+lhaToLrai(rt).toFixed(1))) : "";
+    el("spNeck").textContent = sprayInfo.ok ? t("spray_neck", sprayInfo.neckM.toFixed(2)) : "";
     if(sprayInfo.ok){
       el("spN").textContent = sprayInfo.teeth;
       el("spA").textContent = (sprayInfo.areaM2/1600).toFixed(2)+" "+t("unit_rai")
@@ -2668,12 +3783,13 @@ function updateInfo(){
       el("spWarn").classList.add("hidden");
     }else{
       el("spN").textContent="–"; el("spA").textContent="–";
-      var ek={concave:"spray_e_concave", bad_rate:"spray_e_rate", too_many:"spray_e_many",
-              bad_width:"spray_e_width", empty:"spray_e_empty"}[sprayInfo.reason];
+      var ek={concave:"spray_e_concave", spine_too_wide:"spray_e_spine", too_many:"spray_e_many",
+              bad_width:"spray_e_width", empty:"spray_e_empty", bad_front:"spray_e_front"}[sprayInfo.reason];
       if(ek){ el("spWarn").textContent=t(ek); el("spWarn").classList.remove("hidden"); }
       else el("spWarn").classList.add("hidden");
     }
   }
+  updateSpotCard();
   var cm=mToCm(state.abOff), side=cm>0?t("side_right"):t("side_left"), a=Math.abs(cm);
   el("offNow").textContent = !cm ? t("off_none")
     : (a>=100 ? t("off_now_m", a, (a/100).toFixed(2), side) : t("off_now", a, side));
@@ -2689,19 +3805,16 @@ function updateAbHint(){
   el("btnA").classList.toggle("pickon",state.pickMode==="A");
   el("btnB").classList.toggle("pickon",state.pickMode==="B");
 }
-/* export preview: dim what is NOT going out, highlight what is */
+/* the ticks, and in words what the file will hold */
 function updateExPreview(){
-  var box=el("exNames"); if(!box)return;
-  var n=exportNames(el("fname").value), b=!!state.poly, ab=hasAB();
-  var canSpray=!!(state.poly && sprayDir()), sp=!!sprayForExport();
-  var canRows=!!(state.poly && ab), rw=!!rowsForExport();
-  box.innerHTML='<code class="'+(b?"on":"off")+'">'+n.boundName+'/</code>'+
-                '<code class="'+(ab?"on":"off")+'">'+n.abName+'/</code>'+
-                (canSpray ? '<code class="'+(sp?"on":"off")+'">'+n.rxName+'/</code>' : '')+
-                (canRows  ? '<code class="'+(rw?"on":"off")+'">'+n.rowsName+'/</code>'  : '');
-  var msg = (canSpray && el("sprayOn").checked && !sprayInfo.ok) ? t("ex_spray_bad")
-          : (canRows && el("rowsOn").checked && rowsInfo.tooMany) ? t("ex_rows_bad")
-          : (b&&!ab)? t("ex_boundonly") : (!b&&ab)? t("ex_abonly") : "";
+  syncOutputs();
+  var n=exportNames(el("fname").value), nm={bound:n.boundName, ab:n.abName, spot:n.spotName, box:n.rxName, strip:n.stripName, rows:n.rowsName};
+  var go=OUT_KEYS.filter(going);
+  el("exNames").textContent = go.length ? t("ex_will", go.map(function(k){return nm[k];}).join(" · ")) : t("ex_none");
+  var msg = (state.poly && OUT.strip && !sprayInfo.ok) ? t("ex_spray_bad")
+          : (state.poly && hasAB() && OUT.rows && rowsInfo.tooMany) ? t("ex_rows_bad")
+          : (hasSpots() && !going("spot") && !going("box")) ? t("ex_spots_left", spot.list.length)
+          : (state.poly && !hasAB() && OUT.ab) ? t("ex_boundonly") : "";
   el("exNote").textContent=msg;
   el("exNote").classList.toggle("hidden",!msg);
 }
@@ -2742,6 +3855,11 @@ function drawCandidates(){
     if(pend.l===i) topShapes.push(function(){ candLineShape(c,true); });
     else candLineShape(c,false);
   });
+  pend.points.forEach(function(c,i){
+    var on=(pend.s===i), dots=function(){ c.points.slice(0,1500).forEach(function(p){
+      L.circleMarker([p.lat,p.lon],{radius:on?6:4,color:"#fff",weight:1.5,fillColor:on?"#d81b60":cssvar("--c-vert"),fillOpacity:1,interactive:false}).addTo(layers.cand); }); };
+    if(on) topShapes.push(dots); else dots();
+  });
   topShapes.forEach(function(f){ f(); });                       // selected shape on top
   pend.polygons.forEach(function(c,i){
     var pt=labelPoint(c.points,true), on=(pend.b===i), tx=candLabel(candTag("poly",i),c.label,on);
@@ -2758,7 +3876,7 @@ function drawCandidates(){
 function fitCandidates(){
   var pts=[];
   pend.polygons.forEach(function(c){ c.points.forEach(function(p){ pts.push([p.lat,p.lon]); }); });
-  pend.lines.forEach(function(c){ c.points.forEach(function(p){ pts.push([p.lat,p.lon]); }); });
+  pend.lines.concat(pend.points).forEach(function(c){ c.points.forEach(function(p){ pts.push([p.lat,p.lon]); }); });
   if(map && pts.length) map.fitBounds(pts,{padding:[30,30],maxZoom:19});
 }
 function renderChooser(){
@@ -2782,18 +3900,30 @@ function renderChooser(){
     b.onclick=function(){ pend.l=(pend.l===i)?null:i; renderChooser(); };
     ll.appendChild(b);
   });
+  var sl=el("chSpotList"); sl.innerHTML=""; el("chSpotWrap").classList.toggle("hidden", !pend.points.length);
+  pend.points.forEach(function(c,i){
+    var b=document.createElement("button");
+    b.className="btn ghost block"+(pend.s===i?" active":"");
+    b.textContent=c.label+"  ·  "+c.points.length+" "+t("pts")+(c.field?"  ·  "+c.field:"");
+    b.onclick=function(){ pend.s=(pend.s===i)?null:i; renderChooser(); };
+    sl.appendChild(b);
+  });
   drawCandidates();
 }
 function applyChoice(){
-  if(pend.b===null && pend.l===null){ toast(t("choose_nosel")); return; }
-  loadFeatures(pend.b!==null?pend.polygons[pend.b]:null, pend.l!==null?pend.lines[pend.l]:null);
+  if(pend.b===null && pend.l===null && pend.s===null){ toast(t("choose_nosel")); return; }
   el("card-chooser").classList.add("hidden");
+  if(pend.b!==null || pend.l!==null)
+    loadFeatures(pend.b!==null?pend.polygons[pend.b]:null, pend.l!==null?pend.lines[pend.l]:null);
+  else if(layers.cand) layers.cand.clearLayers();
+  if(pend.s!==null) loadSpotLayers(pend.points, pend.s, pend.file);
 }
 function resetLoaded(){
   state.poly=null; state.polyName=""; state.line=null;
   state.A=null; state.B=null; state.aKey=null; state.bKey=null;
-  state.pickMode=null; state.abOff=0; el("offVal").value="0";
+  state.C=null; state.pickMode=null; state.abOff=0; el("offVal").value="0";
   ["card-loaded","card-ab","card-export"].forEach(function(id){ el(id).classList.add("hidden"); });
+  syncExportCard();
   redraw();
 }
 function loadFeatures(pc, lc){
@@ -2801,27 +3931,33 @@ function loadFeatures(pc, lc){
   state.poly = pc ? dropClose(pc.points.map(function(p){return {lat:p.lat,lon:p.lon};})) : null;
   state.polyName = pc ? (pc.label||"") : "";
   state.line = lc ? {label:(lc.label||""), points:lc.points.map(function(p){return {lat:p.lat,lon:p.lon};})} : null;
-  state.A=null; state.B=null; state.aKey=null; state.bKey=null; state.pickMode=null; state.abOff=0;
+  state.A=null; state.B=null; state.aKey=null; state.bKey=null; state.C=null; state.pickMode=null; state.abOff=0;
   el("offVal").value="0";
   if(state.line) useLineEnds();                 // AB defaults to the loaded line's endpoints
+  spot.sel=-1; spot.add=false;
+  if(state.poly && hasSpots()){                 // spots of the previous field do not follow to a new one
+    var ring=state.poly.map(function(p){return [p.lon,p.lat];});
+    if(!spot.list.some(function(p){ return ptInRingUV([p.lon,p.lat],ring); })) forgetSpots();
+  }
   var any=!!(state.poly||state.line);
   ["card-loaded","card-ab","card-export"].forEach(function(id){ el(id).classList.toggle("hidden",!any); });
+  syncExportCard();
   redraw(); fitAll();
 }
 
 /* ---- interactions ---- */
 function clearAB(){ state.A=null; state.B=null; state.aKey=null; state.bKey=null;
-  state.pickMode=null; state.abOff=0; el("offVal").value="0"; redraw(); }
+  state.C=null; state.pickMode=null; state.abOff=0; el("offVal").value="0"; redraw(); }
 function pickVertex(v){
-  if(state.pickMode==="A"){ state.A={lat:v.lat,lon:v.lon}; state.aKey=vertKey(v); state.pickMode=(state.B==null)?"B":null; }
+  if(state.pickMode==="A"){ state.C=null; state.A={lat:v.lat,lon:v.lon}; state.aKey=vertKey(v); state.pickMode=(state.B==null)?"B":null; }
   else if(state.pickMode==="B"){ state.B={lat:v.lat,lon:v.lon}; state.bKey=vertKey(v); state.pickMode=null; }
   else return;
   redraw();
 }
-function startPick(which){ state.pickMode=(state.pickMode===which)?null:which; redraw(); }
+function startPick(which){ state.pickMode=(state.pickMode===which)?null:which; if(state.pickMode){ spot.add=false; spot.sel=-1; } redraw(); }
 function useLineEnds(){
   var e=lineEndpoints(state.line); if(!e) return;
-  state.A=e[0]; state.B=e[1];
+  state.A=e[0]; state.B=e[1]; state.C=null;
   state.aKey="line:0"; state.bKey="line:"+(state.line.points.length-1);
   state.pickMode=null;
 }
@@ -2836,18 +3972,22 @@ async function importFile(file){
   try{
     if(looksLikeImage(file)){ toast(t("err_isimage")); return; }   // browser handed us a photo
     var buf=await file.arrayBuffer();
-    var f=await parseAnyToFeatures(buf,file.name);
-    var polys=f.polygons||[], lines=f.lines||[];
-    if(!polys.length && !lines.length){ toast(t("err_nofeat")); return; }
-    el("fname").value=fnSafe((file.name||"field").replace(/\.[^.]+$/,""))||"field";
-    pend={polygons:polys, lines:lines, b:null, l:null};
-    if(polys.length+lines.length===1){                     // only one thing in the file: just load it
+    var ls=[], f=null, ferr=null;
+    try{ ls=await parsePointLayers(buf,file.name); }catch(e){}      // not points: fine
+    try{ f=await parseAnyToFeatures(buf,file.name); }catch(e){ ferr=e; }
+    var polys=(f&&f.polygons)||[], lines=(f&&f.lines)||[], total=polys.length+lines.length+ls.length;
+    if(!total){ if(ferr) throw ferr; toast(t("err_nofeat")); return; }
+    if(total===1 && ls.length){ loadSpotLayers(ls,0,file.name); toast(t("st_loaded", ls[0].points.length)); return; }
+    var only=function(list, re){ var hit=list.map(function(c,i){return i;}).filter(function(i){return re.test(list[i].label);});
+      return list.length===1 ? 0 : hit.length===1 ? hit[0] : null; };                      // pre-pick the unambiguous ones
+    pend={polygons:polys, lines:lines, points:ls, b:only(polys,/_bound$/i), l:only(lines,/_AB$/i), s:null, file:file.name};
+    if(ls.length){ var k=pickSpotLayer(ls); if(k>=0) pend.s=k; }                            // points without a rate: offered, not picked
+    if(polys.length+lines.length) el("fname").value=fnSafe((file.name||"field").replace(/\.[^.]+$/,""))||"field";
+    if(total===1){                                         // only one thing in the file: just load it
       el("card-chooser").classList.add("hidden");
       loadFeatures(polys[0]||null, lines[0]||null);
     }else{                                                 // more than one: let the user assign roles
-      resetLoaded();
-      pend.b = (polys.length===1)?0:null;                  // pre-pick the unambiguous ones
-      pend.l = (lines.length===1)?0:null;
+      if(polys.length+lines.length) resetLoaded();
       renderChooser();                                     // also draws every candidate on the map
       el("card-chooser").classList.remove("hidden");
       fitCandidates();                                     // ...and zooms to where they actually are
@@ -2869,9 +4009,10 @@ async function download(filename,bytes,mime){
   setTimeout(function(){ URL.revokeObjectURL(url); },1500);
 }
 function abForExport(){ return hasAB() ? abPts() : null; }   // exactly the points the markers show
-/* spray goes out only when it is switched on AND valid — what you see is what you get */
-function sprayForExport(){ return (el("sprayOn").checked && sprayInfo.ok) ? sprayInfo : null; }
-function rowsForExport(){ return (el("rowsOn").checked && state.poly && hasAB() && !rowsInfo.tooMany && rowsInfo.rows.length) ? rowsInfo : null; }
+/* only what is ticked AND can be built */
+function exportArgs(){ var e=going("ab") ? abPts() : null;
+  return [going("bound") ? state.poly : null, e&&e[0], e&&e[1], el("fname").value, going("strip") ? sprayInfo.ring : null,
+          going("rows") ? rowsInfo : null, going("box") ? rxInfo : null, going("spot") ? spot.list : null]; }
 /* File System Access: write the folders straight onto the drive. Chrome/Edge desktop and
    Chrome Android have it; Safari (iPad/iPhone) and Firefox do not, and no browser allows it
    inside a sandboxed preview frame — the button only appears where it can work. */
@@ -2884,21 +4025,22 @@ function dirSaveBlock(){
   return "";
 }
 function canDirSave(){ return dirSaveBlock()===""; }
-function canExport(){ if(!state.poly && !hasAB()){ toast(t("need_any")); return false; } return true; }
-function exportSHP(){ if(!canExport())return; var e=abForExport();
-  var out=buildExportZip(state.poly, e&&e[0], e&&e[1], el("fname").value, sprayForExport(), rowsForExport());
+function canExport(){ if(!OUT_KEYS.some(going)){ toast(t("ex_none")); return false; } return true; }
+function exportSHP(){ if(!canExport())return;
+  var out=buildExportZip.apply(null, exportArgs());
   if(out) download(out.name,out.zip,"application/zip"); }
-function exportKML(){ if(!canExport())return; var e=abForExport();
-  var kml=buildKML(state.poly, e&&e[0], e&&e[1], el("fname").value, sprayForExport(), rowsForExport());
+function exportKML(){ if(!canExport())return;
+  var kml=buildKML.apply(null, exportArgs());
   if(kml) download(exportNames(el("fname").value).base+".kml", new TextEncoder().encode(kml),
                    "application/vnd.google-earth.kml+xml"); }
 /* "Save to a drive…": like Save As — pick a destination (internal or USB), get
    <dest>/<base>/<base>_bound/… + <base>.kml. The <base>/ wrapper keeps the drive tidy; if the
-   folder picked IS already <base>, it is used as-is (no <base>/<base>/). Inside the
-   wrapper, layers not exported this time are removed so the drive matches the map. */
+   folder picked IS already <base>, it is used as-is (no <base>/<base>/). Nothing
+   else in the folder is deleted (v1.25): with ticks, saving one more layer must not wipe the
+   others — older layers of ours still lying there are named in the message instead. */
 async function saveToUSB(){
-  if(!canExport())return; var e=abForExport();
-  var b=buildExportFiles(state.poly, e&&e[0], e&&e[1], el("fname").value, sprayForExport(), rowsForExport());
+  if(!canExport())return; var args=exportArgs();
+  var b=buildExportFiles.apply(null, args);
   if(!b){ toast(t("need_any")); return; }
   var dir;
   try{ dir=await window.showDirectoryPicker({id:"ablineplan-usb", mode:"readwrite"}); }
@@ -2908,11 +4050,10 @@ async function saveToUSB(){
     var root = (dir.name===b.base) ? dir : await dir.getDirectoryHandle(b.base,{create:true});
     var layers={};
     b.files.forEach(function(f){ layers[f.name.split("/")[0]]=1; });
-    /* our own layer folders that this export does not include -> stale, remove them */
-    var mine=[b.boundName, b.abName, b.rxName, b.rowsName, b.base+"_spray"];   // _spray = the pre-1.23 comb
+    var mine=[b.boundName, b.abName, b.spotName, b.rxName, b.stripName, b.rowsName, b.base+"_spray", b.base+"_Rx", b.base+"_RxSpot"], left=[];
     for(var m=0;m<mine.length;m++){
       if(layers[mine[m]]) continue;
-      try{ await root.removeEntry(mine[m],{recursive:true}); }catch(err){ /* not there = fine */ }
+      try{ await root.getDirectoryHandle(mine[m]); left.push(mine[m].slice(b.base.length)); }catch(err){ /* not there = fine */ }
     }
     for(var i=0;i<b.files.length;i++){
       var f=b.files[i], parts=f.name.split("/"), d=root;
@@ -2921,29 +4062,32 @@ async function saveToUSB(){
       var wr=await fh.createWritable(); await wr.write(f.data); await wr.close();
     }
     /* the same layers as one KML, so the display can be tried with either format */
-    var kml=buildKML(state.poly, e&&e[0], e&&e[1], el("fname").value, sprayForExport(), rowsForExport());
+    var kml=buildKML.apply(null, args);
     if(kml){ var kh=await root.getFileHandle(b.base+".kml",{create:true});
              var kw=await kh.createWritable(); await kw.write(new TextEncoder().encode(kml)); await kw.close(); }
     var nL=Object.keys(layers).length;
-    toast(root===dir ? t("usb_done_here", b.base, nL) : t("usb_done", b.base, dir.name||"drive", nL));
+    toast((root===dir ? t("usb_done_here", b.base, nL) : t("usb_done", b.base, dir.name||"drive", nL))
+          +(left.length ? " · "+t("usb_left", left.join(", ")) : ""), left.length ? 6500 : 0);
   }catch(err){ toast(t("usb_fail",(err&&err.message)||String(err))); }
 }
 
-/* ---- chrome ---- */
-function openChangelog(){
-  var rows=CHANGELOG.map(function(c){
-    var items=(LANG==="th"?c.th:c.en).map(function(x){return "<li>"+xmlEsc(x)+"</li>";}).join("");
-    return "<h2>v"+c.v+" <small>"+c.d+"</small></h2><ul>"+items+"</ul>";
+/* ---- versions: the changelog, with a link to every version kept on the web as …/v1_22/ ---- */
+var SITE="https://vasu-kmitl.github.io/abLinePlan/", VER_STD="1.22", VER_WEB=/^1\.(8|9|1\d|2[0-389])$/;   // 1.0-1.7 and 1.24-1.27 never went up
+function verUrl(v){ return SITE+"v"+v.replace(".","_")+"/"; }
+function renderVersions(){
+  el("verAll").href=SITE+"versions.html";
+  el("verList").innerHTML=CHANGELOG.map(function(c){
+    var L1=(LANG==="th"?c.th:c.en), now=(c.v===APP_VER);
+    return '<div class="ver'+(now?' now':'')+'"><div class="vh"><b>v'+c.v+'</b>'+
+      (now ? '<span class="tag">'+xmlEsc(t("ver_now"))+'</span>' : '')+(c.v===VER_STD ? '<span class="tag">'+xmlEsc(t("ver_std"))+'</span>' : '')+
+      '<small>'+c.d+'</small>'+
+      (now ? '' : VER_WEB.test(c.v) ? '<a class="btn ghost sm" target="_blank" rel="noopener" href="'+verUrl(c.v)+'">'+xmlEsc(t("ver_open"))+'</a>'
+                                    : '<small class="off">'+xmlEsc(t("ver_offweb"))+'</small>')+'</div>'+
+      '<details'+(now?' open':'')+'><summary>'+xmlEsc(t("ver_detail", L1.length))+'</summary><ul>'+L1.map(function(x){return "<li>"+xmlEsc(x)+"</li>";}).join("")+'</ul></details></div>';
   }).join("");
-  var html='<!doctype html><html><head><meta charset="utf-8"><title>'+xmlEsc(t("changelog"))+'</title>'+
-    '<style>body{font-family:system-ui,"Noto Sans Thai",sans-serif;max-width:680px;margin:26px auto;padding:0 18px;color:#1b2620;background:#fff;line-height:1.5}'+
-    'h1{font-size:19px}h2{font-size:14px;margin:22px 0 6px;border-bottom:1px solid #ddd;padding-bottom:5px}'+
-    'small{color:#8a978d;font-weight:400}ul{margin:6px 0 0;padding-left:20px}li{margin:4px 0;font-size:13.5px}</style></head><body>'+
-    '<h1>'+xmlEsc(t("changelog"))+' — '+xmlEsc(t("app_title"))+' v'+APP_VER+'</h1>'+rows+'</body></html>';
-  var w=window.open("","_blank");
-  if(w && w.document){ w.document.open(); w.document.write(html); w.document.close(); }
-  else { var b=new Blob([html],{type:"text/html"}); window.open(URL.createObjectURL(b),"_blank"); }
 }
+function openVersions(){ renderVersions(); el("verWrap").classList.remove("hidden"); el("verWrap").querySelector(".modalBox").scrollTop=0; }
+function closeVersions(){ el("verWrap").classList.add("hidden"); }
 /* ---- feedback (single file => no backend; hand a ready-made mail to the OS) ---- */
 function openMailto(url){ window.location.href=url; }
 function copyText(txt){
@@ -3011,10 +4155,12 @@ function toggleTheme(){ var h=document.documentElement, dark=h.getAttribute("dat
   h.setAttribute("data-theme",dark?"light":"dark"); syncThemeBtn(); redraw(); }
 
 function bindUI(){
-  el("verBadge").textContent="v"+APP_VER;
+  el("verBadge").textContent="v"+APP_VER+" ▾";
+  el("verBadge").onclick=openVersions; el("verClose").onclick=closeVersions;
+  el("verWrap").addEventListener("click",function(e){ if(e.target===el("verWrap")) closeVersions(); });
   el("langBtn").onclick=function(){ setLang(LANG==="th"?"en":"th"); };
   el("themeBtn").onclick=toggleTheme;
-  el("btnChangelog").onclick=openChangelog;
+  el("btnChangelog").onclick=openVersions;
 
   var fi=el("file"), drop=el("drop");
   /* accept= is a minefield:
@@ -3051,11 +4197,37 @@ function bindUI(){
   el("btnGjson").onclick=exportGJSON;
   el("btnRx").onclick=exportRx;
 
-  ["sprayOn","spCross"].forEach(function(id){ el(id).addEventListener("change",redraw); });
-  ["spW","spK","spRate"].forEach(function(id){ el(id).addEventListener("input",redraw); });
+  document.querySelectorAll("input[data-out]").forEach(function(b){
+    b.addEventListener("change",function(){ setOut(b.getAttribute("data-out"), b.checked); }); });
+  el("btnC").onclick=function(){ startPick("C"); };
+  el("btnCauto").onclick=function(){ state.C=null; state.pickMode=null; redraw(); };
+  ["spW","spK","spSpine"].forEach(function(id){ el(id).addEventListener("input",redraw); });
+  el("spSideL").onclick=function(){ spraySide='left';  syncSpraySide(); redraw(); };
+  el("spSideR").onclick=function(){ spraySide='right'; syncSpraySide(); redraw(); };
+  syncSpraySide();
 
-  el("rowsOn").addEventListener("change",redraw);
-  el("rowsSp").addEventListener("input",redraw);
+  var rf=el("stFile");
+  if(/Android/i.test(navigator.userAgent||"")) rf.setAttribute("accept","*/*");   // same reason as the main picker
+  el("stPick").onclick=function(){ rf.click(); };
+  rf.onchange=function(){ if(rf.files&&rf.files[0]) importSpotFile(rf.files[0]); rf.value=""; };
+  el("stHow").onclick=function(e){ var h=e.target.getAttribute("data-how"); if(h) setHow(h); };
+  el("stUnit").onclick=function(e){ var u=e.target.getAttribute("data-unit"); if(u) setUnit(u); };
+  el("stMode").onclick=function(e){ var m=e.target.getAttribute("data-mode"); if(m) markSeg("stMode","data-mode",m); };
+  el("stAdd").onclick=function(){ setAdd(!spot.add); };
+  el("stMake").onclick=makeSpots; el("stUndo").onclick=undoSpot; el("stReroll").onclick=rerollRates; el("stClear").onclick=clearSpots;
+  el("stLayer").addEventListener("change",function(){ var k=+this.value, l=spot.file.layers[k]; changeSpotFile({k:k, field:l.field, unit:unitOfField(l.field)||UNIT}); });
+  el("stField").addEventListener("change",function(){ changeSpotFile({field:this.value, unit:unitOfField(this.value)||spot.file.unit}); });
+  el("stColUnit").addEventListener("change",function(){ changeSpotFile({unit:this.value}); });
+  el("stFill").addEventListener("change",redraw);
+  ["stSize","stNRow","stNTot"].forEach(function(id){ el(id).addEventListener("input",redraw); });
+  ["stMin","stMax"].forEach(function(id){ el(id).addEventListener("change",snapRange); });
+  el("sbVal").addEventListener("input",function(){ setSpotRate(parseFloat(this.value), true); });
+  el("sbVal").addEventListener("keydown",function(e){ if(e.key==="Enter"){ this.blur(); if(!spot.add) selectSpot(-1); } });
+  el("sbMinus").onclick=function(){ stepSpotRate(-1); }; el("sbPlus").onclick=function(){ stepSpotRate(1); };
+  el("sbDel").onclick=deleteSpot; el("sbUndo").onclick=undoSpot;
+  el("sbDone").onclick=function(){ if(spot.add) setAdd(false); else selectSpot(-1); };
+
+  ["rowsSp","rowsIn"].forEach(function(id){ el(id).addEventListener("input",redraw); });
 
   el("fname").addEventListener("input",updateExPreview);
   /* tap the name = whole name selected, so typing replaces it (a second tap places the caret) */
