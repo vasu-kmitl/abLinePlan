@@ -929,7 +929,7 @@ textarea.in{min-height:112px;resize:vertical;line-height:1.45}
     <span class="t2" data-i18n="app_sub">Boundary + AB Line</span>
   </div>
   <div class="spacer"></div>
-  <button class="badge" id="verBadge" type="button" data-i18n-title="ver_h">v1.28</button>
+  <button class="badge" id="verBadge" type="button" data-i18n-title="ver_h">v1.30</button>
   <button class="tbtn" id="langBtn" title="Language">EN</button>
   <button class="tbtn" id="themeBtn" title="Theme">☾</button>
 </div>
@@ -1094,7 +1094,7 @@ textarea.in{min-height:112px;resize:vertical;line-height:1.45}
           <div class="row">
             <div><label class="fld" data-i18n="st_nrow">จุดต่อแถว</label><input class="in mono" id="stNRow" type="number" value="3" min="1" step="1" inputmode="numeric"></div>
             <div style="flex:1.7"><label class="fld" data-i18n="st_pos">ตำแหน่งบนแถว</label>
-              <div class="seg" id="stMode"><button type="button" data-mode="even" class="active" data-i18n="st_even">สลับฟันปลา</button><button type="button" data-mode="random" data-i18n="st_rnd">สุ่ม</button></div></div>
+              <div class="seg" id="stMode"><button type="button" data-mode="even" class="active" data-i18n="st_even">สลับฟันปลา</button><button type="button" data-mode="random" data-i18n="st_rnd">สุ่มในช่วง</button></div></div>
           </div>
         </div>
         <div id="stPrandom" class="how">
@@ -1284,9 +1284,15 @@ textarea.in{min-height:112px;resize:vertical;line-height:1.45}
 <script>
 //MAIN-SCRIPT-BEGIN
 /* ===== APP META (APP_VER = single source) ===== */
-var APP_VER="1.28";
+var APP_VER="1.30";
 var DEV_EMAIL="vasu.ud@kmitl.ac.th";
 var CHANGELOG=[
+  {v:"1.30",d:"2026-12-25",
+   th:["จุดสุ่มบนแถว: แบ่งแถวเป็นส่วนเท่ากันตามจำนวนจุด แล้วสุ่มส่วนละ 1 จุด ทั้งกล่องอยู่ในส่วนของตัวเอง — จุดกระจายทั่วแถว ไม่กระจุก"],
+   en:["Random spots on rows: each row is cut into as many equal sections as there are spots, one random spot per section with its whole box inside it — spread along the row, no bunching"]},
+  {v:"1.29",d:"2026-12-25",
+   th:["แก้: บน Android กดเลือกไฟล์แล้วขึ้นแต่กล้องกับรูปภาพ — ตอนนี้เปิดหน้าต่างเลือกไฟล์ของเครื่องโดยตรง (ทั้งช่องนำเข้าหลักและไฟล์จุดพ่น)"],
+   en:["Fixed: on Android, choosing a file offered only the camera and photos — it now opens the phone's file browser directly (main import and point files)"]},
   {v:"1.28",d:"2026-12-25",
    th:["วางจุด C เองได้ ไม่ต้องอยู่บนมุมแปลง: กด “กำหนดจุด C” แล้วลากบนแผนที่เพื่อเล็งแนวหน้าแปลง แถบขยับตามทันที ยกนิ้วเพื่อวาง · ใกล้มุมแปลงจะดูดเข้ามุมให้ · ลากจุด C ปรับซ้ำได้",
        "แสดงมุมระหว่างแนวหน้าแปลงกับเส้น AB",
@@ -1546,7 +1552,7 @@ var I18N={
   rx_note:"จอ import ผ่าน เห็นรูปแปลงบนจอ · เส้น AB ออกเป็นแถบกว้าง 0.5 ม. · แตก zip ใส่โฟลเดอร์ Rx บน USB",
   rx_warn:"⚠ ไว้ดูอย่างเดียว — ไม่ใช่ขอบเขตหรือเส้นนำทาง AutoTrac ตามไม่ได้",
   rx_need:"ต้องมีขอบเขตหรือเส้น AB อย่างน้อยหนึ่งอย่าง",
-  lg_spray:"แถบพ่น", lg_spot:"จุดพ่น", choose_spot:"จุดพ่น — point", ok_rows:"แสดงบนแผนที่ + ส่งออก", ok_strip:"แสดงบนแผนที่ + ส่งออก", ok_spot:"ส่งออกจุดพ่น", ok_box:"ส่งออกกล่อง Rx", os_on:"✓ อยู่ในไฟล์ส่งออก", os_off:"ยังไม่ส่งออก — แตะเพื่อเพิ่ม", os_seen:"เห็นบนแผนที่ แต่ยังไม่ส่งออก", o_bound:"ขอบเขตแปลง", o_ab:"เส้น AB", o_spot:"จุดพ่น", o_box:"กล่อง Rx (AllyNav)", o_strip:"แถบพ่น", o_rows:"เส้นแนวแถว", od_bound:"polygon · {0} มุม", od_nobound:"ยังไม่มีขอบเขต", od_noab:"ยังไม่มีเส้น AB", od_nospot:"ยังไม่มีจุด", od_spot:"{0} จุด", od_box:"{0} กล่อง · {1} ม.", od_strip:"{0} แถบ ใน polygon เดียว", od_badstrip:"สร้างไม่ได้ — ดูการ์ดแถบพ่น", od_rows:"{0} แถว", od_badrows:"สร้างไม่ได้ — ดูระยะระหว่างแถว", od_needboth:"ต้องมีขอบเขตและเส้น AB", ex_pick:"เลือกสิ่งที่จะส่งออก", ex_will:"จะได้โฟลเดอร์: {0}", ex_none:"ยังไม่ได้เลือกอะไรที่จะส่งออก", ex_spots_left:"มีจุดพ่น {0} จุดบนแผนที่ แต่ยังไม่ได้ติ๊กส่งออก", usb_left:"ในโฟลเดอร์ยังมีชั้นเดิม {0} (ไม่ได้แตะต้อง)", st_h:"จุดพ่น + กล่อง Rx (Demo)", st_how:"วิธีสร้างจุด", st_rows:"บนแถว", st_random:"สุ่มทั่วแปลง", st_tap:"แตะบนแผนที่", st_file:"จากไฟล์", st_nrow:"จุดต่อแถว", st_pos:"ตำแหน่งบนแถว", st_even:"สลับฟันปลา", st_rnd:"สุ่ม", st_ntot:"จำนวนจุดทั้งแปลง", st_add_start:"เริ่มแตะวางจุด", st_add_stop:"กำลังวางจุด — แตะตรงนี้เมื่อเสร็จ", st_tap_note:"แตะ = วางจุด · ลากก่อนยกนิ้วเพื่อเล็งตำแหน่ง · ใช้สองนิ้วซูม/เลื่อนแผนที่", st_pick:"เลือกไฟล์จุด…", st_src_none:"SW Maps · KML · Shapefile (.zip) · GeoJSON · CSV (lat, lon, rate)", st_src:"{0} · {1} จุด", st_layer:"ชั้นข้อมูล", st_field:"ฟิลด์อัตรา", st_field_none:"— ยังไม่เลือก —", st_colunit:"หน่วยในไฟล์", u_rai:"L/ไร่", u_ha:"L/ha", st_unit:"หน่วยอัตราพ่น", st_size:"ขนาดกล่อง (ม.)", st_range:"ช่วงอัตราที่สุ่ม (ทีละ 5)", st_make0:"สร้างจุด", st_make:"สร้าง {0} จุด", st_remake:"สร้างใหม่ {0} จุด", st_make_rows:"{0} แถว × {1}", st_need_ab:"ต้องมีขอบเขตและเส้น AB ก่อน จึงจะมีแถวให้วางจุด", st_need_rows:"ไม่มีแถวที่วางกล่องได้พอดี — ตรวจระยะระหว่างแถวหรือขนาดกล่อง", st_need_bound:"ต้องมีขอบเขตแปลงก่อน", st_need_n:"จำนวนจุดต้องเป็น 1 ขึ้นไป", st_need_less:"เกิน 2000 จุด — ลดจำนวนลง", st_n:"จำนวนจุด", st_area:"พื้นที่พ่น", st_range_rai:"อัตรา {0} L/ไร่ → ไฟล์ _RxBox เก็บ {1} L/ha", st_range_ha:"อัตรา {0} L/ha", st_all_zero:"ทุกจุดเป็น 0 — ไม่มีจุดที่พ่น", st_dir_ab:"กล่องวางแนวตามเส้น AB", st_dir_edge:"ยังไม่มีเส้น AB — กล่องวางตามขอบที่ยาวที่สุด", st_dir_north:"ยังไม่มีเส้น AB — กล่องวางตามทิศเหนือ", st_edit_note:"แตะจุดบนแผนที่เพื่อแก้อัตราหรือลบ · แตะแล้วลากเพื่อย้าย", st_fill:"เติมส่วนที่เหลือของแปลงเป็น 0 ใน _RxBox", st_undo:"↶ เลิกทำ", st_reroll:"สุ่มอัตราใหม่", st_clear:"ล้างจุด", st_loaded:"โหลด {0} จุดแล้ว", st_w_field:"เลือกฟิลด์อัตราก่อน — ตอนนี้ทุกจุดเป็น 0", st_w_nofield:"ไฟล์นี้ไม่มีคอลัมน์ตัวเลข ทุกจุดเป็น 0 — กด “สุ่มอัตราใหม่” หรือแตะจุดเพื่อใส่ค่า", st_w_missing:"{0} จุดไม่มีค่าในไฟล์ — ใช้ 0", st_w_outside:"{0} จุดอยู่นอกขอบแปลง", st_w_overlap:"กล่องซ้อนกัน {0} คู่ — ลดขนาดกล่องหรือจำนวนจุด", st_w_concave:"แปลงมีมุมเว้า — เติม 0 ไม่ได้ ส่งออกเฉพาะกล่อง", st_w_fillmany:"ส่วนเติม 0 เกิน 5000 ชิ้น — ส่งออกเฉพาะกล่อง", st_w_nobound:"ไม่มีขอบแปลง — เติม 0 ไม่ได้", st_e_size:"ขนาดกล่องต้องมากกว่า 0", st_e_many:"เกิน 5000 จุด", st_e_nopts:"ไม่พบจุดในไฟล์นี้", sb_title:"{0} · อัตรา ({1})", sb_add:"แตะแผนที่เพื่อวางจุด", sb_del:"ลบจุดนี้", sb_done:"เสร็จ", ver_h:"เวอร์ชัน — เลือกใช้และอ่านรายละเอียด", ver_note:"“เปิดใช้” จะเปิดเวอร์ชันนั้นในแท็บใหม่ งานในหน้านี้ไม่หาย · บุ๊กมาร์กลิงก์ไว้ใช้ประจำได้", ver_all:"หน้ารวมทุกเวอร์ชัน", ver_close:"ปิด", ver_now:"กำลังใช้", ver_std:"มาตรฐาน", ver_open:"เปิดใช้", ver_offweb:"ไม่มีบนเว็บ", ver_detail:"รายละเอียด ({0})", lg_rx:"อัตราน้อย → มาก",  spray_h:"แถบพ่น (Demo)",  spray_w:"แถบพ่น (ม.)", spray_k:"แถบหยุด (ม.)",
+  lg_spray:"แถบพ่น", lg_spot:"จุดพ่น", choose_spot:"จุดพ่น — point", ok_rows:"แสดงบนแผนที่ + ส่งออก", ok_strip:"แสดงบนแผนที่ + ส่งออก", ok_spot:"ส่งออกจุดพ่น", ok_box:"ส่งออกกล่อง Rx", os_on:"✓ อยู่ในไฟล์ส่งออก", os_off:"ยังไม่ส่งออก — แตะเพื่อเพิ่ม", os_seen:"เห็นบนแผนที่ แต่ยังไม่ส่งออก", o_bound:"ขอบเขตแปลง", o_ab:"เส้น AB", o_spot:"จุดพ่น", o_box:"กล่อง Rx (AllyNav)", o_strip:"แถบพ่น", o_rows:"เส้นแนวแถว", od_bound:"polygon · {0} มุม", od_nobound:"ยังไม่มีขอบเขต", od_noab:"ยังไม่มีเส้น AB", od_nospot:"ยังไม่มีจุด", od_spot:"{0} จุด", od_box:"{0} กล่อง · {1} ม.", od_strip:"{0} แถบ ใน polygon เดียว", od_badstrip:"สร้างไม่ได้ — ดูการ์ดแถบพ่น", od_rows:"{0} แถว", od_badrows:"สร้างไม่ได้ — ดูระยะระหว่างแถว", od_needboth:"ต้องมีขอบเขตและเส้น AB", ex_pick:"เลือกสิ่งที่จะส่งออก", ex_will:"จะได้โฟลเดอร์: {0}", ex_none:"ยังไม่ได้เลือกอะไรที่จะส่งออก", ex_spots_left:"มีจุดพ่น {0} จุดบนแผนที่ แต่ยังไม่ได้ติ๊กส่งออก", usb_left:"ในโฟลเดอร์ยังมีชั้นเดิม {0} (ไม่ได้แตะต้อง)", st_h:"จุดพ่น + กล่อง Rx (Demo)", st_how:"วิธีสร้างจุด", st_rows:"บนแถว", st_random:"สุ่มทั่วแปลง", st_tap:"แตะบนแผนที่", st_file:"จากไฟล์", st_nrow:"จุดต่อแถว", st_pos:"ตำแหน่งบนแถว", st_even:"สลับฟันปลา", st_rnd:"สุ่มในช่วง", st_ntot:"จำนวนจุดทั้งแปลง", st_add_start:"เริ่มแตะวางจุด", st_add_stop:"กำลังวางจุด — แตะตรงนี้เมื่อเสร็จ", st_tap_note:"แตะ = วางจุด · ลากก่อนยกนิ้วเพื่อเล็งตำแหน่ง · ใช้สองนิ้วซูม/เลื่อนแผนที่", st_pick:"เลือกไฟล์จุด…", st_src_none:"SW Maps · KML · Shapefile (.zip) · GeoJSON · CSV (lat, lon, rate)", st_src:"{0} · {1} จุด", st_layer:"ชั้นข้อมูล", st_field:"ฟิลด์อัตรา", st_field_none:"— ยังไม่เลือก —", st_colunit:"หน่วยในไฟล์", u_rai:"L/ไร่", u_ha:"L/ha", st_unit:"หน่วยอัตราพ่น", st_size:"ขนาดกล่อง (ม.)", st_range:"ช่วงอัตราที่สุ่ม (ทีละ 5)", st_make0:"สร้างจุด", st_make:"สร้าง {0} จุด", st_remake:"สร้างใหม่ {0} จุด", st_make_rows:"{0} แถว × {1}", st_need_ab:"ต้องมีขอบเขตและเส้น AB ก่อน จึงจะมีแถวให้วางจุด", st_need_rows:"ไม่มีแถวที่วางกล่องได้พอดี — ตรวจระยะระหว่างแถวหรือขนาดกล่อง", st_need_bound:"ต้องมีขอบเขตแปลงก่อน", st_need_n:"จำนวนจุดต้องเป็น 1 ขึ้นไป", st_need_less:"เกิน 2000 จุด — ลดจำนวนลง", st_n:"จำนวนจุด", st_area:"พื้นที่พ่น", st_range_rai:"อัตรา {0} L/ไร่ → ไฟล์ _RxBox เก็บ {1} L/ha", st_range_ha:"อัตรา {0} L/ha", st_all_zero:"ทุกจุดเป็น 0 — ไม่มีจุดที่พ่น", st_dir_ab:"กล่องวางแนวตามเส้น AB", st_dir_edge:"ยังไม่มีเส้น AB — กล่องวางตามขอบที่ยาวที่สุด", st_dir_north:"ยังไม่มีเส้น AB — กล่องวางตามทิศเหนือ", st_edit_note:"แตะจุดบนแผนที่เพื่อแก้อัตราหรือลบ · แตะแล้วลากเพื่อย้าย", st_fill:"เติมส่วนที่เหลือของแปลงเป็น 0 ใน _RxBox", st_undo:"↶ เลิกทำ", st_reroll:"สุ่มอัตราใหม่", st_clear:"ล้างจุด", st_loaded:"โหลด {0} จุดแล้ว", st_w_field:"เลือกฟิลด์อัตราก่อน — ตอนนี้ทุกจุดเป็น 0", st_w_nofield:"ไฟล์นี้ไม่มีคอลัมน์ตัวเลข ทุกจุดเป็น 0 — กด “สุ่มอัตราใหม่” หรือแตะจุดเพื่อใส่ค่า", st_w_missing:"{0} จุดไม่มีค่าในไฟล์ — ใช้ 0", st_w_outside:"{0} จุดอยู่นอกขอบแปลง", st_w_overlap:"กล่องซ้อนกัน {0} คู่ — ลดขนาดกล่องหรือจำนวนจุด", st_w_concave:"แปลงมีมุมเว้า — เติม 0 ไม่ได้ ส่งออกเฉพาะกล่อง", st_w_fillmany:"ส่วนเติม 0 เกิน 5000 ชิ้น — ส่งออกเฉพาะกล่อง", st_w_nobound:"ไม่มีขอบแปลง — เติม 0 ไม่ได้", st_e_size:"ขนาดกล่องต้องมากกว่า 0", st_e_many:"เกิน 5000 จุด", st_e_nopts:"ไม่พบจุดในไฟล์นี้", sb_title:"{0} · อัตรา ({1})", sb_add:"แตะแผนที่เพื่อวางจุด", sb_del:"ลบจุดนี้", sb_done:"เสร็จ", ver_h:"เวอร์ชัน — เลือกใช้และอ่านรายละเอียด", ver_note:"“เปิดใช้” จะเปิดเวอร์ชันนั้นในแท็บใหม่ งานในหน้านี้ไม่หาย · บุ๊กมาร์กลิงก์ไว้ใช้ประจำได้", ver_all:"หน้ารวมทุกเวอร์ชัน", ver_close:"ปิด", ver_now:"กำลังใช้", ver_std:"มาตรฐาน", ver_open:"เปิดใช้", ver_offweb:"ไม่มีบนเว็บ", ver_detail:"รายละเอียด ({0})", lg_rx:"อัตราน้อย → มาก",  spray_h:"แถบพ่น (Demo)",  spray_w:"แถบพ่น (ม.)", spray_k:"แถบหยุด (ม.)",
   spray_spine:"สันเชื่อม (ม.)",
   spray_pitch:"ลายซ้ำทุก {0} ม. (พ่น {1} + หยุด {2})",
   spray_neck:"สันแคบสุด {0} ม. · ถ้าจอไม่รับรูป ให้เพิ่มค่านี้",
@@ -1626,7 +1632,7 @@ var I18N={
   rx_note:"Imports on the display and shows the field in the cab · the AB line becomes a 0.5 m strip · unzip into the Rx folder on the USB",
   rx_warn:"⚠ For viewing only — not a boundary or a guidance line; AutoTrac cannot follow it",
   rx_need:"Load a boundary or an AB line first",
-  lg_spray:"Spray strips", lg_spot:"Spots", choose_spot:"Spray spots — point", ok_rows:"Show on the map + export", ok_strip:"Show on the map + export", ok_spot:"Export the spots", ok_box:"Export the Rx boxes", os_on:"✓ Going into the export file", os_off:"Not exported — tap to add", os_seen:"On the map, not exported", o_bound:"Boundary", o_ab:"AB line", o_spot:"Spray spots", o_box:"Rx boxes (AllyNav)", o_strip:"Spray strips", o_rows:"Row lines", od_bound:"polygon · {0} corners", od_nobound:"no boundary yet", od_noab:"no AB line yet", od_nospot:"no spots yet", od_spot:"{0} points", od_box:"{0} boxes · {1} m", od_strip:"{0} bands in one polygon", od_badstrip:"can’t be built — see its card", od_rows:"{0} rows", od_badrows:"can’t be built — see the row spacing", od_needboth:"needs a boundary and an AB line", ex_pick:"Choose what to export", ex_will:"You will get: {0}", ex_none:"Nothing chosen to export yet", ex_spots_left:"{0} spots on the map are not ticked for export", usb_left:"older layers still in the folder: {0} (left alone)", st_h:"Spots + Rx boxes (Demo)", st_how:"How to make the spots", st_rows:"On the rows", st_random:"Random in field", st_tap:"Tap the map", st_file:"From a file", st_nrow:"Spots per row", st_pos:"Position on the row", st_even:"Zigzag", st_rnd:"Random", st_ntot:"Spots in the whole field", st_add_start:"Start placing spots", st_add_stop:"Placing spots — tap here when done", st_tap_note:"Tap = a spot · drag before lifting to aim · two fingers zoom and move the map", st_pick:"Choose a point file…", st_src_none:"SW Maps · KML · Shapefile (.zip) · GeoJSON · CSV (lat, lon, rate)", st_src:"{0} · {1} points", st_layer:"Layer", st_field:"Rate field", st_field_none:"— not chosen —", st_colunit:"Unit in the file", u_rai:"L/rai", u_ha:"L/ha", st_unit:"Rate unit", st_size:"Box size (m)", st_range:"Random rate range (steps of 5)", st_make0:"Make spots", st_make:"Make {0} spots", st_remake:"Make {0} new spots", st_make_rows:"{0} rows × {1}", st_need_ab:"Needs a boundary and an AB line first — they make the rows", st_need_rows:"No row has room for a box — check the row spacing or box size", st_need_bound:"Needs a field boundary first", st_need_n:"The number of spots must be 1 or more", st_need_less:"Over 2000 spots — ask for fewer", st_n:"Spots", st_area:"Sprayed area", st_range_rai:"Rate {0} L/rai → stored as {1} L/ha in _RxBox", st_range_ha:"Rate {0} L/ha", st_all_zero:"Every spot is 0 — nothing gets sprayed", st_dir_ab:"Boxes sit square to the AB line", st_dir_edge:"No AB line yet — boxes follow the longest edge", st_dir_north:"No AB line yet — boxes face north", st_edit_note:"Tap a spot on the map to change its rate or delete it · then drag it to move it", st_fill:"Fill the rest of the field with 0 in _RxBox", st_undo:"↶ Undo", st_reroll:"New rates", st_clear:"Clear", st_loaded:"{0} points loaded", st_w_field:"Choose the rate field — every spot is 0 for now", st_w_nofield:"No numeric column in this file, so every spot is 0 — press “New rates” or tap a spot to set it", st_w_missing:"{0} points had no value — using 0", st_w_outside:"{0} spots lie outside the boundary", st_w_overlap:"{0} pairs of boxes overlap — use smaller boxes or fewer spots", st_w_concave:"Concave field — it can’t be filled with 0, only the boxes go out", st_w_fillmany:"Over 5000 fill pieces — only the boxes go out", st_w_nobound:"No boundary — nothing to fill with 0", st_e_size:"The box size must be greater than 0", st_e_many:"Over 5000 spots", st_e_nopts:"No points in this file", sb_title:"{0} · rate ({1})", sb_add:"Tap the map to place a spot", sb_del:"Delete this spot", sb_done:"Done", ver_h:"Versions — open one or read about it", ver_note:"“Open” starts that version in a new tab, your work here stays · bookmark the link to keep using it", ver_all:"All versions page", ver_close:"Close", ver_now:"In use", ver_std:"Standard", ver_open:"Open", ver_offweb:"Not on the web", ver_detail:"Details ({0})", lg_rx:"low → high rate",  spray_h:"Spray strips (Demo)",  spray_w:"Spray band (m)", spray_k:"Skip band (m)",
+  lg_spray:"Spray strips", lg_spot:"Spots", choose_spot:"Spray spots — point", ok_rows:"Show on the map + export", ok_strip:"Show on the map + export", ok_spot:"Export the spots", ok_box:"Export the Rx boxes", os_on:"✓ Going into the export file", os_off:"Not exported — tap to add", os_seen:"On the map, not exported", o_bound:"Boundary", o_ab:"AB line", o_spot:"Spray spots", o_box:"Rx boxes (AllyNav)", o_strip:"Spray strips", o_rows:"Row lines", od_bound:"polygon · {0} corners", od_nobound:"no boundary yet", od_noab:"no AB line yet", od_nospot:"no spots yet", od_spot:"{0} points", od_box:"{0} boxes · {1} m", od_strip:"{0} bands in one polygon", od_badstrip:"can’t be built — see its card", od_rows:"{0} rows", od_badrows:"can’t be built — see the row spacing", od_needboth:"needs a boundary and an AB line", ex_pick:"Choose what to export", ex_will:"You will get: {0}", ex_none:"Nothing chosen to export yet", ex_spots_left:"{0} spots on the map are not ticked for export", usb_left:"older layers still in the folder: {0} (left alone)", st_h:"Spots + Rx boxes (Demo)", st_how:"How to make the spots", st_rows:"On the rows", st_random:"Random in field", st_tap:"Tap the map", st_file:"From a file", st_nrow:"Spots per row", st_pos:"Position on the row", st_even:"Zigzag", st_rnd:"Random per section", st_ntot:"Spots in the whole field", st_add_start:"Start placing spots", st_add_stop:"Placing spots — tap here when done", st_tap_note:"Tap = a spot · drag before lifting to aim · two fingers zoom and move the map", st_pick:"Choose a point file…", st_src_none:"SW Maps · KML · Shapefile (.zip) · GeoJSON · CSV (lat, lon, rate)", st_src:"{0} · {1} points", st_layer:"Layer", st_field:"Rate field", st_field_none:"— not chosen —", st_colunit:"Unit in the file", u_rai:"L/rai", u_ha:"L/ha", st_unit:"Rate unit", st_size:"Box size (m)", st_range:"Random rate range (steps of 5)", st_make0:"Make spots", st_make:"Make {0} spots", st_remake:"Make {0} new spots", st_make_rows:"{0} rows × {1}", st_need_ab:"Needs a boundary and an AB line first — they make the rows", st_need_rows:"No row has room for a box — check the row spacing or box size", st_need_bound:"Needs a field boundary first", st_need_n:"The number of spots must be 1 or more", st_need_less:"Over 2000 spots — ask for fewer", st_n:"Spots", st_area:"Sprayed area", st_range_rai:"Rate {0} L/rai → stored as {1} L/ha in _RxBox", st_range_ha:"Rate {0} L/ha", st_all_zero:"Every spot is 0 — nothing gets sprayed", st_dir_ab:"Boxes sit square to the AB line", st_dir_edge:"No AB line yet — boxes follow the longest edge", st_dir_north:"No AB line yet — boxes face north", st_edit_note:"Tap a spot on the map to change its rate or delete it · then drag it to move it", st_fill:"Fill the rest of the field with 0 in _RxBox", st_undo:"↶ Undo", st_reroll:"New rates", st_clear:"Clear", st_loaded:"{0} points loaded", st_w_field:"Choose the rate field — every spot is 0 for now", st_w_nofield:"No numeric column in this file, so every spot is 0 — press “New rates” or tap a spot to set it", st_w_missing:"{0} points had no value — using 0", st_w_outside:"{0} spots lie outside the boundary", st_w_overlap:"{0} pairs of boxes overlap — use smaller boxes or fewer spots", st_w_concave:"Concave field — it can’t be filled with 0, only the boxes go out", st_w_fillmany:"Over 5000 fill pieces — only the boxes go out", st_w_nobound:"No boundary — nothing to fill with 0", st_e_size:"The box size must be greater than 0", st_e_many:"Over 5000 spots", st_e_nopts:"No points in this file", sb_title:"{0} · rate ({1})", sb_add:"Tap the map to place a spot", sb_del:"Delete this spot", sb_done:"Done", ver_h:"Versions — open one or read about it", ver_note:"“Open” starts that version in a new tab, your work here stays · bookmark the link to keep using it", ver_all:"All versions page", ver_close:"Close", ver_now:"In use", ver_std:"Standard", ver_open:"Open", ver_offweb:"Not on the web", ver_detail:"Details ({0})", lg_rx:"low → high rate",  spray_h:"Spray strips (Demo)",  spray_w:"Spray band (m)", spray_k:"Skip band (m)",
   spray_spine:"Spine (m)",
   spray_pitch:"Pattern repeats every {0} m (spray {1} + skip {2})",
   spray_neck:"Narrowest spine {0} m · widen it if the display rejects the shape",
@@ -2547,19 +2553,29 @@ function rowRoom(poly, A, B, spacing, size, cap){
 }
 /* n spots on every row that has room (room = rowRoom()).
    'even'  : equal gaps, every other row moved half a gap, so the spots zigzag
-   'random': boxes of one row never overlap; of 60 draws, the one lining up least with the row
-             before is kept. A row too short for n boxes falls back to even */
+   'random': the row is cut into n equal sections and each gets one spot, its whole box inside
+             the section; of 60 draws, the one lining up least with the row before is kept.
+             Sections narrower than a box fall back to even */
 function spotsOnRows(room, n, mode, size, rng){
   const out=[]; let prev=[];
   room.rows.forEach((r,j)=>{
     const toU=d=>{ let k=0; while(k<r.iv.length-1 && d>r.iv[k][1]-r.iv[k][0]){ d-=r.iv[k][1]-r.iv[k][0]; k++; }
                    return Math.min(r.iv[k][1], r.iv[k][0]+d); };
-    const free=r.len-(n-1)*size; let at=null;
-    if(mode==='random' && free>0){
+    /* sections are measured along the ground the boxes may cover, pieces of a split row end to end */
+    const h=size/2, w=(r.len+r.iv.length*size)/n; let at=null;
+    if(mode==='random' && w>=size-1e-6){
+      const ranges=[];                                              // per section: where its centre may lie, in u
+      for(let i=0;i<n;i++){ const lo=i*w+h, hi=(i+1)*w-h, ok=[]; let e=0;
+        r.iv.forEach(p=>{ const c0=e+h, c1=e+h+p[1]-p[0], x=Math.max(lo,c0), y=Math.min(hi,c1);
+                          if(y>=x-1e-9) ok.push([p[0]+x-c0, p[0]+Math.max(x,y)-c0]); e+=p[1]-p[0]+size; });
+        ranges.push(ok); }
+      const draw=(ok,i)=>{ if(!ok.length) return toU(r.len*(i+0.5)/n);     // section sits on the gap of a split row
+        let d=rng()*ok.reduce((q,p)=>q+p[1]-p[0],0);
+        for(const p of ok){ if(d<=p[1]-p[0]) return p[0]+d; d-=p[1]-p[0]; }
+        return ok[ok.length-1][1]; };
       let best=-1;
       for(let q=0;q<60 && best<size;q++){
-        const c=[]; for(let i=0;i<n;i++) c.push(rng()*free);
-        const u=c.sort((a,b)=>a-b).map((d,i)=>toU(d+i*size));
+        const u=ranges.map(draw);
         const near=prev.length ? Math.min(...u.map(a=>Math.min(...prev.map(b=>Math.abs(a-b))))) : size;
         if(near>best){ best=near; at=u; }
       }
@@ -4072,7 +4088,7 @@ async function saveToUSB(){
 }
 
 /* ---- versions: the changelog, with a link to every version kept on the web as …/v1_22/ ---- */
-var SITE="https://vasu-kmitl.github.io/abLinePlan/", VER_STD="1.22", VER_WEB=/^1\.(8|9|1\d|2[0-389])$/;   // 1.0-1.7 and 1.24-1.27 never went up
+var SITE="https://vasu-kmitl.github.io/abLinePlan/", VER_STD="1.22", VER_WEB=/^1\.(8|9|1\d|2[0-38]|[3-9]\d)$/;   // 1.0-1.7, 1.24-1.27 and 1.29 never went up
 function verUrl(v){ return SITE+"v"+v.replace(".","_")+"/"; }
 function renderVersions(){
   el("verAll").href=SITE+"versions.html";
@@ -4154,6 +4170,27 @@ function syncThemeBtn(){ var dark=document.documentElement.getAttribute("data-th
 function toggleTheme(){ var h=document.documentElement, dark=h.getAttribute("data-theme")==="dark";
   h.setAttribute("data-theme",dark?"light":"dark"); syncThemeBtn(); redraw(); }
 
+/* ---- choosing a file ----
+   iOS filters by UTI, so a narrow accept greys out .kmz/.swmz -> no accept at all there.
+   Android: whenever images are acceptable (no accept, or "*" + "/*") Chrome puts up a sheet with
+   the camera and the photo picker, and on some phones nothing else. So:
+     1. open the system file browser itself (File System Access: Chrome Android 132+)
+     2. otherwise the plain input, with a list that covers our files but no image or video type */
+var ANDROID=/Android/i.test(navigator.userAgent||""), pickerBroken=false;
+var NO_MEDIA="application/*,text/*,application/octet-stream,application/zip,application/x-zip-compressed,"+
+  "application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz,application/xml,application/json,application/geo+json,"+
+  "application/vnd.sqlite3,application/x-sqlite3,text/xml,text/csv,text/comma-separated-values,text/plain";
+function setupPicker(input){ if(ANDROID) input.setAttribute("accept", NO_MEDIA); }
+async function chooseFile(input, use){
+  if(!ANDROID || pickerBroken || typeof window.showOpenFilePicker!=="function"){ input.click(); return; }
+  var f;
+  try{ f=await (await window.showOpenFilePicker({multiple:false}))[0].getFile(); }
+  catch(e){
+    if(e && e.name==="AbortError") return;                          // closed without choosing
+    pickerBroken=true; input.click(); return;                       // e.g. inside a frame: the input from now on
+  }
+  use(f);
+}
 function bindUI(){
   el("verBadge").textContent="v"+APP_VER+" ▾";
   el("verBadge").onclick=openVersions; el("verClose").onclick=closeVersions;
@@ -4163,12 +4200,8 @@ function bindUI(){
   el("btnChangelog").onclick=openVersions;
 
   var fi=el("file"), drop=el("drop");
-  /* accept= is a minefield:
-     - iOS filters by UTI, so a narrow accept greys out .kmz/.swmz  -> ship NO accept there
-     - Android WebViews get an EMPTY accept list and fall back to images-only
-       (the picker then offers Camera / Photos only) -> give them an explicit "*​/*" */
-  if(/Android/i.test(navigator.userAgent||"")) fi.setAttribute("accept","*/*");
-  drop.onclick=function(){ fi.click(); };
+  setupPicker(fi);
+  drop.onclick=function(){ chooseFile(fi, importFile); };
   fi.onchange=function(){ if(fi.files&&fi.files[0]) importFile(fi.files[0]); fi.value=""; };
   ["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over");}); });
   ["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over");}); });
@@ -4207,8 +4240,8 @@ function bindUI(){
   syncSpraySide();
 
   var rf=el("stFile");
-  if(/Android/i.test(navigator.userAgent||"")) rf.setAttribute("accept","*/*");   // same reason as the main picker
-  el("stPick").onclick=function(){ rf.click(); };
+  setupPicker(rf);
+  el("stPick").onclick=function(){ chooseFile(rf, importSpotFile); };
   rf.onchange=function(){ if(rf.files&&rf.files[0]) importSpotFile(rf.files[0]); rf.value=""; };
   el("stHow").onclick=function(e){ var h=e.target.getAttribute("data-how"); if(h) setHow(h); };
   el("stUnit").onclick=function(e){ var u=e.target.getAttribute("data-unit"); if(u) setUnit(u); };
